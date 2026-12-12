@@ -265,6 +265,20 @@ details summary{font-family:var(--mono);font-weight:400}
 .sbar{height:12px;background:#fff;box-shadow:var(--sunk);padding:2px}.sbar i{display:block;height:100%;background:#0c0c0c}.sbar.best i{background:var(--red)}
 tr.sel td{background:#d4d0c6}
 .cd{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,5,5,.88);color:var(--red);font:400 9rem/1 var(--display)}
+
+/* Wissen + Profil */
+.wi{border-top:1px dotted #8a867c;padding:6px 0}
+.wi>summary{cursor:pointer;font:400 15px/1.35 var(--mono);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.wi>summary::after{content:"+";color:var(--red)}.wi[open]>summary::after{content:"–"}
+.wi-b{font-size:.95rem;line-height:1.5;padding:6px 2px 4px}.wi-b h3{font:700 1rem var(--body);margin:.7em 0 .2em}
+.wi-b ul,.wi-b ol{padding-left:1.2em;margin:.3em 0}.wi-b li{margin:.2em 0}.wi-b table{width:100%;font-size:.85rem}
+.wi-b .src{font:12px/1.4 var(--mono);color:var(--muted);border-top:1px dashed #b5b1a7;padding-top:6px;margin-top:8px}
+button.how{border:0;background:var(--card);box-shadow:var(--bev);font:700 12px/1 var(--mono);width:22px;height:22px;margin-left:6px;vertical-align:2px;cursor:pointer;color:var(--red)}
+.tabs button[hidden]{display:none}
+#v-profil .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+#v-profil .field{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;font-size:.9rem}
+#v-profil .field input{width:100%;min-width:0;box-sizing:border-box}
+#v-profil .eyebrow{margin:8px 0 4px}
 /* DESK-END */
 </style>
 
@@ -274,6 +288,8 @@ tr.sel td{background:#d4d0c6}
   <section id="v-woche" hidden></section>
   <section id="v-verlauf" hidden></section>
   <section id="v-boxen" hidden></section>
+  <section id="v-wissen" hidden></section>
+  <section id="v-profil" hidden></section>
   <p class="status" id="status">Lädt …</p>
 </div>
 <div class="wrap" id="backup" hidden><div class="card"><h2>Sicherung</h2><p class="muted">Deine Einträge liegen nur auf diesem Gerät. Einmal im Monat sichern.</p><button class="btn ghost" id="b-export">Sicherung speichern</button><label class="btn ghost" style="display:block;text-align:center">Sicherung laden<input type="file" id="b-import" accept=".json,application/json" hidden></label></div></div>
@@ -283,8 +299,564 @@ tr.sel td{background:#d4d0c6}
   <button role="tab" id="t-woche" aria-selected="false" aria-label="Woche"><u>W</u><s>woche</s></button>
   <button role="tab" id="t-verlauf" aria-selected="false" aria-label="Verlauf"><u>V</u><s>verlauf</s></button>
   <button role="tab" id="t-boxen" aria-selected="false" aria-label="Boxen"><u>B</u><s>boxen</s></button>
+  <button role="tab" id="t-wissen" aria-selected="false" aria-label="Wissen"><u>I</u><s>wissen</s></button>
 </nav>
 
+<script>
+var WISSEN=[
+ {id:"energie",t:"Kalorien und Energiebilanz",tags:["alle"],h:
+ "<p>Dein Gewicht hängt vor allem davon ab, wie viel Energie du isst und wie viel du verbrauchst. Isst du mehr, als du verbrauchst, nimmst du zu. Isst du weniger, nimmst du ab. Das gilt für jeden Menschen. Was sich unterscheidet, ist nur, wie viel jeder verbraucht.</p>"+
+ "<h3>Grundumsatz schätzen (Mifflin-St Jeor)</h3>"+
+ "<ul><li>Männer: 10 × Gewicht (kg) + 6,25 × Größe (cm) − 5 × Alter + 5</li><li>Frauen: 10 × Gewicht (kg) + 6,25 × Größe (cm) − 5 × Alter − 161</li></ul>"+
+ "<p>Das ist der Verbrauch in völliger Ruhe. Für den Gesamtverbrauch (TDEE) nimmst du ihn mal einen Aktivitätsfaktor:</p>"+
+ "<table><tr><th>Alltag</th><th>Faktor</th></tr><tr><td>Fast nur sitzen, kein Sport</td><td>1,2</td></tr><tr><td>Leicht aktiv, 1–3 × Sport pro Woche</td><td>1,375</td></tr><tr><td>Mäßig aktiv, 3–5 × Sport</td><td>1,55</td></tr><tr><td>Sehr aktiv, 6–7 × Sport oder körperliche Arbeit</td><td>1,725</td></tr></table>"+
+ "<h3>Warum die Zahl nur ein Startwert ist</h3>"+
+ "<p>Jede Formel liegt bei einzelnen Menschen grob 10–15 % daneben. Bei 2500 kcal sind das schnell 300 kcal. Dazu kommen Fehler beim Abwiegen und bei Nährwertangaben. Deshalb gilt: Die Formel ist dein Startpunkt, deine Waage ist der Richter.</p>"+
+ "<h3>So stellst du richtig ein</h3>"+
+ "<ol><li>Iss 2 Wochen lang ungefähr die berechnete Menge.</li><li>Wiege dich täglich morgens und bilde Wochenschnitte.</li><li>Vergleiche Woche 2 mit Woche 1. Passt die Richtung nicht zu deinem Ziel, ändere um 150–250 kcal pro Tag.</li><li>Wieder 2 Wochen warten, dann neu prüfen.</li></ol>"+
+ "<p>Faustregel: 1 kg Körpergewebe entspricht grob 7000–7700 kcal. Ein Plus oder Minus von 500 kcal pro Tag bewegt also etwa 0,5 kg pro Woche. Am Anfang ist das ungenauer, weil sich Wasser im Körper mitverschiebt.</p>"+
+ "<p>Dein Verbrauch ist nicht fest. Wer mehr isst, bewegt sich oft unbewusst mehr. Wer weniger isst, bewegt sich oft weniger. Deshalb musst du nach einigen Wochen meist nachjustieren.</p>"+
+ "<p class=\"src\">Quellen: Mifflin et al. 1990, Am J Clin Nutr (Formel); Frankenfield et al. 2005, J Am Diet Assoc (Vergleich der Formeln); Hall et al. 2011, Lancet (Modell zur Gewichtsänderung); Levine et al. 1999, Science (NEAT).</p>"},
+
+ {id:"eiweiss",t:"Eiweiß",tags:["alle","auf","zu","ab"],h:
+ "<p>Eiweiß (Protein) liefert die Bausteine für Muskeln. Wer trainiert, braucht mehr als die allgemeine Empfehlung von 0,8 g pro kg Körpergewicht.</p>"+
+ "<h3>Wie viel</h3>"+
+ "<ul><li><b>1,6 g pro kg Körpergewicht pro Tag</b> reicht für die meisten, um beim Training das Maximum an Muskelaufbau zu holen.</li><li>Bis <b>2,2 g/kg</b> kann bei manchen noch etwas bringen. Mehr bringt für Muskeln meist nichts, schadet Gesunden aber auch nicht.</li><li>Im Kaloriendefizit eher am oberen Ende (2,0–2,4 g/kg), damit du weniger Muskeln verlierst.</li><li>Bei deutlichem Übergewicht rechnest du mit dem Zielgewicht statt mit dem aktuellen Gewicht.</li></ul>"+
+ "<p>Beispiel: 70 kg × 1,6 = 112 g pro Tag.</p>"+
+ "<h3>Verteilung</h3>"+
+ "<p>Verteile das Eiweiß auf 3–5 Mahlzeiten mit je etwa 0,3–0,4 g/kg (bei 70 kg also 20–30 g). Das ist besser als alles in einer Mahlzeit. Die Gesamtmenge pro Tag ist aber wichtiger als die genaue Uhrzeit.</p>"+
+ "<h3>Gute Quellen (je ca. 20–25 g Eiweiß)</h3>"+
+ "<table><tr><th>Lebensmittel</th><th>Menge</th></tr><tr><td>Magerquark</td><td>180 g</td></tr><tr><td>Skyr</td><td>220 g</td></tr><tr><td>Hähnchen- oder Putenbrust</td><td>90–100 g (roh)</td></tr><tr><td>Eier</td><td>3–4 Stück</td></tr><tr><td>Thunfisch (Dose, abgetropft)</td><td>90 g</td></tr><tr><td>Linsen (gekocht)</td><td>250–300 g</td></tr><tr><td>Tofu (fest)</td><td>150–180 g</td></tr><tr><td>Proteinpulver</td><td>1 Messlöffel (ca. 30 g)</td></tr></table>"+
+ "<p>Nierenkranke Menschen müssen Eiweiß mit dem Arzt absprechen. Für Gesunde ist die Menge kein Problem.</p>"+
+ "<p class=\"src\">Quellen: Morton et al. 2018, Br J Sports Med (Protein-Metaanalyse); ISSN Position Stand Protein and Exercise 2017 (Jäger et al.); Schoenfeld & Aragon 2018, JISSN (Protein pro Mahlzeit); Helms et al. 2014, Int J Sport Nutr Exerc Metab (Protein im Defizit).</p>"},
+
+ {id:"fettkh",t:"Fett, Kohlenhydrate und Ballaststoffe",tags:["alle"],h:
+ "<p>Wenn Kalorien und Eiweiß stimmen, ist die Aufteilung zwischen Fett und Kohlenhydraten zweitrangig. Beide Wege funktionieren. Wähle, was dir schmeckt und was du durchhältst.</p>"+
+ "<h3>Fett</h3>"+
+ "<ul><li>Mindestens etwa 0,6–0,8 g pro kg Körpergewicht, das sind meist 20–35 % der Kalorien.</li><li>Zu wenig Fett über lange Zeit kann Hormone stören, besonders bei Frauen.</li><li>Gute Quellen: Olivenöl, Rapsöl, Nüsse, Samen, Avocado, fetter Fisch.</li><li>Fett hat 9 kcal pro Gramm. Gut zum Zunehmen, schnell zu viel beim Abnehmen.</li></ul>"+
+ "<h3>Kohlenhydrate</h3>"+
+ "<ul><li>Der Rest der Kalorien. Sie füllen die Speicher in den Muskeln (Glykogen) und helfen bei hartem Training und Ausdauer.</li><li>Wer viel läuft oder boxt, profitiert von mehr Kohlenhydraten.</li><li>Gute Quellen: Haferflocken, Reis, Kartoffeln, Vollkornbrot, Nudeln, Obst, Hülsenfrüchte.</li></ul>"+
+ "<h3>Ballaststoffe, Obst und Gemüse</h3>"+
+ "<ul><li>Ziel: mindestens 30 g Ballaststoffe pro Tag.</li><li>Etwa 5 Portionen Obst und Gemüse pro Tag (eine Portion = eine Handvoll).</li><li>Ballaststoffe machen satt, helfen der Verdauung und senken langfristig Krankheitsrisiken.</li><li>Erhöhe sie langsam, sonst gibt es Blähungen.</li></ul>"+
+ "<p>Zucker ist nicht giftig. Er liefert aber viel Energie ohne Sättigung. Halte freien Zucker grob unter 10 % deiner Kalorien.</p>"+
+ "<p class=\"src\">Quellen: DGE Referenzwerte für Fett und Ballaststoffe; WHO 2015 Guideline Sugars Intake; Hall & Guo 2017, Gastroenterology (Low-Carb vs. Low-Fat); Reynolds et al. 2019, Lancet (Ballaststoffe).</p>"},
+
+ {id:"wiegen",t:"Richtig wiegen",tags:["alle","zu","ab"],h:
+ "<p>Dein Gewicht schwankt von Tag zu Tag um 0,5–2 kg. Das ist fast nur Wasser und Darminhalt, kein Fett und kein Muskel. Ein einzelner Wert sagt deshalb wenig.</p>"+
+ "<h3>So geht es</h3>"+
+ "<ol><li>Jeden Morgen nach dem Klo, vor dem Essen und Trinken, mit wenig oder ohne Kleidung.</li><li>Immer dieselbe Waage auf demselben Boden.</li><li>Wert notieren, nicht bewerten.</li><li>Am Ende der Woche den Durchschnitt bilden. Nur Wochenschnitte vergleichst du.</li></ol>"+
+ "<h3>Was die Waage verschiebt</h3>"+
+ "<ul><li><b>Salz:</b> Ein salziges Essen hält am nächsten Tag Wasser zurück.</li><li><b>Kohlenhydrate:</b> Jedes Gramm Glykogen bindet etwa 3 g Wasser. Mehr Kohlenhydrate heißt schnell 1 kg mehr auf der Waage.</li><li><b>Hartes Training:</b> Muskeln lagern nach neuem oder hartem Training Wasser ein.</li><li><b>Zyklus:</b> Viele Frauen wiegen vor und während der Periode 1–2 kg mehr.</li><li><b>Verdauung:</b> Volle Därme wiegen.</li><li><b>Schlechter Schlaf und Stress</b> können Wasser zurückhalten.</li></ul>"+
+ "<p>Deshalb: Beim Start einer Diät fällt das Gewicht in Woche 1 oft schnell (Wasser). Beim Start mit Zunehmen steigt es schnell. Beides ist noch kein Fett oder Muskel.</p>"+
+ "<p>Frauen vergleichen am besten dieselbe Zyklusphase von Monat zu Monat.</p>"+
+ "<p>Wenn tägliches Wiegen dich stresst oder du dich danach schlecht fühlst, wiege seltener oder nutze andere Messungen (Umfang, Fotos, Kraft).</p>"+
+ "<p class=\"src\">Quellen: Kreitzman et al. 1992, Am J Clin Nutr (Glykogen und Wasser); Zheng et al. 2015, Obesity (Selbstwiegen, Review); Steinberg et al. 2015, J Acad Nutr Diet (tägliches Wiegen).</p>"},
+
+ {id:"messen",t:"Fortschritt messen",tags:["alle"],h:
+ "<p>Die Waage allein reicht nicht. Wer Fett verliert und Muskeln aufbaut, kann gleich viel wiegen und trotzdem besser aussehen. Nutze mehrere Messungen.</p>"+
+ "<h3>Vier Werkzeuge</h3>"+
+ "<ul><li><b>Gewichtstrend:</b> Wochenschnitt, siehe Kapitel Wiegen.</li><li><b>Taillenumfang:</b> Maßband auf Höhe des Bauchnabels, morgens, entspannt ausatmen. Alle 1–2 Wochen. Sinkt er bei gleichem Gewicht, verlierst du Fett.</li><li><b>Fotos:</b> Alle 4 Wochen, gleiches Licht, gleiche Pose, gleiche Uhrzeit. Vorne, Seite, hinten.</li><li><b>Trainingsbuch:</b> Steigen Gewichte oder Wiederholungen bei gleicher Technik, baust du Kraft und meist auch Muskeln auf.</li></ul>"+
+ "<h3>Kennzahlen und ihre Grenzen</h3>"+
+ "<table><tr><th>Wert</th><th>Was er sagt</th><th>Grenze</th></tr>"+
+ "<tr><td>BMI = kg / (m × m)</td><td>Unter 18,5 Untergewicht, 18,5–24,9 normal, 25–29,9 Übergewicht, ab 30 Adipositas</td><td>Unterscheidet nicht zwischen Muskel und Fett. Für Jugendliche gelten Perzentilen.</td></tr>"+
+ "<tr><td>Taille ÷ Größe</td><td>Unter 0,5 ist ein gutes Zeichen</td><td>Grober Wert, aber besser als BMI für Bauchfett</td></tr>"+
+ "<tr><td>FFMI (fettfreie Masse ÷ Größe²)</td><td>Ohne Doping liegt die Obergrenze grob bei 25</td><td>Braucht Körperfett-Schätzung, die ungenau ist</td></tr></table>"+
+ "<p>Körperfettwaagen und Handgeräte liegen oft mehrere Prozent daneben. Für Trends sind sie nur brauchbar, wenn du sie immer gleich nutzt.</p>"+
+ "<p class=\"src\">Quellen: WHO BMI-Klassifikation; Ashwell et al. 2012, Obesity Reviews (Taille-zu-Größe); Kouri et al. 1995, Clin J Sport Med (FFMI); Kromeyer-Hauschild et al. 2001 (BMI-Perzentilen Deutschland).</p>"},
+
+ {id:"schlaf",t:"Schlaf",tags:["alle","pruefung","jung"],h:
+ "<p>Schlaf ist die billigste Leistungssteigerung. Im Schlaf erholen sich Muskeln und Nerven, und dein Hunger wird geregelt.</p>"+
+ "<h3>Wie viel</h3>"+
+ "<ul><li>Erwachsene: 7–9 Stunden.</li><li>Jugendliche (13–18): 8–10 Stunden.</li></ul>"+
+ "<h3>Was zu wenig Schlaf macht</h3>"+
+ "<ul><li>Weniger Kraft und Ausdauer, mehr Fehler bei der Technik.</li><li>Mehr Hunger, besonders auf Süßes und Fettiges.</li><li>Im Defizit verlierst du bei wenig Schlaf mehr Muskeln und weniger Fett.</li><li>Höheres Verletzungsrisiko.</li></ul>"+
+ "<h3>Was hilft</h3>"+
+ "<ol><li>Feste Aufstehzeit, auch am Wochenende (höchstens 1 Stunde Abweichung).</li><li>Kein Koffein in den 8 Stunden vor dem Schlafen.</li><li>Zimmer kühl, dunkel, leise.</li><li>Handy 30–60 Minuten vorher weglegen oder zumindest nicht im Bett.</li><li>Morgens Tageslicht, das stellt die innere Uhr.</li><li>Keine große, schwere Mahlzeit direkt vor dem Schlafen. Ein kleiner Snack ist okay.</li></ol>"+
+ "<p>Eine schlechte Nacht ruiniert nichts. Trainiere dann etwas leichter. Erst mehrere Wochen mit zu wenig Schlaf bremsen deutlich.</p>"+
+ "<p>Wer dauerhaft schlecht schläft, laut schnarcht oder tagsüber einschläft, sollte das ärztlich abklären lassen.</p>"+
+ "<p class=\"src\">Quellen: Hirshkowitz et al. 2015, Sleep Health (National Sleep Foundation); Paruthi et al. 2016, J Clin Sleep Med (AASM, Kinder und Jugendliche); Nedeltcheva et al. 2010, Ann Intern Med (Schlaf im Defizit); Milewski et al. 2014, J Pediatr Orthop (Schlaf und Verletzungen bei Jugendlichen).</p>"},
+
+ {id:"wasser",t:"Wasser und Salz",tags:["alle","ausd","fasten","laufen"],h:
+ "<p>Du brauchst Wasser, aber keine Mengen, die dich ständig aufs Klo treiben.</p>"+
+ "<ul><li>Richtwert für alle Getränke und Essen zusammen: Männer etwa 2,5 l, Frauen etwa 2,0 l pro Tag. Etwa 20 % davon kommen aus dem Essen.</li><li>Pro Stunde Sport kommen grob 0,5–1 l dazu, bei Hitze mehr.</li><li>Einfacher Test: Urin hellgelb = gut. Dunkelgelb = mehr trinken. Ganz klar und ständig = du trinkst eher zu viel.</li></ul>"+
+ "<h3>Salz</h3>"+
+ "<ul><li>Die meisten essen genug oder zu viel Salz. Empfehlung: höchstens etwa 6 g Salz pro Tag.</li><li>Ausnahme: Wer viel und lange schwitzt (über 60–90 Minuten, Hitze), verliert Salz. Dann ein salziger Snack oder ein Getränk mit etwas Salz.</li><li>Nur Wasser in sehr großen Mengen bei langen Ausdauerbelastungen kann gefährlich werden (zu wenig Natrium im Blut). Trinke nach Durst.</li></ul>"+
+ "<h3>Koffein und Tee</h3>"+
+ "<p>Kaffee und Tee zählen zur Trinkmenge. Bei gewohnten Trinkern entwässern sie kaum.</p>"+
+ "<p class=\"src\">Quellen: EFSA 2010, Dietary Reference Values for Water; WHO Empfehlung Salz (unter 5 g/Tag); DGE Orientierungswert Speisesalz 6 g/Tag; ACSM 2007 Position Stand Exercise and Fluid Replacement; Hew-Butler et al. 2015, Clin J Sport Med (Hyponatriämie).</p>"},
+
+ {id:"alkohol",t:"Alkohol",tags:["alle"],h:
+ "<p>Kurz und sachlich, ohne Moral:</p>"+
+ "<ul><li>Alkohol hat 7 kcal pro Gramm. Ein Bier (0,5 l) hat etwa 200 kcal, ein Glas Wein etwa 120–160 kcal.</li><li>Größere Mengen nach dem Training senken den Muskelaufbau in den Stunden danach.</li><li>Alkohol verschlechtert den Schlaf, auch wenn man schneller einschläft.</li><li>Gesundheitlich gibt es laut DGE und WHO keine Menge, die sicher ist. Weniger ist besser.</li><li>Unter 18 gilt das Jugendschutzgesetz.</li></ul>"+
+ "<p>Wenn du nicht trinkst, verpasst du nichts für deine Ziele.</p>"+
+ "<p class=\"src\">Quellen: Parr et al. 2014, PLoS One (Alkohol und Muskelproteinsynthese); DGE Positionspapier Alkohol 2024; WHO Europe 2023 (keine sichere Menge); Ebrahim et al. 2013, Alcohol Clin Exp Res (Alkohol und Schlaf).</p>"},
+
+ {id:"supps",t:"Nahrungsergänzung",tags:["alle"],h:
+ "<p>Supplemente sind das letzte Prozent. Essen, Training und Schlaf sind die 95 %. Nur wenige Mittel haben gute Belege.</p>"+
+ "<h3>Gut belegt</h3>"+
+ "<table><tr><th>Mittel</th><th>Menge</th><th>Wirkung</th></tr>"+
+ "<tr><td>Kreatin-Monohydrat</td><td>3–5 g pro Tag, jeden Tag, Uhrzeit egal</td><td>Etwas mehr Kraft und Muskelzuwachs. 1–2 kg Gewicht kommen durch Wasser in den Muskeln dazu. Für Gesunde sicher. Ladephase nicht nötig.</td></tr>"+
+ "<tr><td>Koffein</td><td>3–6 mg pro kg, 30–60 Min. vor dem Training</td><td>Mehr Leistung bei Kraft und Ausdauer. Nicht nach dem Nachmittag. Höchstens etwa 400 mg pro Tag für Erwachsene.</td></tr>"+
+ "<tr><td>Proteinpulver</td><td>Nach Bedarf</td><td>Einfach Lebensmittel in Pulverform. Nur nötig, wenn du dein Eiweiß sonst nicht schaffst.</td></tr>"+
+ "<tr><td>Vitamin D</td><td>Oktober bis März ca. 20 µg (800 IE) pro Tag</td><td>In Deutschland reicht die Sonne im Winter nicht. Besonders sinnvoll, wenn du wenig draußen bist. Bei Unsicherheit Blutwert beim Arzt messen.</td></tr></table>"+
+ "<h3>Je nach Ernährung</h3>"+
+ "<ul><li>Vitamin B12: Pflicht bei veganer Ernährung.</li><li>Omega-3 (Fischöl oder Algenöl): sinnvoll, wenn du kaum fetten Fisch isst.</li><li>Eisen: nur bei nachgewiesenem Mangel, nicht auf Verdacht.</li></ul>"+
+ "<h3>Meist Geldverschwendung</h3>"+
+ "<ul><li>BCAA und EAA, wenn du genug Eiweiß isst</li><li>Fatburner, Testo-Booster, Detox-Tees</li><li>Glutamin für Muskelaufbau</li><li>Teure Multivitamine bei normaler Ernährung</li></ul>"+
+ "<p>Kaufe Produkte mit Prüfsiegel (zum Beispiel Kölner Liste). Manche Pulver aus dem Internet sind mit verbotenen Stoffen verunreinigt.</p>"+
+ "<p class=\"src\">Quellen: Kreider et al. 2017, JISSN (ISSN Position Stand Kreatin); Guest et al. 2021, JISSN (ISSN Position Stand Koffein); EFSA 2015 Scientific Opinion on Caffeine; DGE Referenzwert Vitamin D; Maughan et al. 2018, Br J Sports Med (IOC Consensus Supplements).</p>"},
+
+ {id:"muskel",t:"Wie Muskeln wachsen",tags:["alle","auf","zu","ab"],h:
+ "<p>Muskeln wachsen, wenn du ihnen regelmäßig einen Reiz gibst, der etwas schwerer ist als gewohnt, und ihnen dann Essen und Erholung gibst.</p>"+
+ "<h3>1. Progressive Überlastung</h3>"+
+ "<p>Mache über die Wochen langsam mehr: mehr Gewicht, mehr Wiederholungen, mehr Sätze oder eine schwerere Variante. Ohne Steigerung bleibt der Körper, wie er ist.</p>"+
+ "<h3>2. Volumen</h3>"+
+ "<ul><li>Zähle harte Sätze pro Muskel pro Woche. Ein harter Satz endet nah am Muskelversagen.</li><li><b>10–20 harte Sätze pro Muskel pro Woche</b> sind ein guter Bereich. Anfänger wachsen schon mit 5–10.</li><li>Verteile sie auf mindestens 2 Einheiten pro Woche pro Muskel.</li></ul>"+
+ "<h3>3. Nähe zum Versagen (RIR)</h3>"+
+ "<p>RIR heißt „Wiederholungen in Reserve“. RIR 2 bedeutet: Du hättest noch 2 saubere Wiederholungen geschafft.</p>"+
+ "<ul><li>Für Muskelaufbau: meist RIR 0–3.</li><li>Sätze mit 5 oder mehr Wiederholungen in Reserve bringen deutlich weniger.</li><li>Echtes Versagen (RIR 0) eher bei sicheren Übungen (Maschinen, Kabel, Liegestütze), nicht bei schweren Kniebeugen ohne Sicherung.</li><li>Anfänger schätzen RIR oft zu hoch. Teste ab und zu einen Satz bis zum Versagen, um ein Gefühl zu bekommen.</li></ul>"+
+ "<h3>4. Wiederholungsbereich</h3>"+
+ "<p>Zwischen etwa 5 und 30 Wiederholungen wachsen Muskeln ähnlich gut, wenn die Sätze hart sind. Schwer (5–8) baut mehr Maximalkraft. Leicht (20–30) brennt mehr und dauert länger. Für die meisten ist 6–15 praktisch.</p>"+
+ "<h3>5. Pausen zwischen Sätzen</h3>"+
+ "<p>Bei großen Übungen 2–3 Minuten, bei kleinen 1–2 Minuten. Zu kurze Pausen kosten Wiederholungen in den nächsten Sätzen.</p>"+
+ "<h3>6. Gedehnte Position</h3>"+
+ "<p>Übungen mit voller Bewegung, besonders im gedehnten Bereich (tiefe Kniebeuge, Rumänisches Kreuzheben, Schrägbankcurls), scheinen etwas mehr Wachstum zu bringen. Die Belege werden besser, sind aber noch nicht endgültig.</p>"+
+ "<p class=\"src\">Quellen: Schoenfeld, Ogborn & Krieger 2017, J Sports Sci (Volumen); Schoenfeld et al. 2017, J Strength Cond Res (schwere vs. leichte Lasten); Refalo et al. 2023, Sports Med (Nähe zum Versagen); Schoenfeld et al. 2016, J Strength Cond Res (Satzpausen); Pedrosa et al. 2022, Eur J Sport Sci (gedehnte Position); ACSM 2009 Progression Models in Resistance Training.</p>"},
+
+ {id:"progression",t:"Steigern mit Doppel-Progression",tags:["alle","neu","fort"],h:
+ "<p>Doppel-Progression ist die einfachste Methode, die für fast jeden funktioniert.</p>"+
+ "<h3>So geht es</h3>"+
+ "<ol><li>Lege einen Wiederholungsbereich fest, zum Beispiel 8–12.</li><li>Starte mit einem Gewicht, bei dem du 3 Sätze mit 8 sauberen Wiederholungen schaffst.</li><li>Jede Einheit versuchst du, eine Wiederholung mehr zu schaffen.</li><li>Schaffst du in allen Sätzen 12, erhöhst du das Gewicht um den kleinsten Schritt (meist 1–2,5 kg, bei Kurzhanteln eine Stufe).</li><li>Jetzt schaffst du wieder etwa 8. Von vorn.</li></ol>"+
+ "<h3>Ohne Gewichte (zuhause)</h3>"+
+ "<p>Statt Gewicht erhöhst du die Schwierigkeit: Liegestütze erhöht an der Wand → am Tisch → normal → Füße erhöht → langsamer → mit Pause unten → einarmig unterstützt. Dasselbe gilt für Kniebeugen (normal → Bulgarian Split Squat → Pistol mit Hilfe).</p>"+
+ "<h3>Trainingsbuch</h3>"+
+ "<p>Notiere jede Einheit: Übung, Gewicht, Wiederholungen pro Satz, gefühlte RIR. Ohne Aufschreiben weißt du nach zwei Wochen nicht mehr, was du geschafft hast.</p>"+
+ "<h3>Was ein Rückschritt ist und was nicht</h3>"+
+ "<p>Eine schlechte Einheit ist normal. Ein Muster ist es erst, wenn du 2–3 Einheiten hintereinander bei einer Übung nicht vorankommst. Dann siehe Kapitel Plateau.</p>"+
+ "<p class=\"src\">Quellen: ACSM 2009 Position Stand Progression Models in Resistance Training; Helms et al. 2016, Strength Cond J (RIR-Skala); Plotkin et al. 2022, PeerJ (Last vs. Wiederholungen steigern).</p>"},
+
+ {id:"technik",t:"Technik und Aufwärmen",tags:["alle","neu","aelter","jung"],h:
+ "<p>Saubere Technik heißt: Der Zielmuskel macht die Arbeit, die Gelenke bleiben in sicherer Position, und du kannst die Bewegung jedes Mal gleich wiederholen. Nur dann kannst du Fortschritt fair messen.</p>"+
+ "<h3>Regeln für gute Technik</h3>"+
+ "<ul><li>Volle, kontrollierte Bewegung. Lieber weniger Gewicht als halbe Wiederholungen.</li><li>Absenken kontrolliert (etwa 2 Sekunden), hochdrücken zügig.</li><li>Kein Schwung, kein Abfedern aus Gelenken.</li><li>Filme dich von der Seite. Vergleiche mit guten Anleitungsvideos.</li><li>Neue Übungen erst 1–2 Wochen leicht üben, dann hart werden.</li><li>Wenn sich die Technik in einem Satz deutlich verschlechtert, ist der Satz vorbei.</li></ul>"+
+ "<h3>Aufwärmen (5–10 Minuten)</h3>"+
+ "<ol><li>3–5 Minuten locker bewegen: Fahrrad, Seilspringen, zügiges Gehen, Hampelmänner.</li><li>Ein paar Mobilitätsübungen für die Gelenke, die du heute nutzt (Armkreisen, Hüftkreisen, Ausfallschritte).</li><li>Bei der ersten großen Übung 2–3 Aufwärmsätze mit steigendem Gewicht, z. B. 50 % × 8, 70 % × 5, 85 % × 2.</li></ol>"+
+ "<p>Kurzes statisches Dehnen vor dem Training (unter 60 Sekunden pro Muskel) schadet nicht. Langes Dehnen direkt davor kann die Kraft kurz senken. Dehnen verhindert keinen Muskelkater.</p>"+
+ "<p>Ab 40 und bei kalter Umgebung lieber etwas länger aufwärmen.</p>"+
+ "<p class=\"src\">Quellen: Fradkin et al. 2010, J Sci Med Sport (Aufwärmen und Verletzungen); Behm et al. 2016, Appl Physiol Nutr Metab (Dehnen vor dem Training); McCrary et al. 2015, Br J Sports Med (Aufwärmen Oberkörper); NSCA Essentials of Strength Training and Conditioning.</p>"},
+
+ {id:"deload",t:"Erholung, leichte Wochen und Plateaus",tags:["alle","fort"],h:
+ "<p>Muskeln wachsen in der Erholung, nicht im Training. Wer immer mehr macht, ohne sich zu erholen, wird irgendwann schwächer statt stärker.</p>"+
+ "<h3>Leichte Woche (Deload)</h3>"+
+ "<ul><li>Etwa alle 4–8 Wochen oder wenn du dich mehrere Einheiten lang platt fühlst.</li><li>Halbiere die Satzzahl, behalte das Gewicht etwa gleich, bleib weit weg vom Versagen (RIR 3–4).</li><li>Anfänger brauchen meist keine geplanten Deloads. Fortgeschrittene profitieren eher davon.</li><li>Die Belege dafür kommen vor allem aus Umfragen unter Trainern. Höre auf deinen Körper.</li></ul>"+
+ "<h3>Zeichen, dass du mehr Erholung brauchst</h3>"+
+ "<ul><li>Leistung sinkt über 2 Wochen</li><li>Gelenke schmerzen, Motivation ist weg</li><li>Schlaf wird schlechter, Ruhepuls am Morgen ist deutlich höher als sonst</li></ul>"+
+ "<h3>Plateau lösen (Reihenfolge)</h3>"+
+ "<ol><li><b>Essen und Schlaf prüfen:</b> Steigt dein Gewicht (beim Aufbau) wirklich? Schläfst du genug? Das ist der häufigste Grund.</li><li><b>Satzqualität prüfen:</b> Sind deine Sätze wirklich hart (RIR 0–3)?</li><li><b>Leichte Woche</b> einlegen, dann weiter.</li><li><b>Volumen anpassen:</b> 1–2 Sätze pro Woche mehr für den Muskel, oder weniger, wenn du kaputt bist.</li><li><b>Variante wechseln:</b> z. B. Langhantel-Bankdrücken zu Kurzhantel oder Schrägbank, anderer Wiederholungsbereich.</li></ol>"+
+ "<p>Bei Fortgeschrittenen ist es normal, dass Fortschritt in Monaten statt in Wochen kommt.</p>"+
+ "<p class=\"src\">Quellen: Bell et al. 2023, Sports Med Open (Delphi-Konsens Deload); Meeusen et al. 2013, Med Sci Sports Exerc (Übertraining, Konsens ECSS/ACSM); Kraemer & Ratamess 2004, Med Sci Sports Exerc (Grundlagen Krafttraining).</p>"},
+
+ {id:"pause",t:"Pausen, Urlaub und Krankheit",tags:["alle"],h:
+ "<p>Eine Pause ist kein Weltuntergang. Muskeln gehen viel langsamer verloren, als sie aufgebaut werden.</p>"+
+ "<ul><li>1–3 Wochen Pause: kaum Verlust an Muskeln. Du fühlst dich vielleicht kleiner, weil Wasser und Glykogen fehlen.</li><li>Kraft sinkt in den ersten Wochen nur wenig.</li><li>Ausdauer geht schneller verloren als Kraft.</li><li><b>Muskelgedächtnis:</b> Früher trainierte Muskeln kommen deutlich schneller zurück als beim ersten Aufbau.</li></ul>"+
+ "<h3>Urlaub und volle Wochen</h3>"+
+ "<p>Mit 2 kurzen Einheiten pro Woche und etwa einem Drittel des normalen Volumens hältst du Muskeln und Kraft über Monate. Iss genug Eiweiß weiter.</p>"+
+ "<h3>Krank</h3>"+
+ "<ul><li>Faustregel: Beschwerden nur oberhalb des Halses (Schnupfen) → leichtes Training okay, wenn du dich gut fühlst.</li><li>Fieber, Gliederschmerzen, Husten mit Auswurf, Magen-Darm → kein Training. Bei Fieber kann Sport das Herz gefährden.</li><li>Danach 1–2 Wochen mit etwa der Hälfte einsteigen.</li></ul>"+
+ "<h3>Wiedereinstieg</h3>"+
+ "<p>Starte nach längerer Pause mit 60–70 % der alten Gewichte und weniger Sätzen. Steigere über 2–4 Wochen. So vermeidest du starken Muskelkater und Verletzungen.</p>"+
+ "<p class=\"src\">Quellen: Mujika & Padilla 2000, Sports Med (Detraining); Bickel et al. 2011, Med Sci Sports Exerc (Erhalt mit wenig Volumen); Bruusgaard et al. 2010, PNAS (Muskelgedächtnis, Zellkerne); Ogasawara et al. 2013, Eur J Appl Physiol (Trainingspausen); Deutsche Gesellschaft für Sportmedizin und Prävention (Sport bei Infekten).</p>"},
+
+ {id:"schmerz",t:"Muskelkater, Schmerz oder Verletzung",tags:["alle","neu"],h:
+ "<h3>Muskelkater</h3>"+
+ "<ul><li>Kommt 12–48 Stunden nach ungewohntem Training, ist nach 2–5 Tagen weg.</li><li>Dumpf, im ganzen Muskel, schlimmer bei Druck und Dehnung.</li><li>Ist kein Maß für gutes Training. Mit Gewohnheit wird er weniger.</li><li>Leichte Bewegung hilft am besten. Training ist okay, wenn du die Bewegung sauber machen kannst.</li></ul>"+
+ "<h3>Die Schmerz-Ampel</h3>"+
+ "<table><tr><th>Ampel</th><th>Gefühl</th><th>Was tun</th></tr>"+
+ "<tr><td>Grün</td><td>Brennen im Muskel während des Satzes, Muskelkater</td><td>Normal, weiter</td></tr>"+
+ "<tr><td>Gelb</td><td>Leichtes Ziehen im Gelenk oder an der Sehne, unter 3 von 10, wird beim Aufwärmen besser</td><td>Weniger Gewicht, Übung ändern, beobachten</td></tr>"+
+ "<tr><td>Rot</td><td>Stechend, plötzlich, im Gelenk, über 5 von 10, wird während des Trainings schlimmer</td><td>Sofort aufhören</td></tr></table>"+
+ "<h3>Sofort zum Arzt</h3>"+
+ "<ul><li>Knacken oder Reißen mit sofortigem Schmerz, Schwellung, Bluterguss</li><li>Gelenk instabil, du kannst nicht mehr belasten</li><li>Taubheit, Kribbeln, Schwäche in Arm oder Bein</li><li>Brustschmerzen, starke Atemnot, Schwindel oder Ohnmacht beim Sport (Notruf 112)</li><li>Sehr dunkler, colafarbener Urin nach extremem Training (möglicher Muskelzerfall)</li><li>Schmerz, der nach 1–2 Wochen Schonung nicht besser wird</li></ul>"+
+ "<p>Bei kleinen Zerrungen: kurz schonen, dann schmerzarm bewegen. Komplette Ruhe ist meist schlechter als angepasste Bewegung.</p>"+
+ "<p class=\"src\">Quellen: Cheung, Hume & Maxwell 2003, Sports Med (Muskelkater); Silbernagel et al. 2007, Am J Sports Med (Schmerzmonitoring bei Sehnen); Dubois & Esculier 2020, Br J Sports Med (PEACE and LOVE); Deutsche Gesellschaft für Sportmedizin und Prävention.</p>"},
+
+ {id:"gewohnheit",t:"Gewohnheiten und Motivation",tags:["alle","neu"],h:
+ "<p>Motivation kommt und geht. Was bleibt, sind Gewohnheiten. Baue ein System, das auch an schlechten Tagen läuft.</p>"+
+ "<h3>Der Minimaltag</h3>"+
+ "<p>Lege fest, was du an deinem schlechtesten Tag mindestens machst. Zum Beispiel: Eiweiß-Ziel schaffen, 15 Minuten Training (2 Übungen, je 2 Sätze), 7 Stunden Schlaf. Ein Minimaltag ist viel besser als ein ausgefallener Tag.</p>"+
+ "<h3>Konkrete Pläne</h3>"+
+ "<p>Statt „ich trainiere mehr“ schreibst du: „Montag, Mittwoch, Freitag um 17 Uhr, direkt nach der Schule, in meinem Zimmer.“ Wenn-Dann-Pläne helfen: „Wenn ich nach Hause komme, ziehe ich sofort die Sportsachen an.“</p>"+
+ "<h3>Umgebung</h3>"+
+ "<ul><li>Mach Gutes leicht: Hanteln sichtbar, Snack mit Eiweiß griffbereit, Trinkflasche auf dem Tisch.</li><li>Mach Störendes schwer: Süßes nicht im Zimmer lagern, Handy beim Training weg.</li></ul>"+
+ "<h3>Tracking</h3>"+
+ "<ul><li>Wer aufschreibt, hält länger durch. Notiere Training und Gewicht.</li><li>Kalorien zählen ist ein Werkzeug, kein Muss. Zähle 2–4 Wochen genau, um ein Gefühl zu bekommen, dann reichen oft feste Mahlzeiten.</li><li>Wenn Zählen dich zwanghaft oder ängstlich macht, hör damit auf.</li></ul>"+
+ "<h3>Durchhalten</h3>"+
+ "<ul><li>Eine neue Gewohnheit braucht im Schnitt etwa 2 Monate, bei manchen deutlich mehr. Ein ausgelassener Tag zerstört sie nicht.</li><li>Regel: Nie zweimal hintereinander auslassen.</li><li>Vergleiche dich mit dir vor 3 Monaten, nicht mit Leuten im Internet.</li></ul>"+
+ "<p class=\"src\">Quellen: Lally et al. 2010, Eur J Soc Psychol (Gewohnheitsbildung); Gollwitzer 1999, Am Psychol (Wenn-Dann-Pläne); Burke et al. 2011, J Am Diet Assoc (Selbstbeobachtung); Wood & Neal 2016, Behav Sci Policy (Gewohnheiten und Umgebung).</p>"},
+
+ {id:"zunehmen",t:"Zunehmen",tags:["zu"],h:
+ "<p>Zunehmen heißt: über Wochen mehr essen, als du verbrauchst, und dabei Krafttraining machen, damit vor allem Muskeln dazukommen und nicht nur Fett.</p>"+
+ "<h3>Tempo</h3>"+
+ "<ul><li>Ziel: <b>0,25–0,5 % des Körpergewichts pro Woche</b>. Bei 60 kg sind das 0,15–0,3 kg pro Woche.</li><li>Anfänger und sehr Dünne dürfen am oberen Ende sein, Fortgeschrittene eher am unteren.</li><li>Dafür reichen meist +250–500 kcal über deinem Verbrauch.</li><li>Schneller zunehmen bringt kaum mehr Muskeln, aber mehr Fett.</li></ul>"+
+ "<h3>Wenn die Waage nicht steigt</h3>"+
+ "<p>Dann isst du weniger, als du denkst. Das ist fast immer so. Schreibe 3 normale Tage ehrlich auf, inklusive Getränken und Snacks. Erhöhe dann um 200–300 kcal und prüfe nach 2 Wochen wieder.</p>"+
+ "<h3>Tricks für mehr Kalorien</h3>"+
+ "<ul><li><b>Energiedicht essen:</b> Nüsse, Nussmus, Olivenöl, Käse, Vollmilch, Haferflocken, Trockenobst, Reis, Nudeln.</li><li><b>Kalorien trinken:</b> Getränke machen weniger satt als festes Essen. Ein Shake aus Milch, Haferflocken, Banane, Nussmus und Eiweiß hat leicht 700–900 kcal.</li><li><b>Fester Essensplan:</b> 3 Mahlzeiten + 2–3 Snacks zu festen Zeiten. Nicht auf Hunger warten.</li><li><b>Einfach aufstocken:</b> Ein Esslöffel Öl über Reis oder Nudeln = etwa 90 kcal, fällt kaum auf.</li><li><b>Größere Teller</b> und eine Portion mehr als gewohnt.</li><li>Weniger Wasser direkt vor und während des Essens, wenn du schnell satt bist.</li></ul>"+
+ "<h3>Training dazu</h3>"+
+ "<p>Ganzkörper 3× pro Woche oder Oberkörper/Unterkörper 4× pro Woche, mit Doppel-Progression. Viel Ausdauertraining nebenbei verbraucht Kalorien, die du dann zusätzlich essen musst.</p>"+
+ "<p>Wenn du trotz großer Mengen dauerhaft nicht zunimmst, ungewollt abnimmst oder Durchfall, Bauchschmerzen oder starke Müdigkeit hast, lass das ärztlich prüfen (z. B. Schilddrüse, Zöliakie).</p>"+
+ "<p class=\"src\">Quellen: Iraki et al. 2019, Sports (Ernährung im Aufbau); Garthe et al. 2013, Int J Sport Nutr Exerc Metab (Tempo beim Zunehmen); DiMeglio & Mattes 2000, Int J Obes (flüssige vs. feste Kalorien); Slater et al. 2019, Front Nutr (Kalorienüberschuss und Muskelaufbau).</p>"},
+
+ {id:"wenighunger",t:"Viel essen bei wenig Hunger",tags:["zu","magen"],h:
+ "<p>Viele, die nicht zunehmen, haben einfach wenig Hunger oder werden schnell satt. Hier hilft Planung, nicht Willenskraft.</p>"+
+ "<ol><li><b>Uhr statt Hunger:</b> Wecker für Mahlzeiten stellen, alle 3–4 Stunden etwas essen.</li><li><b>Kleiner, öfter:</b> 5–6 kleinere Mahlzeiten statt 3 riesige.</li><li><b>Flüssig:</b> Shakes, Kakao, Kefir, Smoothies. Langsam über 20–30 Minuten trinken, wenn der Magen empfindlich ist.</li><li><b>Wenig Volumen, viel Energie:</b> Weniger Rohkost und große Salate, mehr Öl, Nussmus, weiche Kohlenhydrate (Reis, Nudeln, Kartoffelpüree, Haferbrei).</li><li><b>Lieblingsessen nutzen:</b> Was dir schmeckt, isst du leichter in größeren Mengen.</li><li><b>Snacks griffbereit:</b> Nüsse, Studentenfutter, Bananen, Müsliriegel in Tasche und Zimmer.</li><li><b>Abends ein Extra:</b> Ein Glas Milch oder Quark mit Haferflocken vor dem Schlafen.</li><li><b>Bewegung vor dem Essen:</b> Ein kurzer Spaziergang macht bei manchen Appetit.</li></ol>"+
+ "<h3>Beispiel-Shake (ca. 800 kcal, 40 g Eiweiß)</h3>"+
+ "<p>400 ml Milch (oder laktosefreie Milch / Sojadrink), 60 g Haferflocken (fein), 1 Banane, 2 EL Erdnussmus (oder Sonnenblumenkernmus bei Nussallergie), 1 Messlöffel Proteinpulver.</p>"+
+ "<p>Wenn du dich beim Essen dauerhaft zwingen musst, Ekel oder Angst vor Essen hast, sprich mit einem Arzt. Das kann mehr sein als wenig Hunger.</p>"+
+ "<p class=\"src\">Quellen: DiMeglio & Mattes 2000, Int J Obes (flüssige Kalorien); Rolls 2009, Physiol Behav (Energiedichte); Iraki et al. 2019, Sports (Ernährung im Aufbau).</p>"},
+
+ {id:"abnehmen",t:"Abnehmen",tags:["ab"],h:
+ "<p>Ziel ist, Fett zu verlieren und Muskeln zu behalten. Dafür brauchst du ein moderates Defizit, viel Eiweiß und weiter Krafttraining.</p>"+
+ "<h3>Tempo</h3>"+
+ "<ul><li><b>0,5–1 % des Körpergewichts pro Woche</b>. Bei 80 kg also 0,4–0,8 kg.</li><li>Dafür meist 300–700 kcal unter deinem Verbrauch.</li><li>Schlank und trainiert: eher 0,5 %. Viel Übergewicht: bis 1 % ist okay.</li><li>Schneller heißt mehr Muskelverlust, mehr Hunger, weniger Energie und häufiger Rückfall.</li></ul>"+
+ "<h3>Die vier Säulen</h3>"+
+ "<ol><li><b>Eiweiß hoch:</b> 1,8–2,4 g/kg (bei viel Übergewicht vom Zielgewicht rechnen). Macht satt und schützt Muskeln.</li><li><b>Krafttraining weiter:</b> Gleiches Gewicht halten ist im Defizit schon ein Erfolg. Volumen darf etwas sinken, Schwere nicht.</li><li><b>Alltagsbewegung (NEAT):</b> Schritte zählen. 7000–10000 Schritte pro Tag verbrauchen oft mehr als eine Sporteinheit. Im Defizit bewegen sich Menschen unbewusst weniger, deshalb bewusst gegensteuern.</li><li><b>Schlaf:</b> Mit zu wenig Schlaf verlierst du mehr Muskeln statt Fett.</li></ol>"+
+ "<h3>Längere Diäten</h3>"+
+ "<ul><li>Diätpausen: Nach 6–12 Wochen 1–2 Wochen auf Erhaltungskalorien. Das hilft Kopf und Training. Ob es mehr Fett verlieren lässt, ist nicht eindeutig.</li><li>Plateaus sind normal. Erst nach 2–3 Wochen ohne Bewegung im Wochenschnitt etwas ändern: 100–200 kcal weniger oder 2000 Schritte mehr.</li><li>Dein Verbrauch sinkt mit dem Gewicht. Was am Anfang ein Defizit war, ist später vielleicht keins mehr.</li></ul>"+
+ "<h3>Finger weg</h3>"+
+ "<p>Crash-Diäten unter etwa 1200 kcal (Frauen) oder 1500 kcal (Männer) ohne ärztliche Begleitung, Hungerkuren, Abführmittel, Entwässerungstabletten. Sie kosten Muskeln, Laune und meist kommt das Gewicht zurück.</p>"+
+ "<h3>Lose Haut</h3>"+
+ "<p>Bei sehr großem Gewichtsverlust kann Haut erschlaffen. Langsames Tempo und Muskelaufbau helfen etwas, verhindern es aber nicht sicher. Haut bildet sich über 1–2 Jahre teils zurück.</p>"+
+ "<p class=\"src\">Quellen: Helms, Aragon & Fitschen 2014, JISSN (Wettkampfvorbereitung); Garthe et al. 2011, Int J Sport Nutr Exerc Metab (langsam vs. schnell abnehmen); Byrne et al. 2018, Int J Obes (MATADOR, Diätpausen); Paluch et al. 2022, Lancet Public Health (Schritte); Longland et al. 2016, Am J Clin Nutr (Eiweiß im Defizit).</p>"},
+
+ {id:"satt",t:"Satt bleiben im Defizit",tags:["ab","halt"],h:
+ "<p>Hunger ist der Hauptgrund, warum Diäten scheitern. Diese Mittel helfen am meisten:</p>"+
+ "<ul><li><b>Eiweiß in jeder Mahlzeit:</b> sättigt am stärksten.</li><li><b>Volumen-Essen:</b> Gemüse, Salat, Suppen, Obst, Kartoffeln haben wenig Kalorien pro Bissen. Teller zur Hälfte mit Gemüse füllen.</li><li><b>Ballaststoffe:</b> Haferflocken, Hülsenfrüchte, Vollkorn, Beeren.</li><li><b>Kalorien nicht trinken:</b> Saft, Limo, Eistee, Kaffeegetränke mit Sirup. Lieber Wasser, Tee, Light-Getränke.</li><li><b>Fett bewusst dosieren:</b> Öl abmessen statt schütten. 1 EL = 90 kcal.</li><li><b>Langsam essen</b> und ohne Handy oder Serie.</li><li><b>Fester Plan:</b> Wer weiß, was es zu essen gibt, snackt weniger.</li><li><b>Hunger ist ok:</b> Leichter Hunger vor Mahlzeiten ist im Defizit normal und kein Notfall.</li></ul>"+
+ "<h3>Tauschliste</h3>"+
+ "<table><tr><th>Statt</th><th>Lieber</th><th>Ersparnis</th></tr>"+
+ "<tr><td>Croissant</td><td>2 Scheiben Vollkornbrot mit Quark</td><td>gleiche kcal, viel satter</td></tr>"+
+ "<tr><td>0,5 l Cola</td><td>0,5 l Cola Zero</td><td>ca. 210 kcal</td></tr>"+
+ "<tr><td>Chips 100 g</td><td>Popcorn 30 g selbst gemacht</td><td>ca. 400 kcal</td></tr>"+
+ "<tr><td>Sahnesoße</td><td>Tomatensoße</td><td>200–300 kcal</td></tr></table>"+
+ "<p>Süßes ist nicht verboten. Plane es fest ein (z. B. 10 % der Kalorien), dann gibt es weniger Heißhunger-Attacken.</p>"+
+ "<p class=\"src\">Quellen: Leidy et al. 2015, Am J Clin Nutr (Eiweiß und Sättigung); Rolls 2009, Physiol Behav (Energiedichte); Holt et al. 1995, Eur J Clin Nutr (Sättigungsindex); Malik et al. 2006, Am J Clin Nutr (zuckerhaltige Getränke).</p>"},
+
+ {id:"recomp",t:"Muskeln aufbauen bei gleichem Gewicht",tags:["auf","neu"],h:
+ "<p>Recomp heißt: gleichzeitig Fett verlieren und Muskeln aufbauen, während das Gewicht etwa gleich bleibt.</p>"+
+ "<h3>Für wen es gut klappt</h3>"+
+ "<ul><li>Anfänger im Krafttraining</li><li>Wiedereinsteiger nach längerer Pause (Muskelgedächtnis)</li><li>Menschen mit mehr Körperfett</li><li>Wer bisher schlecht trainiert oder zu wenig Eiweiß gegessen hat</li></ul>"+
+ "<p>Für schlanke Fortgeschrittene ist Recomp sehr langsam. Dann ist ein klarer Aufbau mit kleinem Überschuss meist besser.</p>"+
+ "<h3>So geht es</h3>"+
+ "<ol><li>Kalorien etwa auf Erhaltung oder leicht darunter (−0 bis −300 kcal).</li><li>Eiweiß 2,0–2,4 g/kg.</li><li>Hartes Krafttraining mit Progression, 3–4× pro Woche.</li><li>7–9 Stunden Schlaf.</li></ol>"+
+ "<h3>So misst du Erfolg</h3>"+
+ "<p>Die Waage bewegt sich kaum. Achte auf: Taille wird schmaler, Kraftwerte steigen, Fotos ändern sich. Bewerte erst nach 8–12 Wochen.</p>"+
+ "<p class=\"src\">Quellen: Barakat et al. 2020, Strength Cond J (Body Recomposition); Longland et al. 2016, Am J Clin Nutr (Muskelaufbau im Defizit); Antonio et al. 2015, JISSN (Eiweiß und Körperzusammensetzung).</p>"},
+
+ {id:"halten",t:"Gewicht halten",tags:["halt","ab"],h:
+ "<p>Halten ist die Phase, die am längsten dauert. Nach einer Diät ist sie die wichtigste.</p>"+
+ "<ul><li>Iss etwa deinen Verbrauch. Prüfe alle 2–4 Wochen den Wochenschnitt. Bleibt er in einem Bereich von etwa ±1–1,5 kg, ist alles gut.</li><li>Nach einer Diät die Kalorien in Schritten erhöhen (z. B. +100–200 kcal pro Woche), bis das Gewicht stabil ist. Rechne mit 1–2 kg mehr durch Wasser und Glykogen. Das ist kein Fett.</li><li>Wer nach dem Abnehmen gut hält, wiegt sich weiter regelmäßig, bewegt sich viel und isst eher feste, ähnliche Mahlzeiten.</li><li>Krafttraining weiter. In dieser Phase kannst du langsam weiter Muskeln aufbauen.</li><li>Lege eine Grenze fest, z. B. „Liegt der Wochenschnitt 2 kg über dem Ziel, mache ich 3–4 Wochen ein leichtes Defizit.“</li></ul>"+
+ "<p class=\"src\">Quellen: Wing & Phelan 2005, Am J Clin Nutr (National Weight Control Registry); Hall & Kahan 2018, Med Clin North Am (Gewicht halten); Ostendorf et al. 2019, Obesity (Bewegung beim Halten).</p>"},
+
+ {id:"ausdauer",t:"Ausdauertraining",tags:["ausd","laufen","boxen"],h:
+ "<p>Ausdauer verbessert Herz, Lunge, Erholung zwischen Sätzen und Runden, und es tut dem Kopf gut.</p>"+
+ "<h3>80/20</h3>"+
+ "<p>Gute Ausdauersportler machen etwa 80 % ihrer Einheiten locker und 20 % hart. Die meisten Hobbysportler laufen zu oft „mittelhart“. Das ermüdet, bringt aber weniger.</p>"+
+ "<h3>Locker (Zone 2)</h3>"+
+ "<ul><li>Du kannst noch ganze Sätze sprechen (Sprechtest).</li><li>Grob 60–70 % der maximalen Herzfrequenz. Formeln für die maximale Herzfrequenz (220 − Alter) liegen oft 10 oder mehr Schläge daneben, deshalb lieber den Sprechtest.</li><li>Am Anfang musst du dafür eventuell gehen. Das ist richtig so.</li></ul>"+
+ "<h3>Hart</h3>"+
+ "<p>Intervalle, z. B. 4 × 4 Minuten zügig mit 3 Minuten Gehpause, oder 8 × 30 Sekunden schnell. 1–2× pro Woche reicht.</p>"+
+ "<h3>Steigern</h3>"+
+ "<ul><li>Die bekannte 10-%-Regel (pro Woche höchstens 10 % mehr Umfang) ist nur eine grobe Orientierung. Studien zeigen keinen klaren Schutz durch genau 10 %. Große Sprünge (über 30 % in 2 Wochen) erhöhen aber das Risiko.</li><li>Jede 3.–4. Woche etwas weniger.</li></ul>"+
+ "<h3>Zusammen mit Zunehmen</h3>"+
+ "<p>Ausdauer verbraucht Kalorien. 30 Minuten Joggen sind grob 250–400 kcal. Wer zunehmen will, muss das zusätzlich essen.</p>"+
+ "<p class=\"src\">Quellen: Seiler 2010, Int J Sports Physiol Perform (80/20); Stöggl & Sperlich 2014, Front Physiol (polarisiertes Training); Buist et al. 2008, Am J Sports Med (10-%-Regel); Nielsen et al. 2014, J Orthop Sports Phys Ther (Steigerung und Verletzungen); WHO 2020 Guidelines on Physical Activity.</p>"},
+
+ {id:"laufen",t:"Laufen anfangen",tags:["laufen","neu","ausd"],h:
+ "<p>Für Anfänger ist Gehen-Laufen-Wechsel der sicherste Weg. Muskeln passen sich schnell an, Sehnen und Knochen langsamer. Deshalb nicht zu schnell steigern.</p>"+
+ "<h3>Plan in 9 Wochen bis 5 km (3 Einheiten pro Woche)</h3>"+
+ "<table><tr><th>Woche</th><th>Pro Einheit (nach 5 Min. Gehen)</th></tr>"+
+ "<tr><td>1</td><td>8 × (1 Min. laufen, 1,5 Min. gehen)</td></tr>"+
+ "<tr><td>2</td><td>6 × (1,5 Min. laufen, 2 Min. gehen)</td></tr>"+
+ "<tr><td>3</td><td>2 × (1,5 laufen, 1,5 gehen, 3 laufen, 3 gehen)</td></tr>"+
+ "<tr><td>4</td><td>2 × (3 laufen, 1,5 gehen, 5 laufen, 2,5 gehen)</td></tr>"+
+ "<tr><td>5</td><td>3 × 5 Min. laufen mit 3 Min. gehen, Ende der Woche 20 Min. am Stück</td></tr>"+
+ "<tr><td>6</td><td>2 × 10 Min. laufen mit 3 Min. gehen, Ende der Woche 25 Min.</td></tr>"+
+ "<tr><td>7</td><td>25 Min. laufen</td></tr>"+
+ "<tr><td>8</td><td>28 Min. laufen</td></tr>"+
+ "<tr><td>9</td><td>30 Min. laufen</td></tr></table>"+
+ "<p>Eine Woche wiederholen ist völlig in Ordnung. Tempo so, dass du sprechen kannst.</p>"+
+ "<h3>Technik</h3>"+
+ "<ul><li>Kurze, schnelle Schritte statt langer Sprünge. 5–10 % mehr Schritte pro Minute senken die Belastung für Knie und Hüfte.</li><li>Aufrecht, Schultern locker, Arme pendeln nach vorn und hinten.</li><li>Wie der Fuß aufsetzt (Ferse oder Vorfuß), musst du nicht bewusst ändern.</li></ul>"+
+ "<h3>Schuhe</h3>"+
+ "<p>Nimm den Laufschuh, der sich beim Probelaufen am bequemsten anfühlt. Das ist laut Studien ein besserer Ratgeber als teure Analysen.</p>"+
+ "<h3>Seitenstechen</h3>"+
+ "<p>Langsamer werden, tief ausatmen, mit der Hand auf die Stelle drücken, Oberkörper leicht nach vorn. Vorbeugen: 2–3 Stunden vor dem Laufen keine große Mahlzeit, keine süßen Getränke direkt davor.</p>"+
+ "<h3>Typische Beschwerden</h3>"+
+ "<p>Schienbeinschmerz, Knie vorne, Achillessehne: Umfang reduzieren, nicht durchlaufen. Wenn es nach 2 Wochen nicht besser ist, zum Arzt oder Physiotherapeuten.</p>"+
+ "<p class=\"src\">Quellen: NHS Couch to 5K; Heiderscheit et al. 2011, Med Sci Sports Exerc (Schrittfrequenz); Nigg et al. 2015, Br J Sports Med (Komfort bei Laufschuhen); Morton & Callister 2015, Sports Med (Seitenstechen); Nielsen et al. 2012, Int J Sports Phys Ther (Laufverletzungen bei Anfängern).</p>"},
+
+ {id:"boxen",t:"Boxen und Schattenboxen",tags:["boxen"],h:
+ "<p>Boxen trainiert Ausdauer, Koordination und Schnelligkeit. Zuhause geht Schattenboxen ohne Partner und ohne Kopftreffer.</p>"+
+ "<h3>Grundlagen</h3>"+
+ "<ul><li><b>Stand:</b> Füße schulterbreit, schwacher Fuß vorne (Rechtshänder: links). Knie locker, Gewicht auf den Fußballen. Hände am Kinn, Ellbogen an den Rippen, Kinn leicht gesenkt.</li><li><b>Jab (1):</b> gerade mit der vorderen Hand, schnell rein und raus.</li><li><b>Cross (2):</b> gerade mit der hinteren Hand, Hüfte und hinterer Fuß drehen mit.</li><li><b>Haken (3, 4):</b> Arm etwa 90 Grad gebeugt, die Kraft kommt aus der Drehung von Hüfte und Fuß.</li><li><b>Uppercut (5, 6):</b> von unten, kurz, aus den Beinen.</li><li><b>Slip:</b> Kopf seitlich aus der Schlaglinie durch Drehen von Schulter und Hüfte.</li><li><b>Roll (Abtauchen):</b> in die Knie gehen und in einem U unter einem Haken durch.</li><li>Nach jedem Schlag sofort die Hand zurück ans Kinn.</li></ul>"+
+ "<h3>Aufbau einer Einheit (ca. 30–40 Min.)</h3>"+
+ "<ol><li>Aufwärmen 5 Min.: Seilspringen oder Hampelmänner, Schulterkreisen.</li><li>Technik 2–3 Runden à 2 Min.: langsam, vor dem Spiegel, eine Sache pro Runde (z. B. nur Jab + Beinarbeit).</li><li>Kombinationen 3–4 Runden à 3 Min.: 1-2, 1-2-3, 1-1-2, 1-2-Slip-2, 1-2-3-Roll-3.</li><li>Kondition 2–3 Runden à 1–2 Min.: schnelle Schläge im Wechsel mit Pause, Sprints auf der Stelle.</li><li>Pause zwischen Runden: 1 Minute.</li></ol>"+
+ "<h3>Mit Krafttraining kombinieren</h3>"+
+ "<ul><li>Krafttraining für Muskeln, Boxen für Ausdauer und Technik. Beides geht zusammen.</li><li>Wenn möglich: Kraft und Boxen an verschiedenen Tagen oder mindestens 6 Stunden Abstand. Am gleichen Tag zuerst das, was dir wichtiger ist.</li><li>Kein hartes Boxtraining direkt vor schwerem Beintraining.</li><li>Boxen verbraucht viel Energie. Beim Zunehmen musst du entsprechend mehr essen.</li></ul>"+
+ "<h3>Sicherheit</h3>"+
+ "<p>Sandsackarbeit nur mit Bandagen und Handschuhen. Sparring nur im Verein mit Trainer, Kopfschutz und Mundschutz. Wiederholte Kopftreffer können dem Gehirn schaden. Nach einem Kopftreffer mit Kopfschmerz, Schwindel oder Übelkeit: Training stoppen und ärztlich abklären.</p>"+
+ "<p class=\"src\">Quellen: Chaabène et al. 2015, Sports Med (Physiologie im Amateurboxen); Schumann et al. 2022, Sports Med (Kraft und Ausdauer kombinieren); McCrory et al. 2017, Br J Sports Med (Konsens Gehirnerschütterung im Sport).</p>"},
+
+ {id:"kombi",t:"Kraft und Ausdauer kombinieren",tags:["ausd","boxen","laufen","zu","ab"],h:
+ "<p>Die Sorge, dass Ausdauer „Muskeln frisst“, ist meist übertrieben. Neue Übersichtsarbeiten finden beim Muskelwachstum kaum einen Nachteil, solange Essen und Erholung stimmen. Bei Maximalkraft und Sprungkraft kann es einen kleinen Nachteil geben.</p>"+
+ "<ul><li>Lockeres Radfahren oder Gehen stört weniger als viel Laufen.</li><li>Abstand von mindestens 6 Stunden ist besser als direkt hintereinander.</li><li>Am gleichen Tag zuerst das trainieren, was dein Hauptziel ist.</li><li>Hartes Intervalltraining zählt für die Beine wie ein zusätzliches Training. Plane es nicht am Tag vor dem Beintraining.</li><li>Iss den Mehrverbrauch mit, besonders wenn du zunehmen willst.</li></ul>"+
+ "<h3>Beispielwoche (Kraft 3× + Ausdauer 2–3×)</h3>"+
+ "<table><tr><th>Tag</th><th>Plan</th></tr><tr><td>Mo</td><td>Kraft Ganzkörper</td></tr><tr><td>Di</td><td>Locker laufen oder Schattenboxen</td></tr><tr><td>Mi</td><td>Kraft Ganzkörper</td></tr><tr><td>Do</td><td>Pause oder Spaziergang</td></tr><tr><td>Fr</td><td>Kraft Ganzkörper</td></tr><tr><td>Sa</td><td>Intervalle oder Boxrunden</td></tr><tr><td>So</td><td>Pause</td></tr></table>"+
+ "<p class=\"src\">Quellen: Schumann et al. 2022, Sports Med (Interferenz-Metaanalyse); Wilson et al. 2012, J Strength Cond Res (Kraft und Ausdauer kombiniert); Murlasits et al. 2018, J Sports Sci (Reihenfolge).</p>"},
+
+ {id:"fasten",t:"Training im Ramadan",tags:["fasten","halal"],h:
+ "<p>Im Fastenmonat kannst du weiter trainieren. Ziel ist, Muskeln und Kraft zu halten, nicht Rekorde aufzustellen.</p>"+
+ "<h3>Wann trainieren</h3>"+
+ "<table><tr><th>Zeit</th><th>Vorteil</th><th>Nachteil</th></tr>"+
+ "<tr><td>30–90 Min. vor Iftar</td><td>Direkt danach essen und trinken</td><td>Wenig Energie, kein Trinken. Nur leicht bis mittel, kurz (30–45 Min.).</td></tr>"+
+ "<tr><td>1,5–2 Std. nach Iftar</td><td>Voll versorgt, beste Leistung</td><td>Spät, kann den Schlaf stören</td></tr>"+
+ "<tr><td>Nach Suhur</td><td>Gegessen</td><td>Danach den ganzen Tag ohne Trinken. Nur für kurze, leichte Einheiten.</td></tr></table>"+
+ "<p>Für Krafttraining ist nach Iftar meist am besten. Für leichte Ausdauer oder Technik passt vor Iftar.</p>"+
+ "<h3>Training anpassen</h3>"+
+ "<ul><li>Etwa ein Drittel weniger Sätze, Gewicht möglichst halten.</li><li>Nicht bis zum Versagen gehen, RIR 2–3.</li><li>Harte Intervalle und lange Läufe bei Hitze vermeiden.</li><li>Neue Bestleistungen erst nach dem Monat planen.</li></ul>"+
+ "<h3>Essen</h3>"+
+ "<ul><li><b>Iftar:</b> Datteln und Wasser, dann eine normale Mahlzeit mit Eiweiß. Nicht alles auf einmal reinstopfen, lieber Iftar + ein zweites Essen 2–3 Stunden später.</li><li><b>Suhur:</b> Nicht auslassen. Eiweiß, das lange hält (Quark, Skyr, Eier, Käse), dazu Haferflocken oder Vollkornbrot und etwas Fett.</li><li>Eiweiß-Ziel über die Mahlzeiten verteilen, ein Shake hilft.</li><li>Salzige und sehr süße Speisen zu Suhur machen tagsüber mehr Durst.</li></ul>"+
+ "<h3>Trinken</h3>"+
+ "<p>Zwischen Iftar und Suhur etwa 2–3 Liter, verteilt (z. B. 2 Gläser zu Iftar, dann jede Stunde eins). Nicht alles kurz vor Suhur, sonst musst du nur aufs Klo.</p>"+
+ "<h3>Gewicht</h3>"+
+ "<p>Wer zunehmen will, schafft im Ramadan meist eher Halten. Das ist okay. Wer abnehmen will, sollte im Ramadan kein zusätzliches großes Defizit planen.</p>"+
+ "<p>Bei Diabetes, Schwangerschaft, Krankheit oder Medikamenten: Fasten und Sport mit Arzt und gegebenenfalls Imam besprechen. Bei Schwindel, Verwirrung oder Ohnmachtsgefühl sofort aufhören.</p>"+
+ "<p class=\"src\">Quellen: Maughan et al. 2012, J Sports Sci (Empfehlungen Sport im Ramadan); Chaouachi et al. 2009, Int J Sports Physiol Perform (Ramadan und Leistung, Review) (Review).</p>"},
+
+ {id:"pruefung",t:"Prüfungsphase und Stress",tags:["pruefung","jung"],h:
+ "<p>In Prüfungen oder stressigen Phasen ist weniger Training richtig. Ziel: halten, nicht aufbauen.</p>"+
+ "<h3>Reihenfolge der Prioritäten</h3>"+
+ "<ol><li><b>Schlaf:</b> 7–9 Stunden (Jugendliche 8–10). Durchlernen in die Nacht verschlechtert Gedächtnis und Noten. Im Schlaf wird Gelerntes gespeichert.</li><li><b>Essen:</b> Feste Mahlzeiten, Eiweiß-Ziel, genug trinken.</li><li><b>Bewegung:</b> Kurz und regelmäßig.</li></ol>"+
+ "<h3>Minimalplan (2× pro Woche, je 20–30 Min.)</h3>"+
+ "<ul><li>4–5 Grundübungen: Kniebeuge oder Ausfallschritt, Liegestütz oder Drücken, Rudern oder Klimmzug, Hüftheben, Plank.</li><li>Je 2 harte Sätze, RIR 1–3.</li><li>Damit hältst du Muskeln und Kraft für Wochen bis Monate.</li></ul>"+
+ "<h3>Bewegung als Lernhilfe</h3>"+
+ "<ul><li>10–20 Minuten Gehen oder lockeres Bewegen zwischen Lernblöcken verbessert Aufmerksamkeit und Stimmung.</li><li>Spaziergang statt Handy in der Pause.</li><li>Am Tag vor einer wichtigen Prüfung kein neues oder sehr hartes Training (Muskelkater lenkt ab).</li></ul>"+
+ "<h3>Stress und Erholung</h3>"+
+ "<p>Viel Stress bremst die Erholung von Training. Wenn du dich platt fühlst, trainiere kürzer und leichter. Koffein nur morgens bis mittags, sonst leidet der Schlaf.</p>"+
+ "<p>Wenn Stress dich über Wochen nicht schlafen lässt, du dich ständig niedergeschlagen fühlst oder nicht mehr isst, sprich mit jemandem: Eltern, Vertrauenslehrer, Hausarzt. Die Nummer gegen Kummer (116 111) ist kostenlos und anonym.</p>"+
+ "<p class=\"src\">Quellen: Stults-Kolehmainen & Sinha 2014, Sports Med (Stress und Bewegung); Stults-Kolehmainen et al. 2014, J Strength Cond Res (Stress und Erholung); Bickel et al. 2011, Med Sci Sports Exerc (Erhalt mit wenig Training); Walker & Stickgold 2004, Neuron (Schlaf und Gedächtnis); Donnelly et al. 2016, Med Sci Sports Exerc (Bewegung und Lernen bei Kindern).</p>"},
+
+ {id:"halal",t:"Halal essen und Sport",tags:["halal"],h:
+ "<p>Halal und Muskelaufbau passen gut zusammen. Die Hauptfragen sind versteckte Zutaten.</p>"+
+ "<h3>Gute halal Eiweißquellen</h3>"+
+ "<ul><li>Halal Hähnchen, Pute, Rind, Lamm (Metzger oder Siegel)</li><li>Fisch und Thunfisch aus der Dose</li><li>Eier</li><li>Quark, Skyr, Joghurt, Milch (meist unproblematisch, siehe Lab unten)</li><li>Linsen, Kichererbsen, Bohnen, Tofu</li><li>Proteinpulver mit Halal-Siegel</li></ul>"+
+ "<h3>Worauf achten</h3>"+
+ "<table><tr><th>Zutat</th><th>Problem</th></tr>"+
+ "<tr><td>Gelatine (E441)</td><td>Oft vom Schwein. In Gummibärchen, manchen Joghurts, Desserts, Kapseln, manchen Proteinriegeln. Es gibt Rindergelatine mit Siegel und pflanzliche Alternativen (Agar-Agar, Pektin).</td></tr>"+
+ "<tr><td>E471 (Mono- und Diglyceride)</td><td>Kann pflanzlich oder tierisch sein. Ohne Angabe nicht erkennbar.</td></tr>"+
+ "<tr><td>E120 (Karmin)</td><td>Aus Läusen. Gelehrte sind sich uneinig.</td></tr>"+
+ "<tr><td>E542, E904, E920</td><td>Tierische oder unklare Herkunft möglich (Knochen, Schellack, L-Cystein).</td></tr>"+
+ "<tr><td>Alkohol</td><td>In manchen Aromen, Vanilleextrakt, Soßen, Desserts.</td></tr>"+
+ "<tr><td>Lab im Käse</td><td>Tierisches Lab kann vom Kalb stammen. Viele Käse nutzen mikrobielles Lab. Meinungen gehen auseinander.</td></tr></table>"+
+ "<p>Die Bewertung einzelner Stoffe ist unter Gelehrten nicht einheitlich. Im Zweifel: auf ein Halal-Siegel achten, beim Hersteller nachfragen oder deine Gemeinde fragen.</p>"+
+ "<h3>Kapseln und Supplemente</h3>"+
+ "<p>Kreatin-Pulver ist meist synthetisch und unproblematisch. Kapseln (Vitamin D, Omega-3) haben oft Gelatine-Hüllen. Nimm Tropfen, Tabletten oder vegane Kapseln.</p>"+
+ "<p class=\"src\">Quellen: Verbraucherzentrale (E-Nummern und Herkunft); EU-Verordnung 1333/2008 (Zusatzstoffe); Regenstein et al. 2003, Compr Rev Food Sci Food Saf (Halal und koschere Lebensmittel).</p>"},
+
+ {id:"veg",t:"Vegetarisch und vegan trainieren",tags:["veg","vegan"],h:
+ "<p>Mit pflanzlicher Ernährung kannst du genauso gut Muskeln aufbauen. Eine Studie fand bei gleicher Eiweißmenge (1,6 g/kg) keinen Unterschied zwischen vegan und gemischt. Du musst nur etwas mehr planen.</p>"+
+ "<h3>Eiweiß</h3>"+
+ "<ul><li>Pflanzliches Eiweiß hat oft etwas weniger Leucin (wichtig für Muskelaufbau) und wird etwas schlechter verdaut. Ziel deshalb eher 1,8–2,2 g/kg.</li><li>Kombiniere über den Tag: Hülsenfrüchte + Getreide (Linsen mit Reis, Hummus mit Brot, Bohnen mit Mais).</li><li>Starke Quellen: Tofu, Tempeh, Seitan (nicht bei Zöliakie), Sojadrink, Linsen, Kichererbsen, Edamame, Erbsenprotein.</li><li>Vegetarier: Eier, Quark, Skyr, Käse sind sehr gute Quellen.</li><li>Proteinpulver: Soja oder eine Mischung aus Erbse und Reis.</li></ul>"+
+ "<h3>Nährstoffe, die du im Blick behalten musst</h3>"+
+ "<table><tr><th>Nährstoff</th><th>Was tun</th></tr>"+
+ "<tr><td>Vitamin B12</td><td>Vegan: immer als Präparat nehmen. Kein pflanzliches Lebensmittel liefert genug.</td></tr>"+
+ "<tr><td>Eisen</td><td>Hülsenfrüchte, Haferflocken, Kerne. Mit Vitamin C (Paprika, Orange) essen. Tee und Kaffee 1 Stunde Abstand.</td></tr>"+
+ "<tr><td>Jod</td><td>Jodsalz verwenden.</td></tr>"+
+ "<tr><td>Kalzium</td><td>Angereicherter Sojadrink, Tofu mit Kalzium, Mineralwasser mit viel Kalzium.</td></tr>"+
+ "<tr><td>Omega-3</td><td>Leinöl, Walnüsse, eventuell Algenöl.</td></tr>"+
+ "<tr><td>Zink, Vitamin D</td><td>Vollkorn und Kerne; Vitamin D im Winter wie alle anderen.</td></tr></table>"+
+ "<p>Bei veganer Ernährung einmal im Jahr Blutwerte prüfen lassen (B12, Eisen, Vitamin D). Für Kinder, Jugendliche, Schwangere und Stillende rät die DGE bei veganer Ernährung zu fachlicher Beratung.</p>"+
+ "<p class=\"src\">Quellen: Hevia-Larraín et al. 2021, Sports Med (vegan vs. gemischt, Muskelaufbau); van Vliet et al. 2015, J Nutr (pflanzliches vs. tierisches Eiweiß); DGE Positionspapier vegane Ernährung 2024; Rogerson 2017, JISSN (vegane Sportler).</p>"},
+
+ {id:"allergie",t:"Allergien und Unverträglichkeiten",tags:["alle","magen"],h:
+ "<p>Mit Allergien kannst du alle Ziele erreichen. Du brauchst nur gute Ersatzlebensmittel. Eine echte Allergie sollte ärztlich bestätigt sein, und bei schweren Reaktionen gehört ein Notfallset dazu.</p>"+
+ "<table><tr><th>Problem</th><th>Ersatz</th></tr>"+
+ "<tr><td>Erdnüsse / Nüsse</td><td>Sonnenblumenkerne, Kürbiskerne, Sonnenblumenkernmus, Kokos (vorher mit Arzt klären, ob verträglich). Fett und Kalorien auch aus Olivenöl, Avocado, Käse.</td></tr>"+
+ "<tr><td>Laktose (Milchzucker)</td><td>Laktosefreie Milch, laktosefreier Quark und Skyr, Hartkäse (fast laktosefrei), Kefir wird oft besser vertragen. Proteinpulver: Whey-Isolat hat wenig Laktose, sonst Soja oder Erbse.</td></tr>"+
+ "<tr><td>Milcheiweiß-Allergie</td><td>Das ist etwas anderes als Laktose. Laktosefrei hilft nicht. Ersatz: Soja, Erbse, Hülsenfrüchte, Fleisch, Fisch, Eier.</td></tr>"+
+ "<tr><td>Gluten (Zöliakie)</td><td>Reis, Kartoffeln, Hirse, Quinoa, Mais, Buchweizen, Haferflocken mit „glutenfrei“-Kennzeichnung. Kein Seitan.</td></tr>"+
+ "<tr><td>Ei</td><td>Mehr Quark, Fleisch, Fisch, Tofu. Beim Backen Banane oder Leinsamen.</td></tr>"+
+ "<tr><td>Soja</td><td>Erbsen- und Reisprotein, Milchprodukte, Fleisch, Hülsenfrüchte außer Soja.</td></tr></table>"+
+ "<h3>Allgemein</h3>"+
+ "<ul><li>Zutatenliste lesen. Die 14 Hauptallergene müssen in der EU hervorgehoben sein.</li><li>„Kann Spuren enthalten“ ist freiwillig und nicht einheitlich geregelt. Wie streng du sein musst, klärst du mit dem Arzt.</li><li>Zöliakie nur ärztlich testen lassen, solange du noch Gluten isst. Vorher weglassen verfälscht den Test.</li></ul>"+
+ "<p class=\"src\">Quellen: Deutscher Allergie- und Asthmabund (DAAB); Deutsche Zöliakie-Gesellschaft (DZG); EU-Lebensmittelinformationsverordnung 1169/2011 (14 Allergene); EFSA 2010 Opinion on Lactose Thresholds.</p>"},
+
+ {id:"magen",t:"Empfindlicher Magen",tags:["magen","zu"],h:
+ "<p>Ein empfindlicher Magen macht Zunehmen und Training schwerer, aber nicht unmöglich.</p>"+
+ "<h3>Praktische Regeln</h3>"+
+ "<ul><li><b>Kleinere Portionen, öfter:</b> 5–6 Mahlzeiten statt 3 großer.</li><li><b>Flüssige Kalorien:</b> Shakes und Brei belasten oft weniger als große feste Mahlzeiten. Langsam trinken.</li><li><b>Fett und Ballaststoffe dosieren:</b> Beides verlangsamt die Verdauung. Viel davon kurz vor dem Training drückt.</li><li><b>Abstand zum Training:</b> Große Mahlzeit 2–3 Stunden vorher, kleiner Snack (Banane, Zwieback) 30–60 Minuten vorher.</li><li><b>Laktosefrei testen:</b> Laktosefreie Milch oder Kefir werden oft besser vertragen.</li><li><b>Gekocht statt roh:</b> Gekochtes Gemüse ist leichter verdaulich als große Mengen Rohkost.</li><li><b>Scharf, sehr fettig, Kohlensäure, viel Koffein</b> reizen bei vielen.</li><li><b>Essenstagebuch:</b> 2 Wochen aufschreiben, was du isst und wie es dir geht. So findest du deine Auslöser.</li></ul>"+
+ "<h3>Low FODMAP</h3>"+
+ "<p>FODMAPs sind bestimmte Zucker und Ballaststoffe (z. B. in Zwiebeln, Knoblauch, Weizen in großen Mengen, Hülsenfrüchten, Äpfeln, Milchzucker), die bei manchen Blähungen machen. Eine Low-FODMAP-Phase kann bei Reizdarm helfen. Sie ist aber nur für 2–6 Wochen gedacht, dann werden Lebensmittel einzeln wieder getestet. Am besten mit Ernährungsfachkraft, weil man sonst zu viel dauerhaft weglässt.</p>"+
+ "<h3>Zum Arzt, wenn</h3>"+
+ "<p>Blut im Stuhl, ungewollter Gewichtsverlust, nächtliche Beschwerden, Fieber, anhaltender Durchfall, Schluckbeschwerden oder starke Schmerzen. Dann nicht selbst herumprobieren.</p>"+
+ "<p class=\"src\">Quellen: Monash University Low FODMAP Program; S3-Leitlinie Reizdarmsyndrom der DGVS 2021; de Oliveira et al. 2014, Sports Med (Magen-Darm-Probleme bei Sportlern); Savaiano 2014, Am J Clin Nutr (Laktose und Joghurt/Kefir).</p>"},
+
+ {id:"frau",t:"Training und Ernährung für Frauen",tags:["frau"],h:
+ "<p>Frauen und Männer reagieren relativ gesehen ähnlich auf Krafttraining. Die Grundregeln aus diesem Heft gelten gleich: progressive Überlastung, 10–20 harte Sätze pro Muskel, 1,6–2,2 g Eiweiß pro kg.</p>"+
+ "<h3>„Zu muskulös werden“</h3>"+
+ "<p>Passiert nicht aus Versehen. Muskelaufbau ist langsam und muss jahrelang aktiv betrieben werden. Krafttraining macht straffer und stärker, nicht plötzlich massig.</p>"+
+ "<h3>Zyklus</h3>"+
+ "<ul><li>Die Leistung kann in manchen Phasen leicht schwanken, im Schnitt aber nur wenig. Training streng nach Zyklus zu planen ist laut aktuellen Studien nicht nötig.</li><li>Höre auf deinen Körper: an schlechten Tagen leichter, an guten normal.</li><li>Gewicht ist vor und während der Periode oft 1–2 kg höher (Wasser). Vergleiche gleiche Zyklustage.</li><li>Die Pille verhindert Muskelaufbau nicht.</li></ul>"+
+ "<h3>Eisen</h3>"+
+ "<p>Durch die Periode brauchen Frauen deutlich mehr Eisen als Männer. Müdigkeit, Atemnot beim Treppensteigen, Blässe können Zeichen eines Mangels sein. Ferritin beim Arzt messen lassen, nicht auf Verdacht Eisen nehmen.</p>"+
+ "<h3>Warnzeichen: zu wenig Energie (RED-S)</h3>"+
+ "<p>Wer über lange Zeit zu wenig isst und viel trainiert, riskiert Energiemangel. Zeichen: Periode bleibt aus oder wird unregelmäßig, häufige Verletzungen oder Ermüdungsbrüche, ständig kalt, müde, schlechte Laune. <b>Eine ausbleibende Periode ist nie „normal für Sportlerinnen“</b>, sondern ein Grund, zum Arzt zu gehen und mehr zu essen.</p>"+
+ "<h3>Schwangerschaft</h3>"+
+ "<p>Bewegung in der Schwangerschaft ist für die meisten gesund. Abnehmen dagegen nicht. Training immer mit Frauenarzt oder Frauenärztin absprechen.</p>"+
+ "<p class=\"src\">Quellen: Roberts et al. 2020, Sports Med (Geschlecht und Krafttraining); McNulty et al. 2020, Sports Med (Zyklus und Leistung); Colenso-Semple et al. 2023, Front Sports Act Living (Zyklus und Krafttraining); Mountjoy et al. 2023, Br J Sports Med (IOC Konsens RED-S); ACOG 2020 Physical Activity in Pregnancy.</p>"},
+
+ {id:"jung",t:"Unter 18",tags:["jung"],h:
+ "<p>Krafttraining ist für Jugendliche sicher und sinnvoll, wenn die Technik stimmt und langsam gesteigert wird. Es hemmt nicht das Wachstum. Verletzungen passieren vor allem durch schlechte Technik, zu schwere Gewichte oder fehlende Aufsicht.</p>"+
+ "<h3>Regeln</h3>"+
+ "<ul><li>Technik vor Gewicht. Neue Übungen am besten mit Trainer oder erfahrener Person lernen.</li><li>Wiederholungsbereich eher 6–15. Keine Maximalversuche (1 Wiederholung), bis die Technik sitzt.</li><li>2–3 Einheiten pro Woche reichen.</li><li>Sport, Spielen und Vereinssport sind auch Training.</li><li>Viel Schlaf: 8–10 Stunden.</li></ul>"+
+ "<h3>Ernährung</h3>"+
+ "<ul><li>Du wächst noch. Dein Körper braucht genug Energie.</li><li><b>Keine aggressiven Diäten.</b> Wenn Abnehmen sinnvoll ist, dann langsam, mit Bewegung und gesundem Essen, am besten mit Kinderarzt oder Hausarzt. Oft reicht es, das Gewicht zu halten, während du wächst.</li><li>Eiweiß aus normalem Essen reicht fast immer. Pulver ist nicht nötig.</li><li>Beim BMI gelten für dich Perzentilen, nicht die Erwachsenenwerte.</li></ul>"+
+ "<h3>Supplemente</h3>"+
+ "<ul><li>Energy-Drinks meiden. Koffein höchstens etwa 3 mg pro kg pro Tag.</li><li>Kreatin wird für Jugendliche nicht allgemein empfohlen, weil es wenig Langzeitdaten gibt. Nur nach Absprache mit Arzt und Eltern.</li><li>Finger weg von „Testo-Boostern“, Fatburnern und allem, was Hormone verändern soll. Anabolika schaden dem wachsenden Körper dauerhaft.</li></ul>"+
+ "<p class=\"src\">Quellen: Faigenbaum et al. 2009, J Strength Cond Res (NSCA Position Statement Jugend-Krafttraining); Lloyd et al. 2014, Br J Sports Med (Internationaler Konsens Jugend-Krafttraining); Paruthi et al. 2016, J Clin Sleep Med (Schlaf); EFSA 2015 Scientific Opinion on Caffeine; Jagim et al. 2021, Nutrients (Kreatin bei Jugendlichen).</p>"},
+
+ {id:"aelter",t:"Ab 40",tags:["aelter"],h:
+ "<p>Ab etwa 30–40 sinkt die Muskelmasse ohne Training langsam. Krafttraining ist der beste Schutz dagegen. Muskeln wachsen auch mit 60 oder 70 noch.</p>"+
+ "<h3>Training</h3>"+
+ "<ul><li>Gleiche Prinzipien: progressive Überlastung, harte Sätze, 2–3× pro Woche pro Muskel.</li><li>Längeres Aufwärmen (10 Minuten), mehr Aufwärmsätze.</li><li>Wiederholungen eher 8–20. Das schont Gelenke und Sehnen und bringt ähnlich viel Muskeln.</li><li>Übungen wählen, die sich in den Gelenken gut anfühlen. Maschinen und Kurzhanteln sind oft angenehmer als schwere Langhantel.</li><li>Erholung dauert länger: 48–72 Stunden zwischen harten Einheiten für denselben Muskel.</li><li>Gleichgewicht und Schnellkraft (z. B. zügiges Aufstehen, Treppensteigen) mittrainieren.</li></ul>"+
+ "<h3>Ernährung</h3>"+
+ "<ul><li>Ältere Muskeln reagieren schwächer auf Eiweiß. Pro Mahlzeit eher 0,4 g/kg (bei 80 kg ca. 30–40 g), Tagesziel 1,6 g/kg oder etwas mehr.</li><li>Vitamin D im Winter, Kalzium für die Knochen.</li></ul>"+
+ "<h3>Gesundheit</h3>"+
+ "<p>Bei Herzerkrankung, Bluthochdruck, Diabetes oder wenn du lange gar keinen Sport gemacht hast: vorher ärztlich durchchecken lassen. Pressatmung bei schweren Sätzen vermeiden, wenn der Blutdruck hoch ist.</p>"+
+ "<p class=\"src\">Quellen: Bauer et al. 2013, J Am Med Dir Assoc (PROT-AGE Eiweiß im Alter); Moore et al. 2015, J Gerontol (Eiweiß pro Mahlzeit, jung vs. alt); ACSM 2009 Position Stand Exercise and Physical Activity for Older Adults; Fragala et al. 2019, J Strength Cond Res (NSCA Krafttraining für Ältere); Cruz-Jentoft et al. 2019, Age Ageing (Sarkopenie).</p>"},
+
+ {id:"neufort",t:"Anfänger und Fortgeschrittene",tags:["neu","fort"],h:
+ "<h3>Anfänger (unter etwa 1 Jahr gutes Training)</h3>"+
+ "<ul><li>Du wirst fast jede Einheit stärker. Das liegt anfangs vor allem am Nervensystem, Muskeln folgen.</li><li>3× Ganzkörper pro Woche reicht. 5–6 Grundübungen, je 2–3 Sätze.</li><li>5–10 harte Sätze pro Muskel pro Woche reichen am Anfang.</li><li>Fokus: Technik lernen, Trainingsbuch führen, regelmäßig kommen.</li><li>Keine fortgeschrittenen Methoden nötig (Supersätze, Dropsätze, Splitpläne).</li></ul>"+
+ "<h3>Fortgeschrittene</h3>"+
+ "<ul><li>Fortschritt kommt langsamer: Kraftsteigerung eher von Monat zu Monat.</li><li>Mehr Volumen (10–20 Sätze pro Muskel), oft Splits wie Oberkörper/Unterkörper oder Push/Pull/Beine.</li><li>Geplante leichte Wochen werden wichtiger.</li><li>Schwachstellen gezielt mehr trainieren.</li><li>Ernährung genauer: kleiner Überschuss beim Aufbau, sonst kommt vor allem Fett.</li></ul>"+
+ "<h3>Wie schnell wachsen Muskeln?</h3>"+
+ "<p>Grobe Faustregel aus der Praxis, keine Studienwerte: im ersten Jahr einige Kilo Muskeln möglich, danach jedes Jahr etwa die Hälfte vom Vorjahr. Große Unterschiede zwischen Menschen sind normal. Manche bauen in derselben Zeit doppelt so viel auf wie andere.</p>"+
+ "<p class=\"src\">Quellen: ACSM 2009 Progression Models in Resistance Training; Rhea et al. 2003, Med Sci Sports Exerc (Dosis-Wirkung je Trainingsstand); Hubal et al. 2005, Med Sci Sports Exerc (Unterschiede zwischen Personen).</p>"},
+
+ {id:"zuhause",t:"Zuhause oder Fitnessstudio",tags:["zuhause","gym"],h:
+ "<p>Muskeln wissen nicht, woher die Last kommt. Was zählt, sind harte Sätze nah am Versagen und Steigerung über die Zeit. Das geht überall.</p>"+
+ "<h3>Nur Körpergewicht</h3>"+
+ "<ul><li>Liegestütze bis zum Versagen bauen ähnlich viel Brust und Trizeps auf wie Bankdrücken mit vergleichbarer Last.</li><li>Steigern über schwerere Varianten, langsameres Tempo, Pausen in der Dehnung, einbeinige Übungen.</li><li>Schwachstelle: Rücken (Zugübungen) und Beine für Fortgeschrittene. Lösung: Klimmzugstange, Rudern unter einem stabilen Tisch, Bulgarian Split Squats, Nordic Curls.</li></ul>"+
+ "<h3>Kleine Ausrüstung, großer Effekt</h3>"+
+ "<table><tr><th>Teil</th><th>Wofür</th><th>Preis grob</th></tr>"+
+ "<tr><td>Klimmzugstange (Tür)</td><td>Rücken, Bizeps</td><td>20–40 €</td></tr>"+
+ "<tr><td>Widerstandsbänder</td><td>Rudern, Schultern, Hilfe bei Klimmzügen</td><td>15–30 €</td></tr>"+
+ "<tr><td>Verstellbare Kurzhanteln</td><td>Fast alles</td><td>60–250 €</td></tr>"+
+ "<tr><td>Rucksack mit Büchern/Wasserflaschen</td><td>Extra Gewicht für Kniebeuge, Liegestütz</td><td>0 €</td></tr></table>"+
+ "<p>Bänder bringen ähnliche Kraftzuwächse wie freie Gewichte, sind aber schwerer genau zu steigern.</p>"+
+ "<h3>Fitnessstudio</h3>"+
+ "<ul><li>Vorteil: leicht steigerbar in kleinen Schritten, Maschinen für sicheres Training bis zum Versagen, gute Beinübungen.</li><li>Lass dir Geräte zeigen. Notiere Sitzeinstellungen.</li><li>Freie Gewichte oder Maschinen: beides funktioniert für Muskelaufbau.</li></ul>"+
+ "<p class=\"src\">Quellen: Calatayud et al. 2015, J Strength Cond Res (Liegestütz vs. Bankdrücken); Kikuchi & Nakazato 2017, J Exerc Sci Fit (Liegestütz und Muskelwachstum); Lopes et al. 2019, SAGE Open Med (Widerstandsbänder); Haugen et al. 2023, BMC Sports Sci Med Rehabil (Freie Gewichte vs. Maschinen).</p>"},
+
+ {id:"sicherheit",t:"Wann du nicht diäten solltest",tags:["alle","ab","jung","frau"],h:
+ "<p>Abnehmen ist nicht für jeden die richtige Idee. In diesen Fällen bitte keine Diät, sondern erst ärztlich sprechen:</p>"+
+ "<ul><li>BMI unter 18,5 (Erwachsene) oder unter der 10. Perzentile (Jugendliche)</li><li>Schwangerschaft und Stillzeit</li><li>Wachstumsphase ohne ärztlichen Rat</li><li>Diabetes mit Insulin oder Tabletten, Herz-, Nieren- oder Lebererkrankungen</li><li>Essstörung jetzt oder früher</li></ul>"+
+ "<h3>Warnzeichen für eine Essstörung</h3>"+
+ "<ul><li>Gedanken drehen sich fast ständig um Essen, Kalorien oder Gewicht</li><li>Starke Angst vor Zunehmen, obwohl du normal oder dünn bist</li><li>Mahlzeiten auslassen, heimlich essen, Essanfälle mit Kontrollverlust</li><li>Erbrechen, Abführmittel oder extremes Training zum Ausgleich</li><li>Periode bleibt aus</li><li>Du fühlst dich schuldig, wenn du etwas „Falsches“ gegessen hast</li></ul>"+
+ "<p>Wenn mehrere Punkte passen: Sprich mit jemandem, dem du vertraust, und mit deinem Hausarzt. Essstörungen sind gut behandelbar, je früher, desto besser.</p>"+
+ "<h3>Hilfe in Deutschland</h3>"+
+ "<ul><li>Infotelefon Essstörungen der BZgA (seit 2025 Teil des BIÖG): 0221 892031, anonym. Website: bzga-essstoerungen.de</li><li>Nummer gegen Kummer (Kinder und Jugendliche): 116 111, kostenlos</li><li>TelefonSeelsorge: 0800 111 0 111 oder 0800 111 0 222, rund um die Uhr</li><li>Im Notfall: 112</li></ul>"+
+ "<h3>Medikamente und Krankheiten</h3>"+
+ "<p>Bei Bluthochdruck, Herzproblemen, Asthma, Epilepsie oder anderen chronischen Krankheiten vor dem Trainingsstart mit dem Arzt sprechen. Bei Brustschmerz, Herzstolpern oder Ohnmacht beim Sport sofort aufhören.</p>"+
+ "<p>Dieses Heft ersetzt keine ärztliche Beratung.</p>"+
+ "<p class=\"src\">Quellen: WHO BMI-Klassifikation; S3-Leitlinie Diagnostik und Behandlung der Essstörungen (AWMF 2018); Morgan et al. 1999, BMJ (SCOFF-Fragebogen); BZgA Infotelefon Essstörungen; ACSM 2015 Preparticipation Screening (Riebe et al.).</p>"},
+
+ {id:"mythen",t:"Mythen",tags:["alle"],h:
+ "<table><tr><th>Mythos</th><th>Was stimmt</th></tr>"+
+ "<tr><td>Bauchübungen verbrennen Bauchfett.</td><td>Gezieltes Fettverbrennen an einer Stelle funktioniert nicht. Fett geht am ganzen Körper weg, wo zuerst, entscheiden die Gene.</td></tr>"+
+ "<tr><td>Mit leichten Gewichten und vielen Wiederholungen „straffen“, mit schweren „aufpumpen“.</td><td>„Straffen“ ist Muskelaufbau plus Fettverlust. Beides machst du mit normalem Krafttraining. Viele Wiederholungen bauen auch Muskeln auf, wenn sie hart sind.</td></tr>"+
+ "<tr><td>Essen nach 18 Uhr macht dick.</td><td>Die Tagesmenge zählt. Spät essen ist nur ein Problem, wenn du dadurch mehr isst oder schlechter schläfst.</td></tr>"+
+ "<tr><td>6 kleine Mahlzeiten kurbeln den Stoffwechsel an.</td><td>Bei gleicher Menge macht die Zahl der Mahlzeiten für den Verbrauch kaum einen Unterschied. Wähle, was dir passt.</td></tr>"+
+ "<tr><td>Nach dem Training hast du 30 Minuten, sonst ist alles verloren.</td><td>Das „anabole Fenster“ ist mehrere Stunden breit. Eine Eiweißmahlzeit innerhalb einiger Stunden vor oder nach dem Training reicht.</td></tr>"+
+ "<tr><td>Viel Eiweiß schadet den Nieren.</td><td>Bei gesunden Nieren zeigen Studien keinen Schaden bei hohen Mengen. Nierenkranke müssen aufpassen.</td></tr>"+
+ "<tr><td>Viel schwitzen = viel Fett verbrennen.</td><td>Schweiß ist Wasser. Das Gewicht kommt beim Trinken zurück. Schwitzanzüge sind sinnlos.</td></tr>"+
+ "<tr><td>Muskelkater zeigt gutes Training.</td><td>Er zeigt nur ungewohntes Training.</td></tr>"+
+ "<tr><td>Frauen werden durch Gewichte schnell massig.</td><td>Muskelaufbau ist langsam, das passiert nicht aus Versehen.</td></tr>"+
+ "<tr><td>Cardio zerstört Muskeln.</td><td>In normalen Mengen kaum, wenn Essen und Erholung stimmen.</td></tr>"+
+ "<tr><td>Detox-Kuren reinigen den Körper.</td><td>Leber und Nieren entgiften. Detox-Produkte haben keine belegte Wirkung.</td></tr>"+
+ "<tr><td>Mein Stoffwechsel ist kaputt.</td><td>Der Verbrauch sinkt beim Abnehmen etwas mehr als erwartet, aber nur um einige Prozent. Ein „kaputter“ Stoffwechsel, der Abnehmen unmöglich macht, ist nicht belegt.</td></tr>"+
+ "<tr><td>Kohlenhydrate machen dick.</td><td>Zu viele Kalorien machen dick, egal woher.</td></tr></table>"+
+ "<p class=\"src\">Quellen: Vispute et al. 2011, J Strength Cond Res (Bauchübungen und Bauchfett); Schoenfeld, Aragon & Krieger 2015, Nutr Rev (Mahlzeitenfrequenz); Schoenfeld, Aragon & Krieger 2013, JISSN (Protein-Timing); Devries et al. 2018, J Nutr (Eiweiß und Nierenfunktion); Klein et al. 2015, J Hum Nutr Diet (Detox-Review); Müller & Bosy-Westphal 2013, Obesity (adaptive Thermogenese); Hall & Guo 2017, Gastroenterology.</p>"}
+];
+
+</script>
+<script>
+var UEB={
+ "Dips":{s:["Stütz dich mit gestreckten Armen auf den Barren, Schultern runter.","Oberkörper leicht nach vorn neigen, Ellbogen zeigen nach hinten.","Langsam runter, bis die Oberarme etwa waagerecht sind (2 s).","Kräftig hochdrücken, oben nicht ganz ins Gelenk fallen."],f:["Schultern rutschen zu den Ohren → Schultern aktiv runterdrücken.","Zu tief runter, Schulter tut vorne weh → nur bis Oberarm waagerecht.","Ellbogen gehen weit nach außen → Ellbogen nah am Körper nach hinten führen."],l:"Dips mit Füßen auf einer Kiste oder mit Gummiband als Hilfe",x:"Dips mit Zusatzgewicht (Rucksack oder Gürtel)"},
+ "Klimmzug mit Rucksack":{s:["Rucksack fest auf den Rücken, Gurte eng, schwere Sachen unten und nah am Rücken.","Stange etwas breiter als schulterbreit greifen, ganz hängen, Schultern leicht runterziehen.","Brust zur Stange ziehen, bis das Kinn darüber ist.","Kontrolliert runter bis die Arme gestreckt sind (2 s)."],f:["Schwung aus den Beinen → Beine ruhig, Bauch fest.","Nur halbe Wiederholungen → unten ganz strecken, oben Kinn über die Stange.","Rucksack schaukelt → Gurte enger ziehen, Gewicht mit Handtüchern fixieren."],l:"Klimmzug ohne Rucksack",x:"Rucksack schwerer machen oder 3 s runter"},
+ "Schulterdrücken stehend":{s:["Stand hüftbreit, Po und Bauch anspannen.","Hantel(n) auf Schulterhöhe, Ellbogen leicht vor dem Körper.","Gerade nach oben drücken, Kopf oben leicht durch die Arme nach vorn.","Kontrolliert zurück auf Schulterhöhe, oben ausatmen."],f:["Hohlkreuz beim Drücken → Po und Bauch fest, Rippen runter.","Gewicht geht nach vorn weg → Hantel über der Mitte des Fußes halten.","Halbe Bewegung → ganz von Schulterhöhe bis gestreckt."],l:"Schulterdrücken sitzend mit Lehne",x:"Mehr Gewicht oder einarmig stehend"},
+ "Einarmiges Rudern":{s:["Eine Hand und ein Knie auf die Bank, Rücken gerade wie ein Tisch.","Gewicht hängt unter der Schulter, Arm gestreckt.","Ellbogen nach hinten Richtung Hüfte ziehen, nicht nach oben zur Schulter.","Oben kurz halten, langsam runterlassen."],f:["Oberkörper dreht sich mit → Schultern parallel zum Boden lassen.","Nur aus dem Bizeps ziehen → an den Ellbogen denken, nicht an die Hand.","Rundrücken → Brust raus, Blick auf den Boden vor dir."],l:"Leichteres Gewicht",x:"Mehr Gewicht oder oben 2 s halten"},
+ "Trizeps über Kopf":{s:["Gewicht mit beiden Händen hinter dem Kopf halten, Ellbogen zeigen nach oben.","Oberarme bleiben neben dem Kopf.","Nur die Unterarme nach oben strecken.","Langsam wieder hinter den Kopf runterlassen, Dehnung spüren."],f:["Ellbogen gehen weit auseinander → Ellbogen nach vorn oben zeigen lassen.","Hohlkreuz → Bauch fest, im Sitzen mit Lehne arbeiten.","Zu schnell runter → 2 s runter zählen."],l:"Leichteres Gewicht oder sitzend",x:"Mehr Gewicht oder einarmig"},
+ "Seitheben":{s:["Aufrecht stehen, Gewichte seitlich neben dem Körper, Arme leicht gebeugt.","Arme seitlich bis Schulterhöhe heben, Ellbogen führen.","Oben kurz halten, nicht höher als die Schulter.","Langsam runter (2–3 s)."],f:["Schwung aus dem Oberkörper → leichter nehmen und ruhig stehen.","Schultern ziehen hoch → Schultern unten lassen, nur die Arme heben.","Hände höher als Ellbogen → Ellbogen sind der höchste Punkt."],l:"Leichteres Gewicht oder einarmig",x:"Langsamer runter (4 s) oder mehr Gewicht"},
+ "Bulgarian Split Squat":{s:["Rücken zur Bank, hinteren Fuß mit dem Spann auf die Bank legen.","Vorderen Fuß so weit vorne, dass das Knie unten etwa über dem Fuß ist.","Gerade runter, bis das hintere Knie fast den Boden berührt, Oberkörper leicht nach vorn.","Über die ganze vordere Fußsohle hochdrücken, das hintere Bein hilft kaum mit."],f:["Vorderes Knie knickt nach innen → Knie über den mittleren Zehen halten.","Ferse hebt ab → Fuß weiter nach vorn stellen.","Wackeln → am Anfang an einer Wand festhalten."],l:"Ausfallschritt am Platz, hinterer Fuß auf dem Boden",x:"Mit Rucksack oder Kurzhanteln"},
+ "Rumänisches Kreuzheben":{s:["Hüftbreit stehen, Knie leicht gebeugt und so lassen.","Hüfte nach hinten schieben, Oberkörper kippt nach vorn, Rücken bleibt gerade.","Gewicht bleibt dicht an den Beinen, runter bis du hinten am Oberschenkel stark ziehst (meist knapp unter Knie).","Hüfte nach vorn schieben und aufrichten, oben Po anspannen."],f:["Rücken wird rund → nur so tief, wie der Rücken gerade bleibt.","Knie beugen sich immer mehr (wird zur Kniebeuge) → Knie fast fest lassen, Bewegung kommt aus der Hüfte.","Gewicht weit weg vom Körper → Hantel an den Beinen entlangführen."],l:"Mit Besenstiel üben, nur Hüftbewegung",x:"Mehr Gewicht oder einbeinig"},
+ "Beinbeuger rutschend":{s:["Auf den Rücken legen, Fersen auf ein Handtuch oder Socken auf glattem Boden.","Po hochheben, Körper gerade von Schulter bis Knie.","Fersen zum Po ziehen, Hüfte bleibt oben.","Langsam wieder ausstrecken (3 s), Po dabei nicht ablegen."],f:["Hüfte sackt ab → Po fest anspannen und oben halten.","Zu schnell raus → Ausstrecken ist der wichtigste Teil, langsam.","Krampf hinten → Pause machen, weniger Wiederholungen."],l:"Nur ausstrecken langsam, zum Heranziehen Po ablegen",x:"Einbeinig"},
+ "Wadenheben einbeinig":{s:["Mit dem Fußballen auf eine Stufe, Ferse hängt frei, mit einer Hand festhalten.","Ferse langsam ganz tief runterlassen.","So hoch wie möglich auf die Zehenspitze drücken, oben 1 s halten.","Langsam wieder runter."],f:["Wippen und Schwung → unten 1 s Pause, oben 1 s halten.","Halbe Bewegung → ganz tief und ganz hoch.","Knie beugt sich mit → Bein gestreckt lassen."],l:"Beidbeinig",x:"Mit Gewicht in der Hand"},
+ "Beinheben im Hang":{s:["An die Stange hängen, Schultern leicht aktiv.","Beine anheben, Becken dabei nach oben einrollen.","So hoch wie du schaffst, ohne zu schwingen.","Langsam runterlassen, unten Schwung stoppen."],f:["Schwingen → unten kurz ruhig hängen, dann erst wieder hoch.","Nur Hüfte beugt, Becken bleibt → oben Po leicht nach vorn einrollen.","Zu schnell runter → 2–3 s runter."],l:"Knie anziehen statt gestreckte Beine",x:"Gestreckte Beine bis zur Stange"},
+ "Liegestütz tief, Rucksack":{s:["Rucksack fest auf, Gurte eng. Hände auf zwei stabile Erhöhungen (z. B. Bücher), damit die Brust tiefer kann.","Körper gerade wie ein Brett, Bauch und Po fest.","Langsam runter, bis die Brust zwischen den Händen ist, Ellbogen etwa 45 Grad vom Körper.","Hochdrücken, Körper bleibt gerade."],f:["Hüfte hängt durch → Po und Bauch anspannen.","Ellbogen gehen weit zur Seite → Ellbogen schräg nach hinten.","Erhöhungen rutschen → nur feste, rutschfeste Unterlagen nehmen."],l:"Liegestütz tief ohne Rucksack",x:"Rucksack schwerer machen"},
+ "Klimmzug Untergriff":{s:["Stange schulterbreit greifen, Handflächen zeigen zu dir.","Ganz hängen, Schultern leicht runterziehen.","Brust zur Stange ziehen, Ellbogen nach unten zu den Rippen.","Langsam runter, bis die Arme gestreckt sind."],f:["Schwung aus den Beinen → Beine ruhig, Bauch fest.","Nur halb runter → unten Arme ganz strecken.","Kopf ruckt nach vorn → Brust zur Stange, nicht das Kinn."],l:"Negative Klimmzüge oder mit Gummiband",x:"Mit Rucksack"},
+ "Pike-Liegestütz":{s:["Liegestützposition, dann Hüfte hoch, Körper wie ein umgedrehtes V.","Hände schulterbreit, Kopf zwischen den Armen.","Kopf langsam vor den Händen Richtung Boden senken, Ellbogen schräg nach hinten.","Zurück nach oben drücken, bis die Arme gestreckt sind."],f:["Hüfte sinkt ab (wird normale Liegestütz) → Hüfte hoch halten.","Kopf landet zwischen den Händen → Kopf vor den Händen, Dreieck aus Kopf und Händen.","Ellbogen weit zur Seite → Ellbogen nach hinten."],l:"Hände auf einer Erhöhung oder weniger tief",x:"Füße erhöht auf einem Stuhl"},
+ "Rudern unter dem Tisch":{s:["Nur einen schweren, stabilen Tisch nehmen, der nicht kippt. Vorher testen.","Unter den Tisch legen, Tischkante schulterbreit greifen.","Körper gerade, Fersen am Boden, Brust zur Kante ziehen.","Oben Schulterblätter zusammen, langsam runterlassen."],f:["Hüfte hängt durch → Po anspannen, Körper wie ein Brett.","Tisch hebt sich → schwereren Tisch oder Gewicht auf den Tisch legen.","Nur halbe Bewegung → bis die Brust fast an der Kante ist."],l:"Knie gebeugt, Füße näher am Tisch",x:"Füße erhöht"},
+ "Curls rücklings":{s:["Unter einen stabilen Tisch legen, der nicht kippt, Tischkante im Untergriff schulterbreit.","Körper gerade und schräg, Fersen am Boden, Arme gestreckt.","Nur die Arme beugen und die Stirn Richtung Hände ziehen, Ellbogen bleiben vorn.","Langsam wieder strecken."],f:["Es wird ein Rudern (Ellbogen gehen nach hinten) → Ellbogen vorn lassen, Kopf zu den Händen.","Hüfte hängt → Po und Bauch fest.","Tisch wackelt → schwereren Tisch nehmen."],l:"Steiler stehen (Füße näher am Tisch)",x:"Flacher liegen oder langsamer runter"},
+ "Trizeps Tischkante":{s:["Stabilen Tisch nehmen, der nicht kippt oder rutscht, am besten an der Wand.","Hände schulterbreit auf die Kante, schräg nach vorn lehnen, Körper gerade.","Nur die Ellbogen beugen, Stirn geht unter die Tischkante, Ellbogen zeigen nach vorn.","Arme wieder strecken, Körper bleibt gerade."],f:["Ellbogen gehen zur Seite → Ellbogen nach vorn zeigen lassen.","Hüfte knickt ein → Bauch und Po fest.","Zu flach am Anfang → steiler stehen, bis es sauber klappt."],l:"Steiler stehen (an einer Wand oder Fensterbank)",x:"Flacher stehen, an einer niedrigeren Kante"},
+ "Skill: Klimmzug bis Brust":{s:["Etwa schulterbreit greifen, ganz hängen.","Schultern zuerst runter und hinten ziehen.","Explosiv ziehen, bis die untere Brust die Stange berührt, Ellbogen weit nach hinten unten.","Kontrolliert runter, wenige saubere Wiederholungen."],f:["Kinn reckt sich nach oben → Brust zur Stange, Kopf neutral.","Schwung aus den Beinen → Beine ruhig, lieber weniger Wiederholungen.","Zu viele Sätze bis zum Versagen → kurze, frische Sätze."],l:"Normaler Klimmzug, so hoch wie möglich",x:"Brust-Klimmzug mit Rucksack"},
+ "Ausfallschritt rückwärts":{s:["Hüftbreit stehen.","Großen Schritt nach hinten, hinteres Knie fast bis zum Boden.","Vorderes Knie über dem Fuß, Oberkörper aufrecht.","Über die vordere Ferse zurück in den Stand drücken."],f:["Vorderes Knie knickt nach innen → Knie über den mittleren Zehen.","Schritt zu kurz → größer nach hinten.","Wackeln → Füße nicht auf einer Linie, sondern hüftbreit."],l:"An einer Wand festhalten",x:"Mit Rucksack oder Kurzhanteln"},
+ "Einbeiniges Kreuzheben":{s:["Auf einem Bein stehen, Knie leicht gebeugt.","Hüfte nach hinten schieben, Oberkörper kippt nach vorn, freies Bein geht gerade nach hinten.","Rücken gerade, Hüfte zeigt zum Boden (nicht aufdrehen).","Hüfte nach vorn schieben und aufrichten."],f:["Hüfte dreht sich auf → Zehen vom hinteren Bein zeigen zum Boden.","Rücken rund → nur so tief, wie der Rücken gerade bleibt.","Wackeln → mit einer Hand leicht an der Wand halten."],l:"Mit Fingerspitzen an der Wand oder hinterer Fuß leicht am Boden",x:"Mit Gewicht in der Hand"},
+ "Nordic Curl, nur ab":{s:["Knie auf ein Kissen, Fersen fest einhaken (unter Sofa oder von jemandem halten lassen). Das Sofa darf nicht kippen.","Körper gerade von Knie bis Kopf, Po anspannen.","So langsam wie möglich nach vorn fallen lassen, mit den Beinbeugern bremsen.","Mit den Händen abfangen wie bei einer Liegestütz, mit Händen zurückdrücken, nicht hochziehen."],f:["Hüfte knickt ab → Po fest, Körper bleibt eine Linie.","Zu schnell fallen → nur so weit, wie du noch bremsen kannst.","Fersen rutschen raus → festeren Halt suchen."],l:"Nur das erste Stück bremsen, dann abfangen",x:"Weiter runter bremsen, später auch hochziehen"},
+ "Sissy Squat":{s:["An einer Wand oder Türrahmen festhalten, auf die Zehenballen gehen.","Knie nach vorn schieben, Oberkörper kippt nach hinten, Hüfte bleibt gestreckt.","Nur so tief, wie es sich im Knie gut anfühlt.","Langsam zurück nach oben drücken."],f:["Hüfte knickt ein (wird normale Kniebeuge) → Knie, Hüfte und Schultern in einer Linie.","Zu tief am Anfang → klein anfangen.","Schmerz im Knie → abbrechen, nicht durchziehen."],l:"Nur kleine Bewegung, mit beiden Händen festhalten",x:"Tiefer oder mit Gewicht vor der Brust"},
+ "Rollout":{s:["Auf die Knie, Bauchroller (oder Handtuch auf glattem Boden) unter den Schultern.","Bauch fest, Po anspannen, Becken leicht eingerollt.","Langsam nach vorn rollen, nur so weit, wie der Rücken nicht durchhängt.","Mit dem Bauch zurückziehen, nicht mit der Hüfte."],f:["Hohlkreuz → kürzer rollen, Po fest.","Hüfte geht zuerst zurück → Bauch zieht, Hüfte bleibt gestreckt.","Atem anhalten → beim Rückweg ausatmen."],l:"Gegen eine Wand rollen, damit der Weg kurz bleibt",x:"Weiter rollen oder aus dem Stand"},
+ "Dips zwischen zwei Stühlen":{s:["Zwei schwere, stabile Stühle mit der Lehne an die Wand stellen, damit sie nicht wegkippen oder rutschen. Vorher draufdrücken und testen.","Hände auf die Sitzflächen, Arme gestreckt, Füße vorn am Boden oder angewinkelt.","Langsam runter, bis die Oberarme etwa waagerecht sind.","Hochdrücken, Schultern bleiben unten."],f:["Stühle wackeln → sofort aufhören, stabilere Stühle nehmen.","Schultern gehen zu den Ohren → Schultern runter und hinten.","Zu tief → nur bis Oberarm waagerecht."],l:"Füße vorn am Boden, Beine helfen mit",x:"Beine angewinkelt frei, mit Rucksack"},
+ "Schulterdrücken mit Rucksack":{s:["Rucksack gut packen, Reißverschluss zu, oben an Griff und Seiten greifen.","Stand hüftbreit, Po und Bauch fest, Rucksack vor der Brust auf Schulterhöhe.","Gerade über den Kopf drücken.","Langsam zurück auf Schulterhöhe."],f:["Hohlkreuz → Rippen runter, Po anspannen.","Rucksack kippt nach vorn → nah am Gesicht vorbei nach oben drücken.","Schwung aus den Beinen → Knie ruhig lassen."],l:"Rucksack leichter oder sitzend",x:"Rucksack schwerer oder 3 s runter"},
+ "Einarmiges Rudern mit Rucksack":{s:["Hand und Knie auf einen stabilen Stuhl oder das Bett, Rücken gerade.","Rucksack am Griff oder Träger halten, Arm gestreckt nach unten.","Ellbogen nach hinten zur Hüfte ziehen.","Oben kurz halten, langsam runter."],f:["Oberkörper dreht mit → Schultern parallel zum Boden.","Rundrücken → Brust raus.","Träger reißt oder rutscht → Rucksack prüfen, schwere Sachen unten."],l:"Leichterer Rucksack",x:"Schwerer oder oben 2 s halten"},
+ "Trizeps über Kopf mit Rucksack":{s:["Rucksack mit beiden Händen unten am Boden des Rucksacks halten, Inhalt fest verpackt.","Über den Kopf heben, Ellbogen zeigen nach oben.","Rucksack langsam hinter den Kopf runterlassen, Oberarme bleiben neben dem Kopf.","Unterarme wieder nach oben strecken."],f:["Ellbogen gehen zur Seite → Ellbogen nach vorn oben.","Hohlkreuz → Bauch fest oder im Sitzen machen.","Rucksack rutscht → fester greifen, nicht zu voll packen."],l:"Leichterer Rucksack, sitzend",x:"Schwerer oder langsamer runter"},
+ "Seitheben mit Wasserflaschen":{s:["Zwei gleich volle Flaschen, Deckel fest zu.","Aufrecht stehen, Arme leicht gebeugt.","Arme seitlich bis Schulterhöhe heben, Ellbogen führen.","Langsam runter (3 s)."],f:["Schwung aus dem Körper → ruhig stehen, langsamer.","Schultern ziehen hoch → Schultern unten lassen.","Zu leicht → langsamer machen und oben 1 s halten."],l:"Kleinere Flaschen",x:"Größere Flaschen oder 4 s runter"},
+ "Bulgarian Split Squat mit Rucksack":{s:["Rucksack fest auf, Gurte eng.","Hinteren Fuß auf einen stabilen Stuhl oder das Bett, der Stuhl steht an der Wand und rutscht nicht.","Gerade runter, bis das hintere Knie fast am Boden ist, vorderes Knie über dem Fuß.","Über die ganze vordere Fußsohle hochdrücken."],f:["Vorderes Knie knickt nach innen → Knie über den mittleren Zehen.","Stuhl rutscht → an die Wand stellen oder Bett nehmen.","Ferse hebt ab → vorderen Fuß weiter nach vorn."],l:"Ohne Rucksack",x:"Rucksack schwerer oder 3 s runter"},
+ "Rumänisches Kreuzheben mit Rucksack":{s:["Rucksack vor dem Körper an beiden Trägern oder am Griff halten.","Knie leicht beugen und so lassen.","Hüfte nach hinten schieben, Rücken gerade, Rucksack bleibt nah an den Beinen.","Runter bis du hinten am Oberschenkel stark ziehst, dann Hüfte nach vorn und aufrichten."],f:["Rücken wird rund → nur so tief, wie der Rücken gerade bleibt.","Knie beugen sich immer mehr → Bewegung kommt aus der Hüfte.","Rucksack pendelt weg → nah am Körper führen."],l:"Ohne Gewicht, nur Hüftbewegung üben",x:"Einbeinig mit Rucksack"},
+ "Curls mit Rucksack":{s:["Rucksack am Griff oder an beiden Trägern halten, Arme gestreckt.","Ellbogen am Körper lassen.","Nur die Unterarme nach oben beugen.","Langsam runterlassen (2–3 s)."],f:["Schwung aus dem Rücken → ruhig stehen, leichter nehmen.","Ellbogen gehen nach vorn → Ellbogen an den Rippen lassen.","Halbe Bewegung → unten ganz strecken."],l:"Leichterer Rucksack",x:"Schwerer oder 4 s runter"},
+ "Ausfallschritt rückwärts mit Rucksack":{s:["Rucksack fest auf, Gurte eng.","Großen Schritt nach hinten, hinteres Knie fast bis zum Boden.","Vorderes Knie über dem Fuß, Oberkörper aufrecht.","Über die vordere Ferse zurück in den Stand."],f:["Vorderes Knie knickt nach innen → Knie über den mittleren Zehen.","Oberkörper fällt nach vorn → Brust hoch, Bauch fest.","Wackeln → Füße hüftbreit, nicht auf einer Linie."],l:"Ohne Rucksack",x:"Bulgarian Split Squat mit Rucksack"},
+ "Einbeiniges Kreuzheben mit Rucksack":{s:["Rucksack in der Hand auf der Seite des freien Beins.","Auf einem Bein, Knie leicht gebeugt.","Hüfte nach hinten schieben, freies Bein gerade nach hinten, Rücken gerade.","Hüfte nach vorn schieben und aufrichten."],f:["Hüfte dreht auf → Zehen vom hinteren Bein zeigen zum Boden.","Rücken rund → weniger tief.","Wackeln → andere Hand leicht an die Wand."],l:"Ohne Rucksack, mit Wand",x:"Rucksack schwerer"},
+ "Rudern unter dem Tisch, Füße erhöht":{s:["Schweren, stabilen Tisch nehmen, der nicht kippt. Füße auf einen Stuhl in gleicher Höhe.","Tischkante schulterbreit greifen, Körper waagerecht und gerade.","Brust zur Kante ziehen, Schulterblätter zusammen.","Langsam runter."],f:["Hüfte hängt → Po fest.","Tisch hebt sich → Gewicht auf den Tisch oder anderen Tisch.","Stuhl rutscht weg → Stuhl an die Wand oder auf einen Teppich stellen."],l:"Rudern unter dem Tisch mit Füßen am Boden",x:"Mit Rucksack auf der Brust"},
+ "Rudern unter dem Tisch, Untergriff":{s:["Schweren, stabilen Tisch nehmen, der nicht kippt.","Tischkante im Untergriff (Handflächen zu dir) schulterbreit greifen.","Körper gerade, Brust zur Kante ziehen, Ellbogen nah am Körper.","Langsam runter."],f:["Hüfte hängt → Po fest.","Ellbogen gehen zur Seite → Ellbogen an den Rippen entlang.","Tisch wackelt → Gewicht drauf oder schwereren Tisch."],l:"Knie gebeugt",x:"Füße erhöht"},
+ "Skill: Explosive Liegestütz":{s:["Normale Liegestützposition, Körper gerade.","Kontrolliert runter.","So schnell und kräftig hochdrücken, dass die Hände kurz vom Boden abheben.","Mit leicht gebeugten Armen weich landen und direkt die nächste."],f:["Hüfte knickt ein → Bauch und Po fest.","Harte Landung mit gestreckten Armen → weich in die Ellbogen fallen.","Zu viele Wiederholungen → nur so viele, wie wirklich explosiv sind."],l:"Explosiv an einer Erhöhung (Tisch, Bank)",x:"Klatsch-Liegestütz"},
+ "Beinheben liegend":{s:["Auf den Rücken legen, Hände unter den Po oder neben den Körper.","Unteren Rücken in den Boden drücken.","Beine gestreckt anheben bis etwa senkrecht.","Langsam runter, nur so tief, wie der Rücken am Boden bleibt."],f:["Hohlkreuz unten → Beine nicht so tief ablassen.","Schwung → langsam, 3 s runter.","Nacken spannt → Kopf liegen lassen."],l:"Knie gebeugt",x:"Oben Po leicht vom Boden heben"},
+ "Rudern mit Handtuch an der Tür":{s:["Tür schließen und abschließen. Stell dich auf die Seite, auf der die Tür von dir weg aufgeht, dann ziehst du sie beim Rudern in den Rahmen.","Stabiles Handtuch um beide Türklinken legen, beide Enden fest greifen. Erst mit wenig Gewicht testen.","Füße nah an der Tür, nach hinten lehnen, Körper gerade, Arme gestreckt.","Brust zur Tür ziehen, Schulterblätter zusammen, langsam zurück."],f:["Tür ist nicht abgeschlossen → immer abschließen, sonst fällst du.","Hüfte knickt ein → Po fest, Körper bleibt ein Brett.","Klinke biegt oder wackelt → aufhören, Rudern unter dem Tisch machen."],l:"Aufrechter stehen",x:"Füße näher an die Tür, flacher lehnen"},
+ "Liegestütz":{s:["Hände etwas breiter als schulterbreit, Körper gerade wie ein Brett.","Bauch und Po anspannen.","Langsam runter, bis die Brust fast den Boden berührt, Ellbogen etwa 45 Grad vom Körper.","Hochdrücken, beim Hochdrücken ausatmen."],f:["Hüfte hängt durch → Po und Bauch fest.","Ellbogen gehen weit zur Seite → schräg nach hinten.","Nur halb runter → Brust bis kurz über den Boden."],l:"Hände auf einer Erhöhung (Tisch, Bank)",x:"Tiefe Liegestütz oder Füße erhöht"},
+ "Dips am Barren, +Gewicht":{s:["Gewicht mit Dip-Gürtel oder Rucksack befestigen, damit nichts schaukelt.","Stütz mit gestreckten Armen, Schultern runter, Oberkörper leicht vor.","Langsam runter, bis die Oberarme waagerecht sind.","Kräftig hochdrücken."],f:["Schultern gehen zu den Ohren → aktiv runterdrücken.","Zu tief mit Gewicht → nur bis Oberarm waagerecht.","Gewicht schaukelt → Kette kürzer, Beine ruhig."],l:"Dips ohne Zusatzgewicht",x:"Mehr Gewicht"},
+ "Klimmzug oder Latzug":{s:["Stange etwas breiter als schulterbreit greifen.","Schultern runter und hinten, Brust raus.","Stange zur oberen Brust ziehen (Latzug) oder Brust zur Stange (Klimmzug).","Kontrolliert zurück, bis die Arme gestreckt sind."],f:["Zurücklehnen und Schwung → Oberkörper nur leicht zurück, ruhig.","Stange hinter den Kopf → immer vor den Kopf.","Halbe Bewegung → oben Arme ganz strecken."],l:"Latzug mit weniger Gewicht",x:"Klimmzug mit Zusatzgewicht"},
+ "Schulterdrücken Kurzhantel sitzend":{s:["Lehne fast senkrecht, Rücken an die Lehne, Füße fest am Boden.","Hanteln auf Schulterhöhe, Ellbogen leicht vor dem Körper.","Nach oben drücken, bis die Arme fast gestreckt sind.","Langsam zurück auf Schulterhöhe."],f:["Hohlkreuz, Rücken löst sich → Rücken an der Lehne lassen.","Ellbogen ganz zur Seite → leicht nach vorn drehen.","Hanteln knallen oben zusammen → oben über den Schultern halten."],l:"Leichtere Hanteln",x:"Mehr Gewicht oder stehend"},
+ "Kabelrudern sitzend":{s:["Füße auf die Stützen, Knie leicht gebeugt, aufrecht sitzen.","Griff mit gestreckten Armen halten, Brust raus.","Griff zum Bauch ziehen, Ellbogen nah am Körper, Schulterblätter zusammen.","Langsam nach vorn lassen, Oberkörper bleibt fast still."],f:["Schaukeln mit dem Oberkörper → nur leicht bewegen, Gewicht runter.","Rundrücken vorne → Brust raus lassen.","Schultern ziehen hoch → Schultern runter."],l:"Weniger Gewicht",x:"Mehr Gewicht oder hinten 2 s halten"},
+ "Trizepsdrücken am Kabel":{s:["Vor das Kabel stellen, Seil oder Stange von oben greifen.","Ellbogen an den Körper legen und dort lassen.","Nur die Unterarme nach unten strecken, unten Seil leicht auseinanderziehen.","Langsam hochlassen bis etwa 90 Grad im Ellbogen."],f:["Ellbogen wandern nach vorn → Ellbogen fest an den Rippen.","Oberkörper drückt mit → aufrecht stehen, leichter nehmen.","Zu schnell hoch → 2 s zurück."],l:"Weniger Gewicht",x:"Einarmig oder mehr Gewicht"},
+ "Seitheben Kurzhantel":{s:["Aufrecht stehen, Hanteln neben dem Körper, Arme leicht gebeugt.","Arme seitlich bis Schulterhöhe heben, Ellbogen führen.","Oben kurz halten.","Langsam runter (2–3 s)."],f:["Schwung aus dem Körper → leichter nehmen.","Schultern ziehen hoch → Schultern unten lassen.","Zu schwer → lieber leicht und sauber, der Muskel ist klein."],l:"Leichtere Hanteln",x:"Langsamer runter oder mehr Gewicht"},
+ "Kniebeuge Langhantel":{s:["Stange auf den oberen Rücken (nicht auf den Nacken), Hände fest, Ellbogen nach unten.","Füße etwa schulterbreit, Zehen leicht nach außen.","Tief einatmen, Bauch fest, Hüfte und Knie gleichzeitig beugen, Knie gehen in Richtung Zehen.","So tief, wie der Rücken gerade bleibt, dann über den ganzen Fuß hochdrücken und ausatmen. Sicherungen im Rack einstellen."],f:["Knie knicken nach innen → Knie aktiv nach außen über die Zehen drücken.","Fersen heben ab → Gewicht auf den ganzen Fuß, evtl. Schuhe mit fester Sohle.","Rücken rundet sich unten → nur so tief, wie der Rücken gerade bleibt."],l:"Kniebeuge mit Kurzhantel vor der Brust (Goblet)",x:"Mehr Gewicht oder unten 2 s Pause"},
+ "Rumänisches Kreuzheben Langhantel":{s:["Stange im Stand halten, Hände knapp außerhalb der Beine, Knie leicht gebeugt.","Hüfte nach hinten schieben, Rücken gerade, Stange gleitet an den Oberschenkeln runter.","Runter bis du hinten stark ziehst (meist knapp unter Knie), Schienbeine bleiben fast senkrecht.","Hüfte nach vorn schieben, oben Po anspannen, nicht nach hinten lehnen."],f:["Rücken wird rund → weniger tief, Brust raus.","Stange weit vor den Beinen → an den Beinen entlangführen.","Knie beugen immer mehr → Knie fast fest, Bewegung aus der Hüfte."],l:"Mit Kurzhanteln oder leerer Stange",x:"Mehr Gewicht oder 3 s runter"},
+ "Beinbeuger Maschine":{s:["Maschine so einstellen, dass das Knie auf Höhe der Drehachse ist.","Polster knapp über der Ferse.","Fersen zum Po ziehen, Hüfte bleibt auf dem Polster.","Langsam zurück (2–3 s)."],f:["Hüfte hebt sich → Gewicht runter, Hüfte ins Polster drücken.","Schwung → oben kurz halten.","Halbe Bewegung → ganz strecken und ganz beugen."],l:"Weniger Gewicht",x:"Einbeinig oder mehr Gewicht"},
+ "Wadenheben Maschine":{s:["Schultern unter die Polster, Fußballen auf die Kante.","Beine gestreckt, Knie nicht durchdrücken.","Fersen ganz tief runterlassen, 1 s halten.","So hoch wie möglich drücken, oben 1 s halten."],f:["Wippen → unten und oben Pause.","Knie beugen mit → Beine fast gestreckt lassen.","Halbe Bewegung → ganz tief und ganz hoch."],l:"Weniger Gewicht",x:"Mehr Gewicht oder 3 s runter"},
+ "Bankdrücken":{s:["Auf die Bank legen, Augen unter der Stange, Füße fest am Boden.","Schulterblätter zusammen und runter, leichter Bogen im Rücken, Po bleibt auf der Bank.","Stange etwas breiter als schulterbreit, langsam zur unteren Brust senken, Ellbogen etwa 45 Grad vom Körper.","Hochdrücken. Bei schwerem Gewicht mit Partner oder Sicherungen arbeiten."],f:["Ellbogen ganz zur Seite → schräg nach unten, Schulter wird geschont.","Stange springt von der Brust → kurz und kontrolliert berühren.","Po hebt ab → Po auf der Bank, Kraft aus den Füßen."],l:"Kurzhantel-Bankdrücken oder weniger Gewicht",x:"Mehr Gewicht oder 1 s Pause auf der Brust"},
+ "Latzug Untergriff":{s:["Stange schulterbreit im Untergriff greifen, Oberschenkel unter die Polster.","Schultern runter, Brust raus.","Stange zur oberen Brust ziehen, Ellbogen nach unten zu den Rippen.","Langsam hochlassen, bis die Arme gestreckt sind."],f:["Weit zurücklehnen → Oberkörper nur leicht nach hinten.","Schwung → Gewicht runter.","Oben nicht strecken → ganz hochlassen."],l:"Weniger Gewicht",x:"Klimmzug Untergriff"},
+ "Schrägbankdrücken Kurzhantel":{s:["Bank auf ca. 30 Grad stellen, Rücken an die Lehne, Füße fest.","Schulterblätter zusammen und runter.","Hanteln auf Brusthöhe, Ellbogen etwas unter den Schultern.","Nach oben drücken, oben Hanteln nah zusammen, langsam zurück."],f:["Bank zu steil → nicht über 45 Grad, sonst wird es Schulterdrücken.","Ellbogen ganz zur Seite → leicht zum Körper.","Hanteln fallen unkontrolliert → 2 s runter."],l:"Leichtere Hanteln",x:"Mehr Gewicht"},
+ "Brustgestütztes Rudern":{s:["Mit der Brust auf die Schrägbank oder das Polster legen.","Gewichte hängen gestreckt nach unten.","Ellbogen nach hinten ziehen, Schulterblätter zusammen.","Langsam runterlassen."],f:["Brust hebt vom Polster → Brust bleibt liegen, leichter nehmen.","Schultern ziehen hoch → Schultern runter.","Nur aus den Armen → an die Ellbogen denken."],l:"Weniger Gewicht",x:"Mehr Gewicht oder oben 2 s halten"},
+ "Curls Kurzhantel":{s:["Aufrecht stehen, Hanteln neben dem Körper, Handflächen nach vorn.","Ellbogen an den Rippen lassen.","Hanteln nach oben beugen, oben kurz anspannen.","Langsam runter (2–3 s), unten ganz strecken."],f:["Schwung aus dem Rücken → ruhig stehen, leichter nehmen.","Ellbogen gehen nach vorn → Ellbogen an den Rippen.","Halbe Bewegung → unten ganz strecken."],l:"Leichtere Hanteln",x:"Mehr Gewicht oder Schrägbank-Curls"},
+ "Trizeps über Kopf am Kabel":{s:["Rücken zum Kabel, Seil über dem Kopf, ein Fuß vor.","Ellbogen zeigen nach vorn oben, Oberarme neben dem Kopf.","Unterarme nach vorn oben strecken.","Langsam zurück, Dehnung im Trizeps spüren."],f:["Ellbogen gehen auseinander → eng halten.","Oberkörper kippt mit → Bauch fest, stabil stehen.","Zu schnell zurück → 2 s."],l:"Weniger Gewicht",x:"Mehr Gewicht oder einarmig"},
+ "Beinpresse":{s:["Rücken und Po fest ans Polster, Füße schulterbreit auf der Platte.","Sicherung lösen, Beine fast gestreckt.","Langsam runter, bis die Knie etwa 90 Grad oder etwas tiefer sind, Po bleibt am Polster.","Über den ganzen Fuß hochdrücken, Knie oben nicht durchdrücken."],f:["Po rollt vom Polster ab → nicht so tief.","Knie knicken nach innen → Knie über den Zehen.","Knie oben durchgedrückt → leicht gebeugt lassen."],l:"Weniger Gewicht",x:"Mehr Gewicht oder einbeinig"},
+ "Hip Thrust":{s:["Oberer Rücken an die Bankkante, Stange (mit Polster) über der Hüfte.","Füße hüftbreit, so dass die Schienbeine oben senkrecht sind.","Hüfte hochdrücken, bis Oberkörper und Oberschenkel eine Linie sind, Kinn leicht zur Brust.","Oben Po 1 s fest anspannen, langsam runter."],f:["Hohlkreuz oben → Rippen runter, Bewegung aus dem Po.","Füße zu weit weg → Beinbeuger übernimmt, Füße näher ran.","Nicht ganz hoch → oben voll strecken."],l:"Glute Bridge am Boden",x:"Mehr Gewicht oder einbeinig"},
+ "Beinbeuger sitzend":{s:["Knie auf Höhe der Drehachse einstellen, Oberschenkel-Polster fest.","Polster knapp über der Ferse.","Fersen nach unten hinten ziehen, so weit es geht.","Langsam zurück (2–3 s)."],f:["Hüfte rutscht hoch → Oberschenkelpolster enger stellen.","Schwung → oben kurz halten.","Nicht ganz strecken → ganz zurücklassen."],l:"Weniger Gewicht",x:"Mehr Gewicht oder einbeinig"},
+ "Beinstrecker":{s:["Knie auf Höhe der Drehachse, Polster vorn knapp über dem Fuß.","Rücken an die Lehne, Griffe halten.","Beine nach oben strecken, oben 1 s anspannen.","Langsam runter (2–3 s)."],f:["Schwung → oben halten, langsam runter.","Po hebt vom Sitz → Griffe fest, Gewicht runter.","Schmerz im Knie → Bewegung kleiner, Gewicht runter."],l:"Weniger Gewicht",x:"Mehr Gewicht oder einbeinig"},
+ "Kabel-Crunch":{s:["Vor dem Kabel knien, Seil neben dem Kopf halten.","Hüfte bleibt still, Po nicht auf die Fersen setzen.","Oberkörper einrollen, Ellbogen Richtung Knie, ausatmen.","Langsam wieder aufrollen."],f:["Bewegung kommt aus der Hüfte → Rücken rund einrollen, Hüfte bleibt.","Mit den Armen ziehen → Hände bleiben am Kopf.","Zu schwer → leichter und voll einrollen."],l:"Crunch am Boden",x:"Mehr Gewicht oder oben 1 s halten"},
+ "Negative Klimmzüge, 5 s runter":{s:["Mit einem Stuhl oder Sprung in die obere Position, Kinn über der Stange.","Schultern runter, Bauch fest.","So langsam wie möglich runterlassen, mindestens 5 s zählen.","Unten ganz strecken, dann wieder hoch steigen. Stuhl steht stabil."],f:["Unten fällst du schnell durch → gleichmäßig bremsen bis ganz unten.","Zu viele Wiederholungen → aufhören, wenn du keine 5 s mehr schaffst.","Hochspringen ist wackelig → stabilen Stuhl nehmen und hochsteigen."],l:"Kürzer bremsen (3 s) oder mit Gummiband",x:"8–10 s runter oder mit Rucksack"}
+};
+
+</script>
 <script>
 (function(){
 "use strict";
@@ -324,15 +896,15 @@ function sessOf(x){if(!x)return null;if(x.training&&x.training.sess&&trainedDay(
 function sname(o){return o=="box"?"Boxen":o=="frei"?"Pause":(S[o]?S[o].name:o)}
 function historyBefore(id){return Object.keys(days).filter(function(k){return /^\d{4}-/.test(k)&&k<id&&sessOf(days[k])}).sort().map(function(k){return{id:k,s:sessOf(days[k])}})}
 function queue(id,p,n){var cyc=cycleOf(p),h=historyBefore(id),pos=-1,boxAfter=false,i;
- for(i=h.length-1;i>=0;i--){if(h[i].s!="box"){pos=cyc.indexOf(h[i].s);break}boxAfter=true}
+ for(i=h.length-1;i>=0;i--){if(h[i].s!="box"&&h[i].s!="lauf"){pos=cyc.indexOf(h[i].s);break}boxAfter=true}
  var st=pos>=0?(pos+1)%cyc.length:0;
- if(pos>=0&&cyc[st]=="box"&&boxAfter)st=(st+1)%cyc.length;
+ if(pos>=0&&(cyc[st]=="box"||cyc[st]=="lauf")&&boxAfter)st=(st+1)%cyc.length;
  var out=[];for(i=0;i<n;i++)out.push(cyc[(st+i)%cyc.length]);return out}
 /* Der Plan folgt dem, was wirklich gemacht wurde: nächste Einheit = nächste in der Reihenfolge nach der letzten erledigten. */
 function plan(date){
  var w=weekOf(date), p=phaseNow(w), id=iso(date), x=days[id]||{};
  if(w<1)return{t:"vor",w:w,p:p};
- if(w>26)return{t:"ende",w:w,p:p};
+ if(w>wochen())return{t:"ende",w:w,p:p};
  var h=historyBefore(id), last=h.length?h[h.length-1]:null, k;
  var gap=last?Math.round((date-parse(last.id))/86400000):null;
  var seq=h.map(function(e){return parse(e.id)}).concat([date]);
@@ -343,10 +915,10 @@ function plan(date){
  else{
   var run=0;for(k=1;k<=3;k++){if(sessOf(days[iso(addDays(date,-k))]))run++;else break}
   var wk=0;for(k=1;k<=6;k++){if(sessOf(days[iso(addDays(date,-k))]))wk++}
-  var cap=p.k=="abi"?3:(p.k=="ein"||p.k=="ram")?4:6;
+  var cap=capOf(p);
   if(run>=3){t="frei";why="3 Tage am Stück trainiert, heute Pause"}
   else if(wk>=cap){t="frei";why="Pensum der letzten 7 Tage ist voll"}
-  else if(p.k!="auf"&&p.k!="lei"&&run>=1&&q[0]!="box"){t="frei";why="in dieser Phase ein Tag Pause zwischen Krafttagen"}
+  else if(p.k!="auf"&&p.k!="lei"&&run>=1&&q[0]!="box"&&q[0]!="lauf"){t="frei";why="in dieser Phase ein Tag Pause zwischen Krafttagen"}
   else{t=q[0];why=gap==null?"dein Start":gap>=10?gap+" Tage Pause, Wiedereinstieg":"als Nächstes in deiner Reihenfolge"}
  }
  return{t:t,w:w,p:p,why:why,q:q};
@@ -359,7 +931,7 @@ function setsFor(base,w,p){
 function boxFocus(w,p){
  if(p.k=="ram")return["15 Min locker","3 × 2 Min ruhige Technik. Nichts Neues."];
  if(p.k=="abi")return["20 Min halten","5 Min Aufwärmen, 4 × 2–3 Min mit den Korrekturen aus dem Verein. 1 Video pro Woche."];
- if(w==8||w==19)return["Leichte Woche","Nur wiederholen, halber Umfang."];
+ if(p.k=="lei")return["Leichte Woche","Nur wiederholen, halber Umfang."];
  if(w<=4)return["Monat 1: Stand, Schritt, Jab, Cross","Drills: Stand, Schritt-Leiter, Jab, Cross, Treffpunkt. Parry gegen den Jab. Runden 3 × 2 Min."];
  if(w<=8)return["Monat 2: Haken und Ausweichen","Haken in Zeitlupe, 1-2-3, Slip an der Schnur, Pull. Runden 4 × 2 Min."];
  if(w<=10)return["Monat 3: Abtauchen, Aufwärtshaken, Drehung","Roll unter der Schnur, Drehung, Themenrunden 3 × 3 Min."];
@@ -368,7 +940,7 @@ function boxFocus(w,p){
 }
 var BIG={dips:1,klimm:1,schulter:1,rudern:1,bss:1,rdl:1,liege:1,chin:1,c2b:1,ausf:1,ebkh:1,nordic:1};
 function boxRounds(w,p){
- if(p.k=="ram")return[3,120,60]; if(p.k=="abi")return[4,150,60]; if(w==8||w==19)return[2,120,60];
+ if(p.k=="ram")return[3,120,60]; if(p.k=="abi")return[4,150,60]; if(p.k=="lei")return[2,120,60];
  if(w<=4)return[3,120,60]; if(w<=8)return[4,120,60]; if(w<=10)return[3,180,60]; return[4,180,60];
 }
 var FOOD=[["m1","M","Mahlzeit",650,1],["m2","M","Mahlzeit",650,0],["m3","M","Mahlzeit",650,0],["d1","D","Drink",380,1],["d2","D","Drink",380,1],["s1","S","Snack",200,1],["s2","S","Snack",200,0]];
@@ -385,12 +957,12 @@ var FOODS=[
  ["Süzme-Joghurt, 150 g",200,9,15,6,"S"],["Quark 250 g mit Honig",330,30,11,26,"S"],["Milchreis, 200 g",230,7,6,38,"S"],["Müsli 60 g + 200 ml Milch",350,13,10,52,"S"],
  ["Simit",300,9,8,48,"S"],["Baklava, 2 Stück",260,4,15,28,"S"],["Olivenöl, 1 EL",120,0,14,0,""],["Butter, 10 g",72,0,8,0,""],["Maltodextrin, 30 g",115,0,0,29,""]
 ];
-function ziel(){var z=(days._cfg||{}).ziel;return z&&z.kcal?z:{kcal:3000,p:110,f:100,c:415}}
+function ziel(){return zielCalc()}
 /* Summe des Tages: eingetragene Lebensmittel zählen genau, angetippte Bausteine ohne Eintrag als Schätzung. */
 function totals(x){var t=[0,0,0,0],used={};(x.items||[]).forEach(function(it){t[0]+=it.kcal||0;t[1]+=it.p||0;t[2]+=it.f||0;t[3]+=it.c||0;if(it.b)used[it.b]=1});
  FOOD.forEach(function(f){if((x.essen||{})[f[0]]&&!used[f[0]]){var e=EST[f[1]];for(var i=0;i<4;i++)t[i]+=e[i]}});return t}
-function suggest(rk,rp){var out=[],pool=FOODS.slice();
- for(var n=0;n<3&&rk>150;n++){var best=null,bs=0;pool.forEach(function(f){if(f[1]>rk+100||out.some(function(o){return o[0].slice(0,5)==f[0].slice(0,5)}))return;var s=f[1]/rk+(rp>10?0.5*Math.min(f[2],rp)/rp:0);if(s>bs){bs=s;best=f}});if(!best)break;out.push(best);pool.splice(pool.indexOf(best),1);rk-=best[1];rp-=best[2]}
+function suggest(rk,rp){var out=[],pool=foodsOk();
+ for(var n=0;n<3&&rk>150;n++){var best=null,bs=0;pool.forEach(function(f){if(f[1]>rk+100||out.some(function(o){return o[0].slice(0,5)==f[0].slice(0,5)}))return;var s=PR.ziel=="zu"?f[1]/rk+(rp>10?0.5*Math.min(f[2],rp)/rp:0):f[2]/Math.max(f[1],60)+0.2*f[1]/rk;if(s>bs){bs=s;best=f}});if(!best)break;out.push(best);pool.splice(pool.indexOf(best),1);rk-=best[1];rp-=best[2]}
  return out}
 function addItem(x,it,art){if(art){var slot=FOOD.filter(function(f){return f[1]==art&&!x.essen[f[0]]})[0];if(slot){x.essen[slot[0]]=true;it.b=slot[0]}}x.items=x.items||[];x.items.push(it)}
 
@@ -425,7 +997,7 @@ function save(id){
 /* ---------- Berechnungen ---------- */
 function foodState(e){
  var kcal=0,n=0; FOOD.forEach(function(f){if(e[f[0]]){kcal+=f[3];n++}});
- var mt=e.d1&&e.d2&&(e.m1||e.m2||e.m3)&&(e.s1||e.s2);
+ var mt=minOk(e);
  return{kcal:kcal,n:n,min:!!mt};
 }
 function trainedDay(d){var t=d.training;if(!t||!t.sess)return false;var done=0;Object.keys(t.sets||{}).forEach(function(k){(t.sets[k]||[]).forEach(function(s){if(s&&s.ok)done++})});return done>0||!!t.fertig}
@@ -441,8 +1013,9 @@ function verdict(){
  if(weekOf(addDays(m,-7))<3)return{c:"blue",t:"Die ersten zwei Wochen zählen nicht. Wasser und Darminhalt verfälschen die Waage. Einfach wiegen und essen."};
  if(!w0||!w1||!w2)return{c:"blue",t:"Für das Urteil brauche ich drei Wochen mit Gewicht. Wieg dich jeden Morgen."};
  var a=w0.avg-w1.avg, b=w1.avg-w2.avg;
- if(a<0.3&&b<0.3)return{c:"red",t:"Zwei Wochen unter +0,3 kg. Ab heute: 30 g Maltodextrin in einen Drink. Reicht das nicht, kommt ein dritter Drink dazu."};
- if(a>0.7&&b>0.7)return{c:"warn",t:"Zwei Wochen über +0,7 kg. Ein Snack weniger am Tag."};
+ var T=tempo(),zu=PR.ziel=="zu",abn=PR.ziel=="ab";
+ if(a<T[0]&&b<T[0])return{c:"red",t:PR.ich?"Zwei Wochen unter +0,3 kg. Ab heute: 30 g Maltodextrin in einen Drink. Reicht das nicht, kommt ein dritter Drink dazu.":zu?"Zwei Wochen zu langsam. Ab heute 200–300 kcal mehr am Tag, am leichtesten als Drink.":abn?"Du nimmst schneller ab als geplant. 150–200 kcal mehr am Tag, sonst geht Muskel mit.":"Dein Gewicht fällt. 150–200 kcal mehr am Tag."};
+ if(a>T[1]&&b>T[1])return{c:"warn",t:zu?"Zwei Wochen über Plan. Ein Snack weniger am Tag.":abn?"Zwei Wochen kaum Abnahme. 200 kcal weniger am Tag oder 2000 Schritte mehr.":"Dein Gewicht steigt schneller als geplant. 150–200 kcal weniger am Tag."};
  return{c:"ok",t:"Tempo passt ("+(a>=0?"+":"")+f1(a)+" kg letzte Woche). Nichts ändern."};
 }
 function lastLog(exId,beforeId){
@@ -454,31 +1027,32 @@ function exLogs(exId,beforeId){var out=[];Object.keys(days).filter(function(k){r
 /* Feste Regeln statt KI: schaut auf die letzten Tage und meldet höchstens zwei Dinge. */
 function coach(x,p,d,fs){
  var n=[],hr=new Date().getHours(),id=iso(d),k,y=days[iso(addDays(d,-1))];
- if(p.w<1||p.w>26)return n;
+ if(p.w<1||p.w>wochen())return n;
  var v=verdict(); if(v.c=="red"||v.c=="warn")n.push([v.c,v.t]);
- if(hr>=18&&fs.n<=3)n.push(["red","Nach 18 Uhr und erst "+fs.n+" von 7 Bausteinen. Hol flüssig auf: jetzt ein Drink, in 90 Minuten ein Snack. Trinken geht auch ohne Hunger."]);
- else if(y&&!foodState(y.essen||{}).min&&!fs.min)n.push(["warn","Gestern hat der Mindesttag gefehlt. Heute zuerst die zwei Drinks, dann der Rest."]);
+ if(PR.ziel=="zu"&&hr>=18&&fs.n<=3)n.push(["red","Nach 18 Uhr und erst "+fs.n+" von 7 Bausteinen. Hol flüssig auf: jetzt ein Drink, in 90 Minuten ein Snack. Trinken geht auch ohne Hunger."]);
+ else if(y&&!foodState(y.essen||{}).min&&!fs.min)n.push(["warn",(PR.ziel=="zu"?"Gestern hat der Mindesttag gefehlt. Heute zuerst die zwei Drinks, dann der Rest.":"Gestern hat der Mindesttag gefehlt. Heute zuerst die Eiweiß-Bausteine.")]);
  var wg=0;for(k=1;k<=3;k++){var q=days[iso(addDays(d,-k))];if(q&&num(q.gewicht)!=null)wg++}
  if(!wg&&x.gewicht==null&&p.w>1)n.push(["blue","Seit 3 Tagen nicht gewogen. Ohne Zahlen kann der Plan nicht steuern. Morgen früh auf die Waage."]);
  var late=0;for(k=0;k<5;k++){var a=(days[iso(addDays(d,-k))]||{}).auf;if(a&&a>"10:00")late++}
  if(late>=3)n.push(["warn","An "+late+" der letzten 5 Tage nach 10 Uhr aufgestanden. Eine feste Aufstehzeit bringt Hunger am Morgen und besseren Schlaf."]);
  if(S[p.t]&&!p.p.back)S[p.t].ex.some(function(e){if(!BIG[e[0]])return false;var l=exLogs(e[0],id);if(l.length>=3&&l[0].kg==l[1].kg&&l[1].kg==l[2].kg&&l[0].r<=l[1].r&&l[1].r<=l[2].r){n.push(["blue",EX[e[0]][0]+": seit 3 Einheiten kein Fortschritt. Erst Essen und Schlaf der Woche prüfen. Passt beides, heute einen Satz mehr."]);return true}return false});
- var st=streak(); if(!n.length&&st>=7)n.push(["ok",st+" Tage Mindesttag in Folge. Genau so entsteht Zunahme."]);
+ var st=streak(); if(!n.length&&st>=7)n.push(["ok",st+" Tage Mindesttag in Folge. Genau so entsteht "+TX().wort+"."]);
  return n.slice(0,2)}
 function prognose(){
  var m=monday(today()),a=weekAvg(addDays(m,-7)),b=weekAvg(addDays(m,-14)),c=weekAvg(m)||a;if(!c)return"";
- var cur=c.avg,pc=Math.max(0,Math.min(100,(cur-53)/9*100));
- var h='<div class="card"><div class="spread"><h2>Dein Weg</h2><span class="mono muted">53 → 62 kg</span></div><div class="bar"><i style="width:'+pc.toFixed(0)+'%"></i></div><p><b>'+f1(cur)+' kg</b> im Wochenschnitt · '+(cur>=53?'+':'')+f1(cur-53)+' kg seit dem Start</p>';
- if(cur>=62)h+='<p class="flag ok">Erstes Ziel erreicht. Weiter nach dem 3-Jahres-Fahrplan im Wissensheft, Kapitel 20.</p>';
- else if(a&&b){var r=a.avg-b.avg,wk=(62-cur)/r;h+=r>0.05&&wk<=52?'<p class="muted">Tempo zuletzt: +'+f1(r)+' kg pro Woche. Bei dem Tempo bist du um den '+fmt(addDays(today(),Math.round(wk*7)))+' bei 62 kg.</p>':'<p class="muted">Zuletzt '+(r>=0?'+':'')+f1(r)+' kg pro Woche. Das ist zu langsam für 62 kg. Im Tab Woche steht, was du änderst.</p>'}
- else h+='<p class="muted">Ab zwei vollen Wochen mit Gewicht steht hier, wann du bei 62 kg bist.</p>';
+ var cur=c.avg,K0=PR.kg0,ZK=PR.zkg||K0,pc=ZK==K0?100:Math.max(0,Math.min(100,(cur-K0)/(ZK-K0)*100));
+ var h='<div class="card"><div class="spread"><h2>Dein Weg</h2><span class="mono muted">'+f1(K0)+' → '+f1(ZK)+' kg</span></div><div class="bar"><i style="width:'+pc.toFixed(0)+'%"></i></div><p><b>'+f1(cur)+' kg</b> im Wochenschnitt · '+(cur>=K0?'+':'')+f1(cur-K0)+' kg seit dem Start</p>';
+ if(ZK!=K0&&(ZK>K0?cur>=ZK:cur<=ZK))h+='<p class="flag ok">'+(PR.ich?'Erstes Ziel erreicht. Weiter nach dem 3-Jahres-Fahrplan im Wissensheft, Kapitel 20.':'Ziel erreicht. Im Profil ein neues Ziel setzen oder auf Halten stellen.')+'</p>';
+ else if(ZK==K0)h+='<p class="muted">Ziel ist Halten. Bleibt der Wochenschnitt in ±1 kg, passt alles.</p>';
+ else if(a&&b){var r=a.avg-b.avg,wk=(ZK-cur)/r;h+=wk>0&&Math.abs(r)>0.05&&wk<=52?'<p class="muted">Tempo zuletzt: '+(r>=0?'+':'')+f1(r)+' kg pro Woche. Bei dem Tempo bist du um den '+fmt(addDays(today(),Math.round(wk*7)))+' bei '+f1(ZK)+' kg.</p>':'<p class="muted">Zuletzt '+(r>=0?'+':'')+f1(r)+' kg pro Woche. So kommst du nicht bei '+f1(ZK)+' kg an. Im Tab Woche steht, was du änderst.</p>'}
+ else h+='<p class="muted">Ab zwei vollen Wochen mit Gewicht steht hier, wann du bei '+f1(ZK)+' kg bist.</p>';
  return h+'</div>'}
 function range(sess,exId){return(EXR[sess]&&EXR[sess][exId])||EX[exId][1]}
 
 /* ---------- Ansicht Heute ---------- */
 var view="heute", showRescue=false, showLog=false;
 function foodResults(){var r=el("fres"),q=el("fs");if(!r||!q)return;var s=q.value.trim().toLowerCase();
- r.innerHTML=FOODS.map(function(f,i){return[f,i]}).filter(function(a){return !s||a[0][0].toLowerCase().indexOf(s)>=0}).slice(0,s?12:6).map(function(a){return'<button class="btn ghost" data-addfood="'+a[1]+'">'+esc(a[0][0])+' <span class="mono muted">'+a[0][1]+'</span></button>'}).join("")}
+ r.innerHTML=FOODS.map(function(f,i){return[f,i]}).filter(function(a){return foodOk(a[0])&&(!s||a[0][0].toLowerCase().indexOf(s)>=0)}).slice(0,s?12:6).map(function(a){return'<button class="btn ghost" data-addfood="'+a[1]+'">'+esc(a[0][0])+' <span class="mono muted">'+a[0][1]+'</span></button>'}).join("")}
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
@@ -486,11 +1060,11 @@ function renderHeute(){
  var d=today(), id=iso(d), x=day(id), p=plan(d), fs=foodState(x.essen), st=streak();
  var h="";
  var title, sub;
- if(p.t=="vor"){title="Start Montag 30.11.";sub="Heute: Testwerte eintragen (Verlauf) und einkaufen."}
- else if(p.t=="ende"){title="26 Wochen geschafft";sub="Schick Claude deine Zahlen für den nächsten Plan."}
- else{title=S[p.t]?S[p.t].name:(p.t=="box"?"Boxen":p.t=="schulsport"?"Schulsport":"Frei");sub=p.p.n+(p.p.back?" · Wiedereinstieg: halbe Sätze":p.p.k=="auf"&&(p.w==3||p.w==4)?" · 1 Satz weniger":p.p.k=="lei"?" · halbe Sätze":"")+(p.why?" · "+p.why:"")}
- if(d.getDay()==0&&p.w>=1&&p.w<=26)sub+=" · Heute Wochencheck im Tab Woche";
- h+='<div class="hero"><span class="eyebrow">'+DN[d.getDay()]+' '+fmt(d)+(p.w>=1&&p.w<=26?' · Woche '+p.w+' von 26':'')+'</span><h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>';
+ if(p.t=="vor"){title="Start "+DN[START.getDay()]+" "+fmt(START);sub="Heute: Testwerte eintragen (Verlauf) und einkaufen."}
+ else if(p.t=="ende"){title=wochen()+" Wochen geschafft";sub="Schick Claude deine Zahlen für den nächsten Plan."}
+ else{title=S[p.t]?S[p.t].name:(p.t=="box"?"Boxen":p.t=="lauf"?"Laufen":p.t=="schulsport"?"Schulsport":"Frei");sub=p.p.n+(p.p.back?" · Wiedereinstieg: halbe Sätze":p.p.k=="auf"&&(p.w==3||p.w==4)?" · 1 Satz weniger":p.p.k=="lei"?" · halbe Sätze":"")+(p.why?" · "+p.why:"")}
+ if(d.getDay()==0&&p.w>=1&&p.w<=wochen())sub+=" · Heute Wochencheck im Tab Woche";
+ h+='<div class="hero"><span class="eyebrow">'+DN[d.getDay()]+' '+fmt(d)+(p.w>=1&&p.w<=wochen()?' · Woche '+p.w+' von '+wochen():'')+'</span><h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>';
  h+='<div class="score"><div><b>'+st+'</b><span>Tage in Folge Mindesttag</span></div><div><b>'+fs.n+'/7</b><span>Bausteine heute</span></div><div><b class="mono" style="font-family:var(--display)">'+(num(x.gewicht)!=null?f1(num(x.gewicht)):"–")+'</b><span>kg heute</span></div></div></div>';
 
  var nx=nextStep(x,p,d);
@@ -502,7 +1076,7 @@ function renderHeute(){
  h+='<div class="stack">';
  // Essen
  var tt=totals(x), zz=ziel(), zv=[zz.kcal+(x.laeufe||[]).reduce(function(s,l){return s+(l.kcal||0)},0),zz.p,zz.f,zz.c];
- h+='<div class="card"><div class="spread"><h2>Essen · 3-2-2</h2><span class="mono muted">≈ '+Math.round(tt[0])+' kcal</span></div>';
+ h+='<div class="card"><div class="spread"><h2>'+esc(TX().titel)+'</h2><span class="mono muted">≈ '+Math.round(tt[0])+' kcal</span></div>';
  h+='<div class="blocks">'+FOOD.map(function(f){return'<button class="blk'+(x.essen[f[0]]?' on':'')+(f[4]?' min':'')+'" data-food="'+f[0]+'" aria-pressed="'+(!!x.essen[f[0]])+'"><b>'+f[1]+'</b><span>'+f[2]+'</span></button>'}).join("")+'</div>';
  h+='<div class="macros">'+["kcal","Eiweiß","Fett","Kohlenh."].map(function(nm,i){return'<div><b class="mono">'+Math.round(tt[i])+'</b><span>von '+zv[i]+(i?' g ':' ')+nm+'</span><div class="bar"><i style="width:'+Math.min(100,Math.round(tt[i]/zv[i]*100))+'%"></i></div></div>'}).join("")+'</div>';
  var rk=zv[0]-tt[0], rp=zz.p-tt[1], sg=suggest(rk,rp);
@@ -512,9 +1086,9 @@ function renderHeute(){
  h+='<div class="frow"><input id="mi-n" class="fin" placeholder="Eigenes: Name"><input id="mi-k" class="fin" inputmode="decimal" placeholder="kcal"><input id="mi-p" class="fin" inputmode="decimal" placeholder="E"><input id="mi-f" class="fin" inputmode="decimal" placeholder="F"><input id="mi-c" class="fin" inputmode="decimal" placeholder="K"><button class="btn ghost" id="b-manual">+</button></div>';
  if((x.items||[]).length)h+='<table>'+x.items.map(function(it,i){return'<tr><td>'+esc(it.n)+'</td><td class="n">'+Math.round(it.kcal)+' kcal · '+Math.round(it.p||0)+' g E</td><td><button class="btn ghost" data-delitem="'+i+'" aria-label="'+esc(it.n)+' entfernen" style="padding:2px 9px">✕</button></td></tr>'}).join("")+'</table>';
  h+='</details>';
- h+=fs.min?'<p class="flag ok">Mindesttag geschafft. Alles darüber ist Fortschritt.</p>':'<p class="flag red">Gestrichelt = Mindesttag (2 Drinks, 1 Mahlzeit, 1 Snack, ca. 1600 kcal). Der ist Pflicht, egal wie der Tag läuft.</p>';
- h+='<details class="ideas"><summary>Was zählt als Baustein?</summary><ul><li><b>Drink (D):</b> 500 ml Kefir 3,5 % · Bananen-Kefir (400 ml, Banane, Honig) · Dattel-Milch laktosefrei. In 10–15 Min trinken.</li><li><b>Snack (S):</b> 5 Datteln + Banane · Brezel · 2 Toast mit Biscoff · Müsli mit Milch · Milchreis · 250 g Quark mit Honig.</li><li><b>Mahlzeit (M):</b> Beilage + Eiweiß + 1 EL Öl. Reis mit Hähnchen · Nudelauflauf · Frosta + Öl + Brot · Menemen · Linsensuppe · Wrap für die Schule.</li></ul></details>';
- h+='<p class="hint">Tricks: Wasser erst 30 Min nach dem Essen · großer Teller, große Mahlzeit mit der Familie · allein? Video an · zügig essen · danach 10 Min gehen · in Gängen essen (herzhaft, dann Brot, dann süß) · Drinks zwischen den Mahlzeiten, nicht dazu · nach dem Training erst Kefir, Essen 60–90 Min später.</p>';
+ h+=fs.min?'<p class="flag ok">Mindesttag geschafft. Alles darüber ist Fortschritt.</p>':'<p class="flag red">'+TX().min+'</p>';
+ h+='<details class="ideas"><summary>Was zählt als Baustein?</summary>'+(TX().ideen||'<ul><li><b>Drink (D):</b> 500 ml Kefir 3,5 % · Bananen-Kefir (400 ml, Banane, Honig) · Dattel-Milch laktosefrei. In 10–15 Min trinken.</li><li><b>Snack (S):</b> 5 Datteln + Banane · Brezel · 2 Toast mit Biscoff · Müsli mit Milch · Milchreis · 250 g Quark mit Honig.</li><li><b>Mahlzeit (M):</b> Beilage + Eiweiß + 1 EL Öl. Reis mit Hähnchen · Nudelauflauf · Frosta + Öl + Brot · Menemen · Linsensuppe · Wrap für die Schule.</li></ul>')+'</details>';
+ h+='<p class="hint">'+(TX().tricks?esc(TX().tricks):'Tricks: Wasser erst 30 Min nach dem Essen · großer Teller, große Mahlzeit mit der Familie · allein? Video an · zügig essen · danach 10 Min gehen · in Gängen essen (herzhaft, dann Brot, dann süß) · Drinks zwischen den Mahlzeiten, nicht dazu · nach dem Training erst Kefir, Essen 60–90 Min später.')+'</p>';
  h+='</div>';
 
  // Gewicht + Schlaf
@@ -524,15 +1098,16 @@ function renderHeute(){
 
  // Training
  if(S[p.t]) h+=renderTraining(id,x,p);
- else if(p.t=="box"){var bf=boxFocus(p.w,p.p);var br=boxRounds(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Boxen</h2><a href="'+TB+'#boxplan">Boxplan</a></div><p><b>'+esc(bf[0])+'</b></p><p class="muted">'+esc(bf[1])+'</p><p class="hint">4 Min Aufwärmen · 12 Min Drills · Runden · 2 Min Video mit einer Notiz. Ohne Hanteln. Bei jedem Schlag „tss“. Eine Runde variieren, eine mit Metronom.</p><button class="btn ghost" id="b-boxtimer">Runden-Timer: '+br[0]+' × '+(br[1]/60)+' Min</button><button class="btn'+(x.boxen?'':' red')+'" id="b-box">'+(x.boxen?'Erledigt ✓':'Einheit erledigt')+'</button></div>'}
+ else if(p.t=="box"){var bf=boxFocus(p.w,p.p);var br=boxRounds(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Boxen</h2><button class="btn" data-go="boxen">Technik</button></div><p><b>'+esc(bf[0])+'</b></p><p class="muted">'+esc(bf[1])+'</p><p class="hint">4 Min Aufwärmen · 12 Min Drills · Runden · 2 Min Video mit einer Notiz. Ohne Hanteln. Bei jedem Schlag „tss“. Eine Runde variieren, eine mit Metronom.</p><button class="btn ghost" id="b-boxtimer">Runden-Timer: '+br[0]+' × '+(br[1]/60)+' Min</button><button class="btn'+(x.boxen?'':' red')+'" id="b-box">'+(x.boxen?'Erledigt ✓':'Einheit erledigt')+'</button></div>'}
+ else if(p.t=="lauf"){var lp=laufPlan(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Laufen</h2></div><p><b>'+esc(lp[0])+'</b></p><p class="muted">'+esc(lp[1])+'</p>'+(el("t-lauf")?'<button class="btn red" data-go="lauf">Lauf starten</button>':'')+'<button class="btn'+(sessOf(x)=="lauf"?'':' ghost')+'" id="b-laufok">'+(sessOf(x)=="lauf"?'Gelaufen ✓':'Als gelaufen eintragen')+'</button></div>'}
  else if(p.t=="schulsport"||p.t=="frei"){h+='<div class="card"><h2>'+(p.t=="schulsport"?"Schulsport":"Erholung")+'</h2><p class="muted">Kein Training'+(p.why?' ('+esc(p.why)+')':'')+'. Heute gewinnst du über das Essen und den Schlaf. Willst du doch trainieren, tipp oben eine Einheit an.'+(p.t=="schulsport"?" Nach dem Sport ein Drink.":"")+'</p></div>'}
 
  // Rettung
  h+='<div class="card"><div class="spread"><h2>Schlechter Tag?</h2><button class="btn ghost" id="b-res">'+(showRescue?"Zu":"Notplan")+'</button></div>';
- if(showRescue)h+='<ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px"><li><b>Essen:</b> nur den Mindesttag. 2 Drinks, 1 Mahlzeit, 1 Snack. Kefir aus dem Rewe zählt.</li><li><b>Training:</b> nur die ersten zwei Übungen, je 1 Satz. 10 Minuten. Ein schlechter Tag mit 10 Minuten schlägt einen perfekten Tag, der nie kommt.</li><li><b>Ausgefallen?</b> Nichts nachholen. Morgen mit dem Plan weiter.</li><li><b>Kein Appetit morgens:</b> Banane oder 3 Datteln, den Drink 20 Min später.</li><li><b>Bauch streikt:</b> Menge eine Woche halten, Drinks auf 300 ml.</li><li><b>Spät ins Bett:</b> trotzdem zur festen Zeit aufstehen, Nickerchen max. 20 Min vor 15 Uhr.</li></ul>';
+ if(showRescue)h+='<ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px">'+(TX().rettung||'<li><b>Essen:</b> nur den Mindesttag. 2 Drinks, 1 Mahlzeit, 1 Snack. Kefir aus dem Rewe zählt.</li>')+'<li><b>Training:</b> nur die ersten zwei Übungen, je 1 Satz. 10 Minuten. Ein schlechter Tag mit 10 Minuten schlägt einen perfekten Tag, der nie kommt.</li><li><b>Ausgefallen?</b> Nichts nachholen. Morgen mit dem Plan weiter.</li><li><b>Kein Appetit morgens:</b> Banane oder 3 Datteln, den Drink 20 Min später.</li><li><b>Bauch streikt:</b> Menge eine Woche halten, Drinks auf 300 ml.</li><li><b>Spät ins Bett:</b> trotzdem zur festen Zeit aufstehen, Nickerchen max. 20 Min vor 15 Uhr.</li></ul>';
  h+='</div>';
 
- h+='<div class="links"><a href="'+TB+'">Trainingsbuch</a><a href="'+WH+'">Wissensheft</a><a href="'+DOC+'">Ganzer Plan</a></div>';
+ if(PR.ich)h+='<div class="links"><a href="'+TB+'">Trainingsbuch</a><a href="'+WH+'">Wissensheft</a><a href="'+DOC+'">Ganzer Plan</a></div>';
  h+='</div>';
  el("v-heute").innerHTML=h; foodResults();
 }
@@ -542,23 +1117,23 @@ function nextStep(x,p,d){
  var hr=new Date().getHours();
  if(p.t=="vor")return{t:"Testwerte eintragen",s:"Klimmzüge, Dips, Liegestütze. Im Verlauf ganz unten.",act:"go-verlauf",btn:"Öffnen"};
  if(x.gewicht==null&&hr<13)return{t:"Wiegen",s:"Nach der Toilette, vor dem Essen. Zahl unten bei Morgens eintragen.",act:"focus-kg",btn:"Eintragen"};
- var tr=S[p.t]&&!trainedDay(x), bx=p.t=="box"&&!x.boxen;
- if((tr||bx)&&hr>=16)return{t:tr?S[p.t].name:"Boxen",s:tr?"Ganz unten auf dieser Seite. Nach jedem Satz ✓ tippen, der Pausen-Timer läuft dann.":"Runden-Timer im Box-Kasten starten.",act:"go-train",btn:"Los"};
+ var tr=S[p.t]&&!trainedDay(x), bx=(p.t=="box"&&!x.boxen)||(p.t=="lauf"&&sessOf(x)!="lauf");
+ if((tr||bx)&&hr>=16)return{t:tr?S[p.t].name:sname(p.t),s:tr?"Ganz unten auf dieser Seite. Nach jedem Satz ✓ tippen, der Pausen-Timer läuft dann.":p.t=="lauf"?"Laufplan steht unten.":"Runden-Timer im Box-Kasten starten.",act:"go-train",btn:"Los"};
  for(var i=0;i<NEXTFOOD.length;i++){var f=NEXTFOOD[i];if(!x.essen[f[0]])return{t:f[1],s:f[2],act:"food:"+f[0]}}
- if(tr||bx)return{t:tr?S[p.t].name:"Boxen",s:"Essen ist komplett. Jetzt noch das Training.",act:"go-train",btn:"Los"};
- return{t:"Alles erledigt",s:"Licht aus, Handy weg. Ins Bett um "+(addDays(d,1).getDay()==2||addDays(d,1).getDay()==5?"22:45":"23:45")+". Das zählt auch als Training."};
+ if(tr||bx)return{t:tr?S[p.t].name:sname(p.t),s:"Essen ist komplett. Jetzt noch das Training.",act:"go-train",btn:"Los"};
+ return{t:"Alles erledigt",s:"Licht aus, Handy weg. Ins Bett um "+(PR.ich?(addDays(d,1).getDay()==2||addDays(d,1).getDay()==5?"22:45":"23:45"):(PR.bett||"23:00"))+". Das zählt auch als Training."};
 }
 function renderTraining(id,x,p){
  var s=S[p.t], t=x.training;
  if(t.sess!==p.t){t.sess=p.t;t.sets=t.sets||{}}
- var h='<div class="card" id="train"><div class="spread"><h2>'+esc(s.name)+'</h2><a href="'+TB+s.link+'">Ausführung</a></div>';
+ var h='<div class="card" id="train"><div class="spread"><h2>'+esc(s.name)+'</h2></div>';
  h+='<p class="hint">Runter 2–3 s, unten kurz halten, hoch zügig. Große Übungen 1–2 Wdh. vor dem Versagen beenden. Pause 2–3 Min.'+(p.p.k=="ein"?' Einstieg: 3–4 Wdh. Luft lassen.':'')+'</p>';
  s.ex.forEach(function(e){
   var exId=e[0], def=EX[exId], n=setsFor(e[1],p.w,p.p), r=range(p.t,exId), last=lastLog(exId,id);
   var arr=t.sets[exId]=t.sets[exId]||[];
   var lastKg=last?(last.sets.filter(function(z){return z&&z.ok})[0]||{}).kg:null;
   var up=last&&last.sets.filter(function(z){return z&&z.ok}).length>=Math.min(n,last.sets.length)&&last.sets.every(function(z){return !z||!z.ok||num(z.wdh)>=r[1]});
-  h+='<div class="ex"><div class="spread"><h3>'+esc(def[0])+'</h3><span class="mono" style="color:var(--red);font-weight:700">'+n+' × '+r[0]+'–'+r[1]+'</span></div>';
+  h+='<div class="ex"><div class="spread"><h3>'+esc(def[0])+' <button class="how" data-how="'+exId+'" aria-label="So geht '+esc(def[0])+'">?</button></h3><span class="mono" style="color:var(--red);font-weight:700">'+n+' × '+r[0]+'–'+r[1]+'</span></div>';
   h+='<p class="hint">'+(last?'Letztes Mal ('+fmt(parse(last.id))+'): '+last.sets.filter(function(z){return z&&z.ok}).map(function(z){return esc(z.wdh||"?")}).join(" · ")+' Wdh. mit '+esc(lastKg!=null&&lastKg!==""?lastKg:def[2])+' kg':'Startwert: '+def[2]+' · '+esc(def[3]))+(up?' · <span class="up">↑ Diesmal mehr Gewicht oder schwerere Variante</span>':'')+'</p>';
   h+='<div class="sets"><div class="sethead"><span>#</span><span>kg</span><span>Wdh.</span><span></span></div>';
   for(var i=0;i<n;i++){
@@ -575,32 +1150,33 @@ function renderTraining(id,x,p){
 function renderWoche(){
  var t=today(), m=monday(t), h='<h1>Woche</h1>';
  var p=plan(t);
- if(p.w>=1&&p.w<=26)h+='<p class="muted" style="margin-top:4px">Woche '+p.w+' von 26 · '+esc(p.p.n)+'</p>';
+ if(p.w>=1&&p.w<=wochen())h+='<p class="muted" style="margin-top:4px">Woche '+p.w+' von '+wochen()+' · '+esc(p.p.n)+'</p>';
  h+='<div class="stack"><div class="card"><div class="wk">';
  for(var i=0;i<7;i++){var d=addDays(m,i),x=days[iso(d)]||{};
-  var dn=sessOf(x), lab=dn?(dn=="box"?"Box":dn):"–", train=!!dn;
+  var dn=sessOf(x), lab=dn?(dn=="box"?"Box":dn=="lauf"?"Lauf":dn):"–", train=!!dn;
   h+='<div class="wd'+(iso(d)==iso(t)?' today':'')+'"><b>'+DN[d.getDay()]+'</b><span class="mono" style="font-size:.66rem;color:var(--muted)">'+lab+'</span><div class="dots"><i class="'+(foodState(x.essen||{}).min?'e':'')+'"></i><i class="'+(train?'t':'')+'"'+(train===null?' style="opacity:.3"':'')+'></i><i class="'+(num(x.gewicht)!=null?'w':'')+'"></i></div></div>'}
  h+='</div><div class="legend"><span><i style="background:var(--ok)"></i>Mindesttag</span><span><i style="background:var(--ink)"></i>Training</span><span><i style="background:var(--blue)"></i>gewogen</span></div></div>';
- var kr=0,bx=0;for(i=0;i<7;i++){var s7=sessOf(days[iso(addDays(m,i))]);if(s7=="box")bx++;else if(s7)kr++}
- var tgt=({auf:[4,2],lei:[4,2],ein:[3,1],ram:[3,1],abi:[2,1]})[p.p.k]||[4,2];
- h+='<div class="card"><h2>Diese Woche</h2><p>Kraft <b>'+kr+' von '+tgt[0]+'</b> · Boxen <b>'+bx+' von '+tgt[1]+'</b></p>'+(p.q?'<p class="muted">Als Nächstes: '+esc(p.q.map(sname).join(" → "))+'</p>':'')+'<p class="hint">An welchem Wochentag du trainierst, ist egal. Fehlt am Sonntag etwas, holst du es nicht nach. Die Reihenfolge läuft einfach weiter.</p></div>';
- var bars='',yMin=(80-1600/3060*70).toFixed(0);
- for(i=0;i<7;i++){var fd=foodState((days[iso(addDays(m,i))]||{}).essen||{}),bh=Math.round(Math.min(1,fd.kcal/3060)*70);bars+='<rect x="'+(i*40+8)+'" y="'+(80-bh)+'" width="24" height="'+bh+'" rx="3" fill="'+(fd.min?'var(--ok)':'var(--red)')+'"/><text x="'+(i*40+20)+'" y="94" text-anchor="middle" font-size="10" fill="var(--muted)">'+DN[addDays(m,i).getDay()]+'</text>'}
- h+='<div class="card"><h2>Essen diese Woche</h2><svg viewBox="0 0 280 98" role="img" aria-label="Kalorien pro Tag in dieser Woche" style="width:100%;max-width:420px;display:block"><line x1="0" x2="280" y1="10" y2="10" stroke="var(--muted)"/><line x1="0" x2="280" y1="'+yMin+'" y2="'+yMin+'" stroke="var(--muted)" stroke-dasharray="4 3"/>'+bars+'</svg><p class="hint">Obere Linie = volles Ziel (ca. 3060 kcal). Gestrichelt = Mindesttag (1600 kcal). Grün = Mindesttag geschafft.</p></div>';
+ var kr=0,bx=0;for(i=0;i<7;i++){var s7=sessOf(days[iso(addDays(m,i))]);if(s7=="box"||s7=="lauf")bx++;else if(s7)kr++}
+ var cy=cycleOf(p.p),cp=capOf(p.p),ks=cy.filter(function(o){return S[o]}).length,tgt=[Math.round(cp*ks/cy.length),cp-Math.round(cp*ks/cy.length)];
+ h+='<div class="card"><h2>Diese Woche</h2><p>Kraft <b>'+kr+' von '+tgt[0]+'</b>'+(tgt[1]?' · '+cy.filter(function(o,i){return !S[o]&&cy.indexOf(o)==i}).map(sname).join('/')+' <b>'+bx+' von '+tgt[1]+'</b>':'')+'</p>'+(p.q?'<p class="muted">Als Nächstes: '+esc(p.q.map(sname).join(" → "))+'</p>':'')+'<p class="hint">An welchem Wochentag du trainierst, ist egal. Fehlt am Sonntag etwas, holst du es nicht nach. Die Reihenfolge läuft einfach weiter.</p></div>';
+ var ZK2=ziel().kcal,bars='',yMin=(80-minKcal()/ZK2*70).toFixed(0);
+ for(i=0;i<7;i++){var fd=foodState((days[iso(addDays(m,i))]||{}).essen||{}),bh=Math.round(Math.min(1,fd.kcal/ZK2)*70);bars+='<rect x="'+(i*40+8)+'" y="'+(80-bh)+'" width="24" height="'+bh+'" rx="3" fill="'+(fd.min?'var(--ok)':'var(--red)')+'"/><text x="'+(i*40+20)+'" y="94" text-anchor="middle" font-size="10" fill="var(--muted)">'+DN[addDays(m,i).getDay()]+'</text>'}
+ h+='<div class="card"><h2>Essen diese Woche</h2><svg viewBox="0 0 280 98" role="img" aria-label="Kalorien pro Tag in dieser Woche" style="width:100%;max-width:420px;display:block"><line x1="0" x2="280" y1="10" y2="10" stroke="var(--muted)"/><line x1="0" x2="280" y1="'+yMin+'" y2="'+yMin+'" stroke="var(--muted)" stroke-dasharray="4 3"/>'+bars+'</svg><p class="hint">Obere Linie = volles Ziel (ca. '+ZK2+' kcal). Gestrichelt = Mindesttag ('+minKcal()+' kcal). Grün = Mindesttag geschafft.</p></div>';
  var cur=(days["_cfg"]||{}).phase||"";
- h+='<div class="card"><h2>Phase</h2><p class="muted">Nach Datum wäre jetzt: '+esc(phase(weekOf(t)).n)+'. Verschiebt sich etwas (Ramadan, Abi, krank), stellst du sie hier um.</p><div class="row">'+[["","Automatisch"],["ein","Einstieg"],["auf","Aufbau"],["lei","Leichte Woche"],["ram","Ramadan"],["abi","Abiphase"]].map(function(o){return'<button class="btn'+(o[0]==cur?'':' ghost')+'" data-phase="'+o[0]+'" style="font-size:.9rem;padding:7px 10px">'+o[1]+'</button>'}).join("")+'</div></div>';
+ h+='<div class="card"><h2>Phase</h2><p class="muted">Nach Datum wäre jetzt: '+esc(phase(weekOf(t)).n)+'. Verschiebt sich etwas (Fasten, Prüfungen, krank), stellst du sie hier um.</p><div class="row">'+[["","Automatisch"],["ein","Einstieg"],["auf","Aufbau"],["lei","Leichte Woche"],["ram",phName("ram")],["abi",phName("abi")]].map(function(o){return'<button class="btn'+(o[0]==cur?'':' ghost')+'" data-phase="'+o[0]+'" style="font-size:.9rem;padding:7px 10px">'+o[1]+'</button>'}).join("")+'</div></div>';
  var zl=ziel(), rc=(days._cfg||{}).rc||{}, lw=weekAvg(m)||weekAvg(addDays(m,-7));
  h+='<div class="card"><h2>Makro-Rechner</h2><p>Dein Tagesziel: <b>'+zl.kcal+' kcal</b> · '+zl.p+' g Eiweiß · '+zl.f+' g Fett · '+zl.c+' g Kohlenhydrate'+((days._cfg||{}).ziel?'':' (Plan-Standard)')+'</p>';
- h+='<div class="frow"><label class="field">kg <input id="rc-kg" inputmode="decimal" value="'+(lw?f1(lw.avg):"53")+'"></label><label class="field">cm <input id="rc-cm" inputmode="numeric" value="'+(rc.cm||180)+'"></label><label class="field">Alter <input id="rc-alt" inputmode="numeric" value="'+(rc.alt||21)+'"></label></div>';
+ h+='<div class="frow"><label class="field">kg <input id="rc-kg" inputmode="decimal" value="'+(lw?f1(lw.avg):f1(PR.kg0))+'"></label><label class="field">cm <input id="rc-cm" inputmode="numeric" value="'+(rc.cm||PR.cm)+'"></label><label class="field">Alter <input id="rc-alt" inputmode="numeric" value="'+(rc.alt||PR.alter)+'"></label></div>';
  h+='<label class="field">Alltag <select id="rc-akt">'+[[1.4,"viel Sitzen, 2–3× Training"],[1.6,"Schule + 4–6× Training"],[1.8,"körperliche Arbeit + Training"]].map(function(o){return'<option value="'+o[0]+'"'+((rc.akt||1.6)==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></label>';
  h+='<div class="row"><button class="btn" id="b-rc">Berechnen und als Ziel setzen</button><button class="btn ghost" id="b-rc0">Plan-Standard</button></div>';
- h+='<p class="hint">Rechnung: Grundumsatz nach Mifflin-St Jeor × Alltag, plus 15 % zum Zunehmen. Eiweiß 2 g pro kg, Fett 30 % der Kalorien, der Rest Kohlenhydrate. Das ist ein Startwert. Steigt dein Wochenschnitt zwei Wochen nicht, zählt die Waage und nicht die Formel.</p></div>';
+ h+='<p class="hint">Rechnung: Grundumsatz nach Mifflin-St Jeor × Alltag, angepasst an dein Ziel ('+esc(ZIELE[PR.ziel])+'). Eiweiß 1,6–2,2 g pro kg, Fett knapp 30 % der Kalorien, der Rest Kohlenhydrate. Das ist ein Startwert. Passt der Wochenschnitt zwei Wochen nicht zum Ziel, zählt die Waage und nicht die Formel.</p></div>';
  var w0=weekAvg(m), w1=weekAvg(addDays(m,-7)), v=verdict();
  h+='<div class="card"><h2>Waage</h2><table><tr><th>Woche</th><th style="text-align:right">Schnitt</th><th style="text-align:right">Tage</th></tr>';
  h+='<tr><td>Diese</td><td class="n">'+(w0?f1(w0.avg)+' kg':'–')+'</td><td class="n">'+(w0?w0.n:0)+'/7</td></tr>';
  h+='<tr><td>Letzte</td><td class="n">'+(w1?f1(w1.avg)+' kg':'–')+'</td><td class="n">'+(w1?w1.n:0)+'/7</td></tr></table>';
  h+='<p class="flag '+v.c+'">'+esc(v.t)+'</p></div>';
- h+='<div class="card"><h2>Sonntags-Check</h2><p>Drei Fragen, zwei Minuten: Steigt der Wochenschnitt um 0,3–0,7 kg? Sind Wiederholungen oder Gewichte gestiegen? Wie war der Magen? Was du dann änderst, steht im Wissensheft, Kapitel 10 und 15.</p></div>';
+ h+='<div class="card"><h2>Sonntags-Check</h2><p>Drei Fragen, zwei Minuten: Liegt der Wochenschnitt bei '+tempoTxt()+'? Sind Wiederholungen oder Gewichte gestiegen? Wie war der Magen? Was du dann änderst, steht im Tab Wissen.</p></div>';
+ h+='<div class="card"><div class="spread"><h2>Profil</h2><button class="btn" id="b-prof">Ändern</button></div><p>'+esc((PR.name?PR.name+' · ':'')+ZIELE[PR.ziel]+' · '+ORTE[PR.ort]+' · '+(PR.ich?'Wochenplan':PR.tage+' Tage')+' · '+KOST[PR.kost])+'</p><p class="hint">Freund*innen schickst du den Link. Jede Person richtet beim ersten Öffnen ihr eigenes Profil ein.</p></div>';
  h+='</div>';
  el("v-woche").innerHTML=h;
 }
@@ -608,13 +1184,13 @@ function renderWoche(){
 /* ---------- Ansicht Verlauf ---------- */
 function renderVerlauf(){
  var ids=Object.keys(days).filter(function(k){return num(days[k].gewicht)!=null}).sort();
- var h='<h1>Verlauf</h1><div class="stack"><div class="card"><div class="spread"><h2>Gewicht</h2><span class="muted mono">Ziel Juni: 62–64</span></div>';
- if(ids.length<2)h+='<p class="muted">Ab zwei Wiege-Tagen erscheint hier deine Kurve. Startwert: 53 kg am 28.11.</p>';
+ var h='<h1>Verlauf</h1><div class="stack"><div class="card"><div class="spread"><h2>Gewicht</h2><span class="muted mono">'+(PR.ich?'Ziel Juni: 62–64':'Ziel: '+f1(PR.zkg||PR.kg0)+' kg')+'</span></div>';
+ if(ids.length<2)h+='<p class="muted">Ab zwei Wiege-Tagen erscheint hier deine Kurve. Startwert: '+f1(PR.kg0)+' kg.</p>';
  else h+=chart(ids);
  h+='</div>'+prognose();
  // Tests
- var tests=[["2026-11-29","So 29.11."],["2027-02-06","Sa 6.2."],["2027-03-20","Sa 20.3."],["2027-04-24","Sa 24.4."],["2027-05-29","Sa 29.5."]];
- h+='<div class="card"><h2>Tests</h2><p class="hint">Nach dem Aufwärmen, jede Übung einmal bis zum sauberen Ende. Ziel Ende Mai: 15 Klimmzüge, 12 Dips, 1 Muscle-up.</p><table><tr><th>Tag</th><th>Klimmz.</th><th>Dips</th><th>Liegest.</th></tr>';
+ var tests=PR.ich?[["2026-11-29","So 29.11."],["2027-02-06","Sa 6.2."],["2027-03-20","Sa 20.3."],["2027-04-24","Sa 24.4."],["2027-05-29","Sa 29.5."]]:[0,6,12,18,24,30,36,42,48].filter(function(k){return k<wochen()}).concat([wochen()]).map(function(k){var d=addDays(START,k*7-1);return[iso(d),DN[d.getDay()]+" "+fmt(d)]});
+ h+='<div class="card"><h2>Tests</h2><p class="hint">Nach dem Aufwärmen, jede Übung einmal bis zum sauberen Ende. '+(PR.ich?'Ziel Ende Mai: 15 Klimmzüge, 12 Dips, 1 Muscle-up.':'Ziel: bei jedem Test ein paar Wiederholungen mehr.')+'</p><table><tr><th>Tag</th>'+(PR.ort=="nichts"?'<th>Tischrud.</th><th>Stuhl-Dips</th>':'<th>Klimmz.</th><th>Dips</th>')+'<th>Liegest.</th></tr>';
  tests.forEach(function(tt){var x=day(tt[0]),te=x.test||{};h+='<tr><td class="mono" style="white-space:nowrap">'+tt[1]+'</td>'+["kz","dips","ls"].map(function(k){return'<td><input class="tin" style="width:3.6em;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--mono);text-align:center" inputmode="numeric" aria-label="'+tt[1]+' '+k+'" data-test="'+tt[0]+'" data-k="'+k+'" value="'+esc(te[k]||"")+'"></td>'}).join("")+'</tr>'});
  h+='</table></div>';
  // Bestwerte
@@ -628,16 +1204,16 @@ function chart(ids){
  var W=600,H=220,P={l:36,r:12,t:12,b:24};
  var pts=ids.map(function(k){return{d:parse(k),v:num(days[k].gewicht)}});
  var t0=Math.min(pts[0].d,START), t1=Math.max(pts[pts.length-1].d,addDays(t0,28));
- var vs=pts.map(function(p){return p.v});var lo=Math.floor(Math.min.apply(null,vs.concat([53]))-0.5),hi=Math.ceil(Math.max.apply(null,vs.concat([55,53+0.3*(t1-START)/604800000]))+0.5);
+ var vs=pts.map(function(p){return p.v});var K0=PR.kg0,T=tempo(),wk0=(t1-START)/604800000,lo=Math.floor(Math.min.apply(null,vs.concat([K0-1,K0+T[0]*wk0]))-0.5),hi=Math.ceil(Math.max.apply(null,vs.concat([K0+2,K0+T[1]*wk0]))+0.5);
  function X(d){return P.l+(d-t0)/(t1-t0)*(W-P.l-P.r)}function Y(v){return P.t+(hi-v)/(hi-lo)*(H-P.t-P.b)}
- var wks=(t1-START)/604800000, up=Math.min(hi,53+0.7*wks), th=Math.min(wks,(hi-53)/0.7);
- var g='<polygon points="'+X(+START)+','+Y(53)+' '+X(+START+th*604800000)+','+Y(up)+' '+X(t1)+','+Y(up)+' '+X(t1)+','+Y(53+0.3*wks)+'" fill="var(--ok)" opacity=".16"/>';for(var v=lo;v<=hi;v++){if((hi-lo)>8&&v%2)continue;g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+v+'</text>'}
+ var wks=wk0;function Yc(v){return Y(Math.max(lo,Math.min(hi,v)))}
+ var g='<polygon points="'+X(+START)+','+Y(K0)+' '+X(t1)+','+Yc(K0+T[1]*wks)+' '+X(t1)+','+Yc(K0+T[0]*wks)+'" fill="var(--ok)" opacity=".16"/>';for(var v=lo;v<=hi;v++){if((hi-lo)>8&&v%2)continue;g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+v+'</text>'}
  var dots=pts.map(function(p){return'<circle cx="'+X(p.d).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="2.5" fill="var(--muted)"/>'}).join("");
  // 7-Tage-Schnitt
  var avg=pts.map(function(p){var s=0,n=0;pts.forEach(function(q){var dd=(p.d-q.d)/86400000;if(dd>=0&&dd<7){s+=q.v;n++}});return{d:p.d,v:s/n}});
  var line=avg.map(function(p,i){return(i?"L":"M")+X(p.d).toFixed(1)+" "+Y(p.v).toFixed(1)}).join(" ");
  var lastA=avg[avg.length-1];
- return'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gewichtsverlauf">'+g+dots+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="'+X(lastA.d)+'" cy="'+Y(lastA.v)+'" r="4.5" fill="var(--red)"/><text x="'+P.l+'" y="'+(H-6)+'" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+fmt(new Date(t0))+'</text><text x="'+(W-P.r)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+fmt(new Date(t1))+'</text></svg><p class="hint">Punkte = einzelne Tage, rote Linie = Schnitt der letzten 7 Tage ('+f1(lastA.v)+' kg). Grünes Feld = Zielkorridor: +0,3 bis +0,7 kg pro Woche.</p>';
+ return'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gewichtsverlauf">'+g+dots+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="'+X(lastA.d)+'" cy="'+Y(lastA.v)+'" r="4.5" fill="var(--red)"/><text x="'+P.l+'" y="'+(H-6)+'" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+fmt(new Date(t0))+'</text><text x="'+(W-P.r)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">'+fmt(new Date(t1))+'</text></svg><p class="hint">Punkte = einzelne Tage, rote Linie = Schnitt der letzten 7 Tage ('+f1(lastA.v)+' kg). Grünes Feld = Zielkorridor: '+tempoTxt()+' pro Woche.</p>';
 }
 
 /* ---------- Timer ---------- */
@@ -677,11 +1253,207 @@ function renderBoxen(){
  el("v-boxen").innerHTML=h;
 }
 
+/* PROFIL-START */
+/* ---------- Profil: richtet den ganzen Plan auf eine Person aus ---------- */
+var ICH={ich:true,name:"",sex:"m",alter:21,cm:180,kg0:53,zkg:62,ziel:"zu",level:"neu",ort:"hanteln",tage:6,boxen:true,laufen:true,kost:"halal",allerg:["erdnuss"],magen:true,
+ start:"2026-11-30",wochen:26,fasten:["2027-02-08","2027-03-09"],fname:"Ramadan",pruef:["2027-04-26","2027-05-30"],pname:"Abiphase",bett:"23:00",ein:2};
+var ZIELE={zu:"Zunehmen",ab:"Abnehmen",auf:"Muskeln aufbauen",halt:"Fit bleiben",ausd:"Ausdauer"};
+var ORTE={nichts:"Nichts",stange:"Klimmzugstange",hanteln:"Stange, Barren, Hanteln",gym:"Fitnessstudio"};
+var KOST={alles:"Alles",halal:"Halal",veg:"Vegetarisch",vegan:"Vegan"};
+var ALLERG={erdnuss:"Erdnuss",nuss:"Nüsse",laktose:"Laktose",gluten:"Gluten",ei:"Ei",fisch:"Fisch",sesam:"Sesam",soja:"Soja"};
+var PR=ICH, EX0=JSON.parse(JSON.stringify(EX));
+function hasData(){return Object.keys(days).some(function(k){var x=days[k];return /^\d{4}-/.test(k)&&x&&(num(x.gewicht)!=null||(x.items||[]).length||(x.laeufe||[]).length||x.boxen||Object.keys(x.essen||{}).some(function(e){return x.essen[e]})||trainedDay(x))})}
+function prof(){var p=(days._cfg||{}).profil;return p&&p.kg0?p:ICH}
+/* Übungen je Ausstattung tauschen. IDs bleiben gleich, damit Verlauf und Fortschritt weiterzählen. */
+var SUB={
+ stange:{dips:["Dips zwischen zwei Stühlen",[8,15],0,"Füße am Boden, später erhöht"],schulter:["Schulterdrücken mit Rucksack",[8,12],5,"kg im Rucksack"],rudern:["Einarmiges Rudern mit Rucksack",[10,12],8,"kg im Rucksack"],
+  trizeps:["Trizeps über Kopf mit Rucksack",[10,15],4,"kg im Rucksack"],seit:["Seitheben mit Wasserflaschen",[12,20],1.5,"kg pro Flasche"],bss:["Bulgarian Split Squat mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"],
+  rdl:["Rumänisches Kreuzheben mit Rucksack",[10,15],8,"kg im Rucksack"],curls:["Curls mit Rucksack",[10,15],5,"kg im Rucksack"],ausf:["Ausfallschritt rückwärts mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"],
+  ebkh:["Einbeiniges Kreuzheben mit Rucksack",[8,12],5,"kg im Rucksack"],waden:["Wadenheben einbeinig",[10,15],0,"kg im Rucksack"]},
+ nichts:{klimm:["Rudern unter dem Tisch, Füße erhöht",[8,12],0,"Körpergewicht"],chin:["Rudern unter dem Tisch, Untergriff",[8,12],0,"Körpergewicht"],c2b:["Skill: Explosive Liegestütz",[3,5],0,"explosiv, sauber"],
+  beinh:["Beinheben liegend",[10,15],0,"Körpergewicht"],tisch:["Rudern mit Handtuch an der Tür",[10,15],0,"Körpergewicht, Tür abschließen"],liege:["Liegestütz",[8,15],0,"Rucksack ab 15 sauberen"]},
+ gym:{dips:["Dips am Barren, +Gewicht",[6,10],0,"+kg am Gürtel"],klimm:["Klimmzug oder Latzug",[6,10],0,"+kg oder kg am Latzug"],schulter:["Schulterdrücken Kurzhantel sitzend",[8,12],10,"kg pro Hantel"],
+  rudern:["Kabelrudern sitzend",[10,12],35,"kg am Kabel"],trizeps:["Trizepsdrücken am Kabel",[10,15],15,"kg am Kabel"],seit:["Seitheben Kurzhantel",[12,20],5,"kg pro Hantel"],bss:["Kniebeuge Langhantel",[6,10],40,"kg auf der Stange"],
+  rdl:["Rumänisches Kreuzheben Langhantel",[8,12],40,"kg auf der Stange"],beinb:["Beinbeuger Maschine",[10,15],25,"kg"],waden:["Wadenheben Maschine",[10,15],40,"kg"],liege:["Bankdrücken",[6,10],30,"kg auf der Stange"],
+  chin:["Latzug Untergriff",[8,12],35,"kg"],pike:["Schrägbankdrücken Kurzhantel",[8,12],12,"kg pro Hantel"],tisch:["Brustgestütztes Rudern",[8,12],15,"kg pro Hantel"],curls:["Curls Kurzhantel",[10,15],8,"kg pro Hantel"],
+  kante:["Trizeps über Kopf am Kabel",[10,15],12,"kg am Kabel"],ausf:["Beinpresse",[10,15],60,"kg"],ebkh:["Hip Thrust",[8,12],40,"kg auf der Stange"],nordic:["Beinbeuger sitzend",[10,15],25,"kg"],
+  sissy:["Beinstrecker",[12,15],25,"kg"],roll:["Kabel-Crunch",[10,15],25,"kg"]}
+};
+SUB.nichts=Object.assign({},SUB.stange,SUB.nichts,{dips:["Dips zwischen zwei Stühlen",[8,15],0,"Füße am Boden, später erhöht"]});
+/* Essen je Ziel: Bausteine, Schätzwerte, Mindesttag */
+var FOOD_ZU=FOOD.slice(), EST_ZU=JSON.parse(JSON.stringify(EST)), NEXT_ZU=NEXTFOOD.slice();
+function applyProfile(){
+ PR=prof(); START=parse(PR.start);
+ Object.keys(EX0).forEach(function(k){EX[k]=EX0[k].slice()});
+ var sb=SUB[PR.ort]||{};Object.keys(sb).forEach(function(k){EX[k]=sb[k].slice()});
+ if(!PR.ich){Object.keys(EX).forEach(function(k){if(!sb[k]&&/^\+kg|Körpergewicht/.test(EX[k][3]))EX[k][2]=0});
+  if(PR.level=="neu"&&PR.ort!="nichts")EX.c2b=["Negative Klimmzüge, 5 s runter",[3,5],0,"hochspringen, langsam ablassen"]}
+ FOOD.length=0;EST.M=EST_ZU.M;EST.D=EST_ZU.D;EST.S=EST_ZU.S;NEXTFOOD.length=0;
+ if(PR.ziel=="zu"){FOOD_ZU.forEach(function(f){FOOD.push(f)});NEXT_ZU.forEach(function(f){NEXTFOOD.push(f)})}
+ else{var kc=zielCalc().kcal,m=Math.round(kc*0.27/10)*10;
+  [["m1","M","Mahlzeit",m,1],["m2","M","Mahlzeit",m,1],["m3","M","Mahlzeit",m,0],["d1","D","Eiweiß",200,1],["s1","S","Snack",Math.round(kc*0.1/10)*10,0]].forEach(function(f){FOOD.push(f)});
+  EST.M=[m,35,Math.round(m*0.3/9),Math.round((m-140-m*0.3)/4)];EST.D=[200,30,4,12];EST.S=[FOOD[4][3],6,4,Math.round((FOOD[4][3]-60)/4)];
+  [["m1","Mahlzeit 1","Eiweißquelle + Gemüse + Beilage. Erst das Eiweiß essen."],["d1","Eiweiß-Baustein","Skyr, Quark, Shake oder ein Stück Fleisch/Tofu extra: etwa 30 g Eiweiß."],["m2","Mahlzeit 2","Halber Teller Gemüse, eine Hand Eiweiß, eine Faust Beilage."],["s1","Snack","Obst oder Joghurt, wenn der Hunger kommt."],["m3","Mahlzeit 3","Wie Mahlzeit 2. Danach Küche zu."]].forEach(function(f){NEXTFOOD.push(f)})}
+}
+function minOk(e){if(PR.ziel=="zu")return!!(e.d1&&e.d2&&(e.m1||e.m2||e.m3)&&(e.s1||e.s2));return!!(e.m1&&e.m2&&e.d1)}
+function minKcal(){return FOOD.filter(function(f){return f[4]}).reduce(function(s,f){return s+EST[f[1]][0]},0)}
+/* Tempo pro Woche in kg: [unten, oben] */
+function tempo(){if(PR.ich)return[0.3,0.7];var k=PR.kg0,r={zu:[0.0025,0.006],ab:[-0.01,-0.005],auf:[-0.001,0.0025],halt:[-0.002,0.002],ausd:[-0.002,0.002]}[PR.ziel];return[r[0]*k,r[1]*k]}
+function zielCalc(){
+ var c=days._cfg||{};if(c.ziel&&c.ziel.kcal)return c.ziel;if(PR.ich)return{kcal:3000,p:110,f:100,c:415};
+ var kg=lastKg()||PR.kg0,ak=PR.tage<=3?1.45:PR.tage<=5?1.6:1.75,gf={zu:1.15,ab:0.8,auf:1.05,halt:1,ausd:1.05}[PR.ziel],pf={zu:2,ab:2.2,auf:2,halt:1.6,ausd:1.6}[PR.ziel];
+ var kc=Math.round((10*kg+6.25*PR.cm-5*PR.alter+(PR.sex=="w"?-161:5))*ak*gf/50)*50;if(PR.ziel=="ab")kc=Math.max(kc,PR.sex=="w"?1400:1700);
+ var pr=Math.round((PR.ziel=="ab"?Math.min(kg,PR.zkg||kg):kg)*pf),ft=Math.round(kc*0.28/9);return{kcal:kc,p:pr,f:ft,c:Math.round((kc-pr*4-ft*9)/4)}}
+function lastKg(){var ids=Object.keys(days).filter(function(k){return /^\d{4}-/.test(k)&&num(days[k].gewicht)!=null}).sort();return ids.length?num(days[ids[ids.length-1]].gewicht):null}
+function inRange(r,d){if(!r||!r[0]||!r[1])return false;var a=iso(d);return a>=r[0]&&a<=r[1]}
+function weekIn(r,w){for(var i=0;i<7;i++)if(inRange(r,addDays(START,(w-1)*7+i)))return true;return false}
+/* Phasen aus dem Profil: Einstieg, Aufbau, nach 5 Aufbauwochen eine leichte, Fasten- und Prüfungszeit aus den Daten */
+function phase(w){
+ var ein=PR.ein||(PR.level=="fort"?1:2);if(w<=ein)return{k:"ein",n:"Einstieg"};
+ if(weekIn(PR.pruef,w))return{k:"abi",n:PR.pname||"Prüfungsphase"};
+ if(weekIn(PR.fasten,w))return{k:"ram",n:PR.fname||"Fastenzeit"};
+ var n=0;for(var i=ein+1;i<w;i++){var q=weekIn(PR.pruef,i)||weekIn(PR.fasten,i);if(q)continue;n++;if(n==6)n=0}
+ if(n==5)return{k:"lei",n:"Leichte Woche"};
+ return{k:"auf",n:PR.ich?(w<=10?"Aufbau 1":"Aufbau 2"):"Aufbau"};
+}
+function phName(k){return k=="ram"?(PR.fname||"Fastenzeit"):k=="abi"?(PR.pname||"Prüfungsphase"):PH[k].n}
+function phaseNow(w){var c=(days._cfg||{}).phase;if(c&&PH[c])return{k:c,n:phName(c)+" (von dir gewählt)"};return phase(w)}
+function extras(){var e=[];if(PR.boxen)e.push("box");if(PR.laufen||PR.ziel=="ausd")e.push("lauf");return e}
+function cycleOf(p){
+ if(PR.ich){if(p.k=="auf"||p.k=="lei")return["OA","UA","box","OB","UB","box"];if(p.k=="abi")return["A","box","B"];return["A","B","box"]}
+ var x=extras(),x1=x[0],x2=x[1]||x[0],out;
+ if(PR.ziel=="ausd")return PR.boxen?["lauf","A","box","B"]:["lauf","A","lauf","B"];
+ if((p.k=="auf"||p.k=="lei")&&PR.tage>=4)out=["OA","UA",x1,"OB","UB",x2];
+ else if(p.k=="abi")out=["A",x1,"B"];
+ else out=x.length>1?["A",x1,"B",x2]:["A","B",x1];
+ return out.filter(Boolean)}
+function capOf(p){var c=p.k=="abi"?3:(p.k=="ein"||p.k=="ram")?4:6;return Math.min(c,PR.ich?6:PR.tage)}
+function wochen(){return PR.wochen||26}
+function tempoTxt(){var T=tempo();function s(v){return(v>=0?"+":"")+f1(v)}return s(T[0])+" bis "+s(T[1])+" kg"}
+function sessOf(x){if(!x)return null;if(x.training&&x.training.sess&&trainedDay(x))return x.training.sess;if(x.boxen)return"box";if(x.laufok||(x.laeufe||[]).length)return"lauf";return null}
+function sname(o){return o=="box"?"Boxen":o=="lauf"?"Laufen":o=="frei"?"Pause":(S[o]?S[o].name:o)}
+/* Laufplan: Neue starten mit Gehen/Laufen im Wechsel, sonst ruhige Minuten, die langsam mehr werden */
+function laufPlan(w,p){
+ if(p.k=="ram"||p.k=="lei")return["Locker 20 Min","Ganz ruhig, du kannst dabei reden. Nach Iftar oder früh morgens."];
+ if(p.k=="abi")return["20–25 Min locker","Kopf frei kriegen, nicht auspowern."];
+ if(PR.level=="neu"&&w<=8){var r=[[1,2,8],[1,2,8],[2,2,6],[3,2,5],[4,2,4],[5,2,4],[8,2,3],[12,2,2]][w-1];return["Gehen/Laufen im Wechsel",r[0]+" Min laufen, "+r[1]+" Min gehen, "+r[2]+" Runden. Vorher 5 Min zügig gehen. Laufen so langsam, dass du noch sprechen kannst."]}
+ var m=Math.min(50,20+Math.floor((w-1)/2)*3);
+ return w%3==0?["Tempo-Lauf","10 Min locker, dann 4 × 3 Min zügig mit 2 Min gehen, 5 Min locker aus."]:["Locker "+m+" Min","80 % deiner Läufe sind locker: du kannst ganze Sätze sprechen. Kadenz eher kurz und schnell."]}
+function boxFocusP(w,p){if(p.k=="lei")return["Leichte Woche","Nur wiederholen, halber Umfang."];return null}
+/* Texte je Ziel */
+function TX(){
+ if(PR.ziel=="zu")return{titel:"Essen · 3-2-2",min:'Gestrichelt = Mindesttag (2 Drinks, 1 Mahlzeit, 1 Snack, ca. '+Math.round(minKcal()/100)*100+' kcal). Der ist Pflicht, egal wie der Tag läuft.',
+  ideen:PR.ich?null:'<ul><li><b>Drink (D):</b> 500 ml Milch oder Kefir · Bananen-Shake mit Haferflocken · Shake mit Eiweißpulver. In 10–15 Min trinken.</li><li><b>Snack (S):</b> Datteln + Banane · Brot mit Aufstrich · Müsli mit Milch · Quark/Skyr mit Honig.</li><li><b>Mahlzeit (M):</b> Beilage + Eiweiß + 1 EL Öl. Reis mit Hähnchen · Nudeln mit Soße · Linsen-Eintopf · Wrap.</li></ul>',
+  tricks:PR.ich?null:'Tricks: Wasser erst 30 Min nach dem Essen · großer Teller · zügig essen · Drinks zwischen den Mahlzeiten, nicht dazu · Öl, Butter, Nussmus machen Kalorien ohne Volumen.',
+  rettung:PR.ich?null:'<li><b>Essen:</b> nur den Mindesttag. 2 Drinks, 1 Mahlzeit, 1 Snack.</li>',wort:"Zunahme"};
+ var ab=PR.ziel=="ab";
+ return{titel:"Essen · "+(ab?"satt im Defizit":"Eiweiß zuerst"),min:'Gestrichelt = Mindesttag (2 Mahlzeiten + Eiweiß-Baustein). So bleibt das Eiweiß oben, auch an schlechten Tagen.',
+  ideen:'<ul><li><b>Mahlzeit (M):</b> eine Hand Eiweiß (Hähnchen, Fisch, Eier, Tofu, Linsen) · halber Teller Gemüse · eine Faust Beilage'+(ab?'':' · 1 EL Öl')+'.</li><li><b>Eiweiß (D):</b> 250 g Skyr oder Quark · Shake mit Eiweißpulver · 3 Eier · 200 g Tofu. Etwa 30 g Eiweiß.</li><li><b>Snack (S):</b> Obst · Joghurt · Gemüse mit Dip'+(ab?'':' · Brot mit Aufstrich')+'.</li></ul>',
+  tricks:ab?'Tricks: Eiweiß und Gemüse zuerst essen · Getränke ohne Kalorien · viel Volumen (Gemüse, Kartoffeln, Obst) · 8000+ Schritte am Tag · Küche nach dem Abendessen zu.':'Tricks: zu jeder Mahlzeit Eiweiß · nach dem Training eine Mahlzeit in 1–2 Std. · Gewicht wöchentlich im Schnitt ansehen, nicht täglich.',
+  rettung:'<li><b>Essen:</b> nur der Mindesttag: 2 Mahlzeiten mit Eiweiß und der Eiweiß-Baustein.</li>',wort:ab?"Fortschritt":"Aufbau"}}
+/* Lebensmittel nach Kost und Allergien filtern */
+var FOOD_MORE=[["Skyr, 250 g",160,27,0,10,"D"],["Magerquark, 250 g",170,30,1,10,"D"],["Eiweißshake mit Wasser (30 g Pulver)",115,24,2,3,"D"],["Eiweißshake mit 300 ml Milch",265,34,10,17,"D"],
+ ["Haferflocken 80 g + 300 ml Milch",440,20,14,56,"M"],["Kartoffeln 300 g + Hähnchen 150 g",480,50,7,50,"M"],["Lachs 150 g + Reis 200 g",620,36,20,62,"M"],["Thunfisch, 1 Dose (130 g)",150,33,1,0,""],
+ ["Tofu natur, 200 g",240,26,14,4,""],["Linsen gekocht, 250 g",290,22,1,45,""],["Kichererbsen gekocht, 200 g",280,15,5,42,""],["Sojamilch, 300 ml",120,10,6,5,""],
+ ["Vollkornbrot, 2 Scheiben",220,8,2,40,""],["Hüttenkäse, 200 g",200,24,8,6,""],["Apfel",80,0,0,19,""],["Gemüse, 300 g (Brokkoli, Paprika …)",90,6,1,12,""],
+ ["Erdnussbutter, 1 EL",95,4,8,2,""],["Mandeln, 30 g",175,6,15,2,"S"],["Reiswaffeln, 4 Stück",110,2,1,24,"S"],["Tofu-Gemüse-Pfanne mit Reis",560,28,18,70,"M"]];
+FOOD_MORE.forEach(function(f){FOODS.push(f)});
+var FTAG=[["fleisch",/hähnchen|rind|sucuk|hack|wrap|kartoffeln 300 g \+ hähnchen/i],["fisch",/thunfisch|lachs/i],["ei",/\beier\b|menemen/i],
+ ["milch",/kefir|ayran|joghurt|quark|^milch|\+ (200|300) ml milch|peynir|kaşar|butter|skyr|hüttenk|süzme|milchreis|mit 300 ml milch/i],["honig",/honig/i],
+ ["erdnuss",/erdnuss/i],["nuss",/walnüsse|mandeln|baklava|nuss/i],["gluten",/brot|nudeln|bulgur|toast|simit|wrap|müsli|hafer|brezel|baklava|fladen/i],
+ ["sesam",/tahin|simit/i],["soja",/tofu|soja/i],["laktosefrei",/laktosefrei/i]];
+function ftags(n){var t={};FTAG.forEach(function(a){if(a[1].test(n))t[a[0]]=1});if(/sojamilch/i.test(n))delete t.milch;return t}
+function foodOk(f){var t=ftags(f[0]),k=PR.kost,a=PR.allerg||[];
+ if((k=="veg"||k=="vegan")&&(t.fleisch||t.fisch))return false;if(k=="vegan"&&(t.milch||t.ei||t.honig))return false;
+ if(a.indexOf("laktose")>=0&&t.milch&&!t.laktosefrei&&!/kefir|hartkäse|kaşar/i.test(f[0]))return false;
+ return !a.some(function(x){return x!="laktose"&&t[x]})}
+function foodsOk(){return FOODS.filter(foodOk)}
+/* ---------- Profil-Ansicht ---------- */
+var pfDraft=null;
+function pfOpt(name,map,cur,multi){return'<div class="chips">'+Object.keys(map).map(function(k){var on=multi?(cur||[]).indexOf(k)>=0:cur==k;return'<button data-pf="'+name+'" data-v="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(map[k])+'</button>'}).join("")+'</div>'}
+function pfIn(id,lab,v,type,ph){return'<label class="field">'+lab+' <input id="pf-'+id+'" '+(type=="date"?'type="date"':'inputmode="'+(type||"decimal")+'"')+' value="'+esc(v==null?"":v)+'"'+(ph?' placeholder="'+ph+'"':'')+'></label>'}
+function nextMonday(){var d=today();d=addDays(d,(8-d.getDay())%7||7);return iso(d)}
+function renderProfil(){
+ if(!pfDraft){var cur=(days._cfg||{}).profil;pfDraft=JSON.parse(JSON.stringify(cur&&cur.kg0?cur:(hasData()?ICH:{sex:"m",ziel:"auf",level:"neu",ort:"stange",tage:4,boxen:false,laufen:false,kost:"alles",allerg:[],magen:false,start:nextMonday(),wochen:16,fasten:["",""],pruef:["",""],bett:"23:00"})));delete pfDraft.ich}
+ var d=pfDraft,h='<h1>Profil</h1><div class="stack">';
+ h+='<div class="card"><h2>über dich</h2><p class="hint">Alles bleibt auf deinem Handy. Aus diesen Angaben baut die App Training, Essen, Phasen und Tipps für dich.</p>'+pfIn("name","Name",d.name,"text","optional");
+ h+='<p class="eyebrow">Geschlecht</p>'+pfOpt("sex",{m:"Mann",w:"Frau"},d.sex);
+ h+='<div class="frow">'+pfIn("alter","Alter",d.alter,"numeric")+pfIn("cm","cm",d.cm,"numeric")+pfIn("kg0","kg jetzt",d.kg0)+'</div></div>';
+ h+='<div class="card"><h2>ziel</h2>'+pfOpt("ziel",ZIELE,d.ziel)+pfIn("zkg","Zielgewicht kg",d.zkg,"decimal",zkgVorschlag(d))+'<p class="hint">'+esc(zielHint(d))+'</p></div>';
+ h+='<div class="card"><h2>training</h2><p class="eyebrow">Erfahrung</p>'+pfOpt("level",{neu:"Neu (unter 6 Monate)",mittel:"6–24 Monate",fort:"Über 2 Jahre"},d.level);
+ h+='<p class="eyebrow">Was hast du?</p>'+pfOpt("ort",ORTE,d.ort)+'<p class="eyebrow">Tage pro Woche, die realistisch sind</p>'+pfOpt("tage",{2:"2",3:"3",4:"4",5:"5",6:"6"},String(d.tage));
+ h+='<p class="eyebrow">Dazu</p>'+pfOpt("extra",{boxen:"Boxen",laufen:"Laufen"},[d.boxen?"boxen":"",d.laufen?"laufen":""],true)+'</div>';
+ h+='<div class="card"><h2>essen</h2>'+pfOpt("kost",KOST,d.kost)+'<p class="eyebrow">Allergien / verträgt nicht</p>'+pfOpt("allerg",ALLERG,d.allerg,true)+pfOpt("magen",{1:"Empfindlicher Magen"},[d.magen?"1":""],true)+'</div>';
+ h+='<div class="card"><h2>zeitplan</h2><div class="frow">'+pfIn("start","Start",d.start,"date")+pfIn("wochen","Wochen",d.wochen,"numeric")+pfIn("bett","Schlafen um",d.bett,"text","23:00")+'</div>';
+ h+='<p class="eyebrow">Fastenzeit (z. B. Ramadan), leer lassen wenn keine</p><div class="frow">'+pfIn("f0","von",(d.fasten||[])[0],"date")+pfIn("f1","bis",(d.fasten||[])[1],"date")+'</div>';
+ h+='<p class="eyebrow">Prüfungen / stressige Zeit</p><div class="frow">'+pfIn("p0","von",(d.pruef||[])[0],"date")+pfIn("p1","bis",(d.pruef||[])[1],"date")+'</div><p class="hint">In diesen Zeiten wird der Plan automatisch kürzer, aber er läuft weiter.</p></div>';
+ h+='<div class="card"><h2>fertig</h2><p id="pf-err" class="flag red" hidden></p><button class="btn red big" id="b-pf">Plan erstellen</button>'+((days._cfg||{}).profil?'<button class="btn" id="b-pfx">Abbrechen</button>':'')+'<p class="hint">Freund*innen schickst du einfach den Link. Jede Person bekommt beim ersten Öffnen diese Seite und ihren eigenen Plan.</p></div></div>';
+ el("v-profil").innerHTML=h}
+function zkgVorschlag(d){var kg=num(d.kg0),cm=num(d.cm);if(!kg||!cm)return"";var m=cm/100;return{zu:f1(Math.min(kg*1.12,24*m*m)),ab:f1(Math.max(kg*0.9,22*m*m)),auf:f1(kg+1),halt:f1(kg),ausd:f1(kg)}[d.ziel]||""}
+function zielHint(d){return{zu:"Tempo: 0,25–0,6 % deines Gewichts pro Woche. Langsamer = mehr Muskel, weniger Fett.",ab:"Tempo: 0,5–1 % pro Woche. Kraft-Training bleibt drin, damit die Muskeln bleiben.",auf:"Gewicht etwa halten oder ganz langsam steigen, Kraft rauf. Klappt am besten bei Neuen und Wiedereinsteigern.",halt:"Gewicht halten, 2–4 × die Woche trainieren, fit bleiben.",ausd:"Laufen steht im Mittelpunkt, Kraft 2 × die Woche dazu."}[d.ziel]||""}
+function pfRead(){var d=pfDraft;["name","alter","cm","kg0","zkg","start","wochen","bett"].forEach(function(k){var e=el("pf-"+k);if(e)d[k]=e.value.trim()});
+ d.fasten=[el("pf-f0").value,el("pf-f1").value];d.pruef=[el("pf-p0").value,el("pf-p1").value]}
+function pfSave(){
+ pfRead();var d=JSON.parse(JSON.stringify(pfDraft)),err="";
+ d.alter=num(d.alter);d.cm=num(d.cm);d.kg0=num(d.kg0);d.zkg=num(d.zkg)||num(zkgVorschlag(d));d.wochen=Math.round(num(d.wochen)||16);d.tage=+d.tage;
+ if(!d.alter||d.alter<12||d.alter>90)err="Alter zwischen 12 und 90 eintragen.";
+ else if(!d.cm||d.cm<120||d.cm>230)err="Größe in cm eintragen (120–230).";
+ else if(!d.kg0||d.kg0<30||d.kg0>250)err="Gewicht in kg eintragen.";
+ else if(!/^\d{4}-\d\d-\d\d$/.test(d.start))err="Startdatum wählen.";
+ else if(d.wochen<4||d.wochen>52)err="Planlänge zwischen 4 und 52 Wochen.";
+ else if(d.ziel=="ab"&&d.kg0/Math.pow(d.cm/100,2)<18.5)err="Bei deinem Gewicht ist Abnehmen nicht gesund. Wähl Muskeln aufbauen oder Zunehmen. Wenn dich dein Gewicht sehr beschäftigt: Sprich mit einer Ärztin oder ruf die BZgA-Beratung an (0221 892031).";
+ else if(d.ziel=="ab"&&d.alter<18)err="Unter 18 bitte nicht auf Diät gehen. Wähl Fit bleiben oder Muskeln aufbauen und sprich mit deiner Ärztin, wenn du abnehmen sollst.";
+ else if(d.ziel=="ab"&&d.zkg/Math.pow(d.cm/100,2)<18.5)err="Das Zielgewicht liegt unter dem gesunden Bereich. Bitte höher ansetzen.";
+ if(err){var e=el("pf-err");e.textContent=err;e.hidden=false;e.scrollIntoView({block:"center"});return}
+ if(!(d.fasten[0]&&d.fasten[1]))d.fasten=null;if(!(d.pruef[0]&&d.pruef[1]))d.pruef=null;
+ d.fname=d.fname||(d.kost=="halal"?"Ramadan":"Fastenzeit");d.pname=d.pname||"Prüfungsphase";
+ var cf=day("_cfg");cf.profil=d;cf.ziel=null;cf.phase="";save("_cfg");pfDraft=null;show("heute")}
+document.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.pf){pfRead();var k=b.dataset.pf,v=b.dataset.v,d=pfDraft;
+  if(k=="allerg"){d.allerg=d.allerg||[];var i=d.allerg.indexOf(v);if(i>=0)d.allerg.splice(i,1);else d.allerg.push(v)}
+  else if(k=="extra")d[v]=!d[v];else if(k=="magen")d.magen=!d.magen;else{d[k]=k=="tage"?+v:v;if(k=="ziel")d.zkg=""}
+  renderProfil();return}
+ if(b.dataset.go){show(b.dataset.go);return}
+ if(b.id=="b-pf"){pfSave();return}
+ if(b.id=="b-pfx"){pfDraft=null;show("heute");return}
+ if(b.id=="b-prof"){pfDraft=null;show("profil");return}
+ if(b.dataset.how){wiQ="";wiOpen="u:"+b.dataset.how;show("wissen");return}
+ if(b.id=="b-laufok"){var x=day(iso(today()));x.laufok=!x.laufok;save(iso(today()));render();return}
+},true);
+document.addEventListener("input",function(ev){if(ev.target.id=="wi-q"){wiQ=ev.target.value;renderWissenList()}});
+/* ---------- Wissen ---------- */
+var wiQ="",wiOpen="";
+function profTags(){var t={alle:1};t[PR.ziel]=1;if(PR.boxen)t.boxen=1;if(PR.laufen||PR.ziel=="ausd")t.laufen=1;if(PR.fasten)t.fasten=1;if(PR.pruef)t.pruefung=1;
+ if(PR.kost=="halal")t.halal=1;if(PR.kost=="veg")t.veg=1;if(PR.kost=="vegan"){t.vegan=1;t.veg=1}if(PR.sex=="w")t.frau=1;if(PR.magen)t.magen=1;
+ if(PR.level=="neu")t.neu=1;if(PR.level=="fort")t.fort=1;if(PR.alter<18)t.jung=1;if(PR.alter>=40)t.aelter=1;t[PR.ort=="gym"?"gym":"zuhause"]=1;return t}
+function renderWissen(){
+ var h='<h1>Wissen</h1><div class="stack"><div class="card"><h2>suchen</h2><input id="wi-q" class="fin" placeholder="z. B. Eiweiß, Plateau, Ramadan" value="'+esc(wiQ)+'" autocomplete="off"><p class="hint">Oben steht, was zu deinem Profil passt. Jedes Kapitel endet mit seinen Quellen.</p></div><div id="wi-list"></div></div>';
+ el("v-wissen").innerHTML=h;renderWissenList();
+ if(wiOpen){var o=document.querySelector('[data-wi="'+wiOpen.replace(/"/g,"")+'"]');if(o){o.open=true;setTimeout(function(){o.scrollIntoView({block:"start"})},30)}wiOpen=""}}
+function renderWissenList(){
+ var W=window.WISSEN||[],U=window.UEB||{},q=wiQ.trim().toLowerCase(),t=profTags();
+ function hit(s){return !q||s.toLowerCase().indexOf(q)>=0}
+ function score(c){return c.tags.indexOf("alle")>=0?1:c.tags.some(function(g){return t[g]})?2:0}
+ var cs=W.filter(function(c){return hit(c.t+" "+c.h.replace(/<[^>]+>/g," "))});
+ var mine=cs.filter(function(c){return score(c)==2}),base=cs.filter(function(c){return score(c)==1}),rest=cs.filter(function(c){return score(c)==0});
+ function det(c){return'<details class="wi" data-wi="'+c.id+'"><summary>'+esc(c.t)+'</summary><div class="wi-b">'+c.h+'</div></details>'}
+ var h='';
+ if(mine.length)h+='<div class="card"><h2>für dich</h2>'+mine.map(det).join("")+'</div>';
+ if(base.length)h+='<div class="card"><h2>grundlagen</h2>'+base.map(det).join("")+'</div>';
+ var names={};Object.keys(EX).forEach(function(k){names[EX[k][0]]=k});
+ var ue=Object.keys(names).filter(function(n){return U[n]&&hit(n+" "+U[n].s.join(" "))});
+ if(ue.length)h+='<div class="card"><h2>übungen in deinem plan</h2>'+ue.map(function(n){var u=U[n];return'<details class="wi" data-wi="u:'+names[n]+'"><summary>'+esc(n)+'</summary><div class="wi-b"><p><b>So geht’s</b></p><ol>'+u.s.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol><p><b>Typische Fehler</b></p><ul>'+u.f.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ul>'+(u.l?'<p><b>Leichter:</b> '+esc(u.l)+'</p>':'')+(u.x?'<p><b>Schwerer:</b> '+esc(u.x)+'</p>':'')+'</div></details>'}).join("")+'</div>';
+ if(rest.length)h+='<div class="card"><h2>weitere themen</h2>'+rest.map(det).join("")+'</div>';
+ if(!h)h='<div class="card"><p class="muted">Nichts gefunden. Anderes Wort probieren.</p></div>';
+ var l=el("wi-list");if(l)l.innerHTML=h}
+
+/* PROFIL-END */
 /* ---------- Ereignisse ---------- */
-function chrome(){document.body.dataset.v=view;var t=today(),w=weekOf(t);el("tb-w").textContent=w>=1&&w<=26?"‹ woche "+String(w).padStart(2,"0")+" ›":"";el("tb-d").textContent=DN[t.getDay()].toLowerCase()+" "+fmt(t)}
-function render(){chrome();if(view=="heute")renderHeute();else if(view=="woche")renderWoche();else if(view=="boxen")renderBoxen();else renderVerlauf()}
-function show(v){view=v;["heute","woche","verlauf","boxen"].forEach(function(k){el("v-"+k).hidden=k!=v;el("t-"+k).setAttribute("aria-selected",k==v)});render();window.scrollTo(0,0)}
-["heute","woche","verlauf","boxen"].forEach(function(k){el("t-"+k).addEventListener("click",function(){show(k)})});
+function chrome(){applyProfile();el("t-boxen").hidden=!PR.boxen;document.body.dataset.v=view;var t=today(),w=weekOf(t);el("tb-w").textContent=w>=1&&w<=wochen()?"‹ woche "+String(w).padStart(2,"0")+" ›":"";el("tb-d").textContent=DN[t.getDay()].toLowerCase()+" "+fmt(t)}
+var VIEWS=["heute","woche","verlauf","boxen","wissen","profil"];
+function render(){chrome();if(view=="heute")renderHeute();else if(view=="woche")renderWoche();else if(view=="boxen")renderBoxen();else if(view=="wissen")renderWissen();else if(view=="profil")renderProfil();else renderVerlauf()}
+function show(v){view=v;VIEWS.forEach(function(k){el("v-"+k).hidden=k!=v;if(el("t-"+k))el("t-"+k).setAttribute("aria-selected",k==v)});render();window.scrollTo(0,0)}
+["heute","woche","verlauf","boxen","wissen"].forEach(function(k){el("t-"+k).addEventListener("click",function(){show(k)})});
 
 document.addEventListener("click",function(ev){
  var b=ev.target.closest("button");if(!b)return;
@@ -694,7 +1466,7 @@ document.addEventListener("click",function(ev){
    showLog=true;addItem(x,{n:mn,kcal:mk,p:num(el("mi-p").value)||0,f:num(el("mi-f").value)||0,c:num(el("mi-c").value)||0},"");save(id);render();return}
  if(b.id=="b-rc"){var kg=num(el("rc-kg").value),cm=num(el("rc-cm").value),al=num(el("rc-alt").value),ak=num(el("rc-akt").value);
    if(!kg||!cm||!al||kg<30||kg>200||cm<120||cm>230){setStatus("Bitte Gewicht, Größe und Alter prüfen.");return}
-   var kc=Math.round((10*kg+6.25*cm-5*al+5)*ak*1.15/50)*50,pr=Math.round(kg*2),ft=Math.round(kc*0.3/9);
+   var gf={zu:1.15,ab:0.8,auf:1.05,halt:1,ausd:1.05}[PR.ziel],pf={zu:2,ab:2.2,auf:2,halt:1.6,ausd:1.6}[PR.ziel],kc=Math.round((10*kg+6.25*cm-5*al+(PR.sex=="w"?-161:5))*ak*gf/50)*50,pr=Math.round(kg*pf),ft=Math.round(kc*0.28/9);if(PR.ziel=="ab")kc=Math.max(kc,PR.sex=="w"?1400:1700);
    var cf2=day("_cfg");cf2.ziel={kcal:kc,p:pr,f:ft,c:Math.round((kc-pr*4-ft*9)/4)};cf2.rc={cm:cm,alt:al,akt:ak};save("_cfg");render();return}
  if(b.id=="b-rc0"){var cf3=day("_cfg");cf3.ziel=null;save("_cfg");render();return}
  if(b.dataset.food){x.essen[b.dataset.food]=!x.essen[b.dataset.food];save(id);render();return}
@@ -756,7 +1528,7 @@ show=function(v){
  var mine=XV.indexOf(v)>=0;
  XV.forEach(function(k){el("v-"+k).hidden=k!=v;el("t-"+k).setAttribute("aria-selected",k==v)});
  if(!mine){_show(v);return}
- view=v;["heute","woche","verlauf","boxen"].forEach(function(k){el("v-"+k).hidden=true;el("t-"+k).setAttribute("aria-selected","false")});
+ view=v;VIEWS.forEach(function(k){el("v-"+k).hidden=true;if(el("t-"+k))el("t-"+k).setAttribute("aria-selected","false")});
  render();window.scrollTo(0,0)};
 render=function(){if(view=="scan"){chrome();renderScan()}else if(view=="lauf"){chrome();renderLauf()}else _render();el("backup").hidden=view!="verlauf"};
 function loadLib(src,ready){return new Promise(function(ok,no){if(ready())return ok();var s=document.createElement("script");s.src=src;s.onload=function(){ok()};s.onerror=function(){no(new Error(src))};document.head.appendChild(s)})}
@@ -856,7 +1628,7 @@ function hav(a,b){var r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]
 function hms(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")}
 function pace(sec,m){if(!m||m<50)return"–";var s=Math.round(sec/(m/1000));if(s>3600)return"–";return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function km(m){return(m/1000).toFixed(2).replace(".",",")}
-function lastKg(){var k=Object.keys(days).filter(function(d){return /^\d{4}-/.test(d)&&num(days[d].gewicht)!=null}).sort().pop();return k?num(days[k].gewicht):53}
+function lastKg(){var k=Object.keys(days).filter(function(d){return /^\d{4}-/.test(d)&&num(days[d].gewicht)!=null}).sort().pop();return k?num(days[k].gewicht):PR.kg0}
 function kcalOf(m,mode){return Math.round(m/1000*lastKg()*(mode=="lauf"?1:0.5))}
 function rsec(){return RUN?(RUN.acc+(RUN.since?Date.now()-RUN.since:0))/1000:0}
 function segsOf(p){return !p||!p.length?[]:typeof p[0][0]=="number"?[p]:p}
@@ -997,6 +1769,8 @@ el("b-import").addEventListener("change",function(ev){
  }).catch(function(){alert("Diese Datei ist keine gültige Sicherung.")});
 });
 render();
+/* Erster Start auf einem neuen Handy: Profil einrichten */
+if(!(days._cfg&&days._cfg.profil)&&!hasData())show("profil");
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
