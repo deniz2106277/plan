@@ -3808,8 +3808,8 @@ function renderHeute(){
 
  // Training
  if(S[p.t]) h+=renderTraining(id,x,p);
- else if(p.t=="box"){var bf=boxFocus(p.w,p.p);var br=boxRounds(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Boxen</h2><button class="btn" data-go="boxen">Technik</button></div><p><b>'+esc(bf[0])+'</b></p><p class="muted">'+esc(bf[1])+'</p><p class="hint">4 Min Aufwärmen · 12 Min Drills · Runden · 2 Min Video mit einer Notiz. Ohne Hanteln. Bei jedem Schlag „tss“. Eine Runde variieren, eine mit Metronom.</p><button class="btn ghost" id="b-boxtimer">Runden-Timer: '+br[0]+' × '+(br[1]/60)+' Min</button><button class="btn'+(x.boxen?'':' red')+'" id="b-box">'+(x.boxen?'Erledigt ✓':'Einheit erledigt')+'</button></div>'}
- else if(p.t=="lauf"){var lp=laufPlan(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Laufen</h2></div><p><b>'+esc(lp[0])+'</b></p><p class="muted">'+esc(lp[1])+'</p>'+(el("t-lauf")?'<button class="btn red" data-go="lauf">Lauf starten</button>':'')+'<button class="btn'+(sessOf(x)=="lauf"?'':' ghost')+'" id="b-laufok">'+(sessOf(x)=="lauf"?'Gelaufen ✓':'Als gelaufen eintragen')+'</button></div>'}
+ else if(p.t=="box"){var bf=boxFocus(p.w,p.p);var br=boxRounds(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Boxen</h2><button class="btn" data-go="boxen">Technik</button></div><p><b>'+esc(bf[0])+'</b></p><p class="muted">'+esc(bf[1])+'</p>'+warmup("box")+'<button class="btn ghost" id="b-boxtimer">Runden-Timer: '+br[0]+' × '+(br[1]/60)+' Min</button><button class="btn'+(x.boxen?'':' red')+'" id="b-box">'+(x.boxen?'Erledigt ✓':'Einheit erledigt')+'</button></div>'}
+ else if(p.t=="lauf"){var lp=laufPlan(p.w,p.p);h+='<div class="card" id="train"><div class="spread"><h2>Laufen</h2></div><p><b>'+esc(lp[0])+'</b></p><p class="muted">'+esc(lp[1])+'</p>'+warmup("lauf")+(el("t-lauf")?'<button class="btn red" data-go="lauf">Lauf starten</button>':'')+'<button class="btn'+(sessOf(x)=="lauf"?'':' ghost')+'" id="b-laufok">'+(sessOf(x)=="lauf"?'Gelaufen ✓':'Als gelaufen eintragen')+'</button></div>'}
  else if(p.t=="schulsport"||p.t=="frei"){h+='<div class="card"><h2>'+(p.t=="schulsport"?"Schulsport":"Erholung")+'</h2><p class="muted">Kein Training'+(p.why?' ('+esc(p.why)+')':'')+'. Heute gewinnst du über das Essen und den Schlaf. Willst du doch trainieren, tipp oben eine Einheit an.'+(p.t=="schulsport"?" Nach dem Sport ein Drink.":"")+'</p></div>'}
 
  // Rettung
@@ -3837,6 +3837,7 @@ function renderTraining(id,x,p){
  var s=S[p.t], t=x.training;
  if(t.sess!==p.t){t.sess=p.t;t.sets=t.sets||{}}
  var h='<div class="card" id="train"><div class="spread"><h2>'+esc(s.name)+'</h2></div>';
+ h+=warmup("kraft");
  h+='<p class="hint">Runter 2–3 s, unten kurz halten, hoch zügig. Große Übungen 1–2 Wdh. vor dem Versagen beenden. Pause 2–3 Min.'+(p.p.k=="ein"?' Einstieg: 3–4 Wdh. Luft lassen.':'')+'</p>';
  s.ex.forEach(function(e){
   var exId=e[0], def=EX[exId], n=setsFor(e[1],p.w,p.p), r=range(p.t,exId), last=lastLog(exId,id);
@@ -4183,6 +4184,7 @@ function renderPlan(){
   h+='<div class="card"><h2>'+esc(s.name.toLowerCase())+'</h2><table class="pt"><tr><th>Übung</th><th>Sätze × Wdh.</th><th>Pause</th></tr>'+s.ex.map(function(e){var d=EX[e[0]],r=range(o,e[0]);return'<tr><td>'+esc(d[0])+' <button class="how" data-how="'+e[0]+'" aria-label="So geht '+esc(d[0])+'">?</button><br><span class="mono muted" style="font-size:.72rem">'+esc(d[3])+'</span></td><td class="n">'+setsFor(e[1],Math.max(w,1),p.p)+' × '+r[0]+'–'+r[1]+'</td><td class="n">'+(BIG[e[0]]?'2–3':'1–2')+' Min</td></tr>'}).join("")+'</table></div>'});
  if(cy.indexOf("box")>=0){var bs=boxStage();h+='<div class="card"><h2>boxen</h2><p><b>'+esc(bs?bs.t:boxFocus(w,p.p)[0])+'</b></p><p class="muted">'+esc(bs?bs.ziel:boxFocus(w,p.p)[1])+'</p><button class="btn" data-go="boxen">Zur Box-Roadmap</button></div>'}
  if(cy.indexOf("lauf")>=0){var lp=laufPlan(Math.max(w,1),p.p);h+='<div class="card"><h2>laufen diese woche</h2><p><b>'+esc(lp[0])+'</b></p><p class="muted">'+esc(lp[1])+'</p></div>'}
+ h+='<div class="card"><h2>aufwärmen</h2><p class="hint">Kurz und nur das, was in Studien etwas bringt.</p>'+warmup("kraft")+(cy.indexOf("box")>=0?warmup("box"):'')+(cy.indexOf("lauf")>=0?warmup("lauf"):'')+'</div>';
  h+='<div class="card"><h2>so steigerst du</h2><ol class="steps"><li><b>Doppel-Progression:</b> Schaffst du in allen Sätzen das obere Ende der Wiederholungen, nimmst du beim nächsten Mal mehr Gewicht oder eine schwerere Variante. Dann wieder vom unteren Ende hocharbeiten.</li><li><b>Nähe zum Versagen:</b> Jeder Satz endet 0–3 Wiederholungen vor dem Punkt, an dem nichts mehr geht. Große Übungen eher 1–3 davor, kleine dürfen bis 0.</li><li><b>Tempo:</b> runter 2–3 s kontrolliert, unten nicht abfedern, hoch zügig.</li><li><b>Pausen:</b> große Übungen 2–3 Min, kleine 1–2 Min. Längere Pausen bringen mehr Wiederholungen und damit mehr Wachstum.</li><li><b>Stillstand 3 Einheiten lang:</b> erst Schlaf und Essen prüfen, dann einen Satz mehr oder eine leichte Woche.</li></ol></div>';
  el("v-plan").innerHTML=h+'</div>'}
 /* ---------- Tipp des Tages ---------- */
@@ -4200,6 +4202,7 @@ function renderBoxen(){
  var d=today(),x=day(iso(d)),p=plan(d),R=window.BOXROAD||[],cur=Math.min((days._cfg||{}).boxst|0,Math.max(0,R.length-1)),vi=boxView==null?cur:boxView,st=R[vi],br=boxRounds(p.w,p.p);
  var h='<h1>Boxen</h1><div class="stack"><div class="card"><h2>runden-timer</h2><div class="disp"><b>'+br[0]+' × '+mmss(br[1])+'</b><span>'+mmss(br[2])+' Pause · 10 s Vorlauf</span></div>';
  h+='<button class="btn red" id="b-boxcall">Runden mit Kombi-Ansagen</button><button class="btn" id="b-boxtimer">Nur Timer</button><button class="btn" id="b-box">'+(x.boxen?'Heute geboxt ✓':'Als geboxt eintragen')+'</button>'+(p.t=="box"?'':'<p class="hint">Laut Plan ist heute kein Boxtag. Schattenboxen geht trotzdem.</p>')+'<p class="hint">Mit Ansagen ruft die App in jeder Runde Kombis aus deiner Stufe. Du brauchst nur Platz und einen Spiegel, keinen Sack, keinen Ball.</p></div>';
+ h+='<div class="card"><h2>aufwärmen</h2>'+warmup("box")+'</div>';
  if(!R.length){el("v-boxen").innerHTML=h+'</div>';return}
  h+='<div class="card"><h2>ausrüstung</h2><p class="hint">Tipp an, was du hast. Drills und Kondition passen sich an.</p><div class="chips">'+Object.keys(BGER).map(function(k){var on=bgerOf().indexOf(k)>=0;return'<button data-bger="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(BGER[k])+'</button>'}).join("")+'</div></div>';
  h+='<div class="card"><h2>roadmap</h2><div class="road">'+R.map(function(s,i){return(s.lvl&&(i==0||R[i-1].lvl!=s.lvl)?'<p class="eyebrow">'+esc(s.lvl)+'</p>':'')+'<button data-bst="'+i+'" class="'+(i<cur?'done':i==cur?'cur':'')+(i==vi?' on':'')+'"><b>'+(i<cur?'✓':i+1)+'</b><span>'+esc(s.t.replace(/^Stufe \d+ · /,""))+'</span></button>'}).join("")+'</div><p class="hint">Du bist auf Stufe '+(cur+1)+' von '+R.length+'. Tipp eine Stufe an, um sie anzusehen.</p></div>';
@@ -4224,6 +4227,18 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("button")
  if(b.id=="b-boxcall"){var pp=plan(today()),br=boxRounds(pp.w,pp.p),lv=(days._cfg||{}).boxst|0,L=(window.COMBOS||[]).filter(function(c){return c[2]<=lv});startRounds(br[0],br[1],br[2]);clearInterval(boxCall);
    var next=Date.now()+3000;boxCall=setInterval(function(){if(!TM){clearInterval(boxCall);return}if(TM.kind!="box"||TM.phases[TM.i].c!="go"||Date.now()<next)return;var c=L.length?L[Math.floor(Math.random()*L.length)][0]:"1-2";boxSay(comboWords(c));next=Date.now()+2500+Math.random()*2500},250);return}
 },true);
+/* ---------- Aufwärmen: kurz, nur was belegt etwas bringt ---------- */
+var WARM={
+ kraft:["Aufwärmen · 3–5 Min",["<b>Nur wenn du kalt bist:</b> 1–2 Min Puls hoch (Hampelmänner oder zügig gehen).","<b>Aufwärmsätze</b> für die erste Übung jeder Muskelgruppe: 1 × 8 mit etwa der Hälfte, dann 1 × 4 mit etwa drei Vierteln deines Arbeitsgewichts. Ohne Gewicht: eine leichtere Variante, z. B. Liegestütz erhöht oder Schulterblatt-Züge im Hang. Nie bis zur Ermüdung.","Jede weitere Übung für denselben Muskel: höchstens 1 leichter Satz, dann los."],
+  "Langes Dehnen vorher (über 60 s pro Muskel senkt kurz die Kraft), minutenlang Faszienrolle, 15 Min Cardio. Das Wichtigste sind die Aufwärmsätze in der Übung selbst.",
+  "Fradkin et al. 2010, J Strength Cond Res (Meta-Analyse Aufwärmen); McGowan et al. 2015, Sports Med; Kay & Blazevich 2012, Med Sci Sports Exerc; Behm et al. 2016, Appl Physiol Nutr Metab"],
+ box:["Aufwärmen · 6 Min",["<b>2 Min Puls hoch:</b> locker federn, Hampelmänner, Schritte in Boxstellung.","<b>2 Min Gelenke:</b> Handgelenke und Schultern kreisen, Nacken sanft neigen (nicht mit Schwung kreisen), Hüfte und Rumpf drehen. Je etwa 10 Mal.","<b>2 Min Schattenboxen:</b> erste Minute halbes Tempo, zweite Minute schneller, zum Schluss 3 × 5 s volles Tempo."],
+  "Langes Dehnen vorher. Dehnen gehört ans Ende. Auch kein Extra-Cardio davor: Das Schattenboxen wärmt genau die Bewegungen auf, die du brauchst.",
+  "Jeffreys 2007, UKSCA (RAMP-Aufbau: Puls, Gelenke, Tempo steigern); McGowan et al. 2015, Sports Med; Behm et al. 2016, Appl Physiol Nutr Metab"],
+ lauf:["Aufwärmen · 5 Min",["<b>Lockerer Lauf:</b> Die ersten 5 Min so langsam, dass du in ganzen Sätzen reden kannst, oder zügig gehen. Das ist schon das ganze Aufwärmen.","<b>Nur vor Tempo-Läufen zusätzlich:</b> 10 Beinschwünge je Seite, 10 Ausfallschritte, dann 3 Steigerungen von 15–20 s (langsam los, bis fast Sprint, auslaufen)."],
+  "Statisches Dehnen vorher. Es verhindert in Studien keine Verletzungen und macht nicht schneller. Was Verletzungen wirklich senkt: Krafttraining und langsam steigern.",
+  "Lauersen et al. 2014, Br J Sports Med (Meta-Analyse Verletzungsvorbeugung); McGowan et al. 2015, Sports Med; Behm et al. 2016, Appl Physiol Nutr Metab"]};
+function warmup(k,open){var w=WARM[k];return'<details class="wi"'+(open?' open':'')+'><summary>'+w[0]+'</summary><div class="wi-b"><ol>'+w[1].map(function(s){return"<li>"+s+"</li>"}).join("")+'</ol><p><b>Lass weg:</b> '+w[2]+'</p><p class="src">Quellen: '+w[3]+'</p></div></details>'}
 
 /* PROFIL-END */
 /* ---------- Ereignisse ---------- */
@@ -4504,7 +4519,7 @@ function renderLauf(){
  h+='<div class="card"><h2>statistik</h2><div class="rgrid"><div><b>'+km(wm)+'</b><span>km diese woche</span></div><div><b>'+wk.length+'</b><span>einheiten</span></div><div><b>'+km(longest)+'</b><span>längste km</span></div><div><b>'+(best?pace(best*1000,1000):"–")+'</b><span>beste Ø pace</span></div><div><b>'+runs.length+'</b><span>gesamt</span></div><div><b>'+km(runs.reduce(function(a,r){return a+r.l.m},0))+'</b><span>km gesamt</span></div></div></div>';
  var rows=runs.slice(0,30).map(function(r){var l=r.l,k=r.d+":"+r.i;return'<tr class="'+(LASTV==k?"sel":"")+'"><td class="mono" style="white-space:nowrap">'+fmt(parse(r.d))+' '+esc(l.t||"")+'</td><td class="n">'+km(l.m)+' km · '+pace(l.sec,l.m)+'</td><td style="white-space:nowrap;text-align:right"><button class="btn" data-run="'+k+'" style="padding:2px 9px">Ansehen</button> <button class="btn" data-delrun="'+k+'" aria-label="Lauf löschen" style="padding:2px 9px">✕</button></td></tr>'}).join("");
  h+='<div class="card"><h2>deine läufe</h2>'+(rows?'<table>'+rows+'</table>':'<p class="muted">Noch keine Strecke gespeichert.</p>')+'</div>';
- h+='<div class="card"><h2>für dich</h2><p class="muted">Dein Plan sieht Laufen erst ab 60 kg vor, weil jeder Lauf Kalorien kostet. Bis dahin ist „Gehen“ richtig. Die verbrauchten Kalorien kommen auf dein Tagesziel: beim Gehen grob ½ kcal pro kg und km, beim Laufen 1 kcal.</p></div></div>';
+ h+='<div class="card"><h2>für dich</h2>'+warmup("lauf")+'<p class="muted">Dein Plan sieht Laufen erst ab 60 kg vor, weil jeder Lauf Kalorien kostet. Bis dahin ist „Gehen“ richtig. Die verbrauchten Kalorien kommen auf dein Tagesziel: beim Gehen grob ½ kcal pro kg und km, beim Laufen 1 kcal.</p></div></div>';
  el("v-lauf").innerHTML=h;paintRun();
  if(live)drawMap(RUN.segs,true);else if(sel&&sel.l.pts)drawMap(sel.l.pts,false);
 }
