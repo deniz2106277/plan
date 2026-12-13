@@ -284,6 +284,10 @@ button.how{border:0;background:var(--card);box-shadow:var(--bev);font:700 12px/1
 .road{display:flex;flex-direction:column;gap:4px}.road button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:#d4d0c6;box-shadow:var(--bev);padding:6px 8px;font:14px var(--mono);cursor:pointer}.road button b{min-width:22px;text-align:center}.road .done{background:#0c0c0c;color:#f2efe8}.road .cur{background:var(--red);color:#fff}.road .on{outline:2px dashed var(--ink);outline-offset:-4px}
 .chk{display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;border:0;background:none;padding:6px 0;font:inherit;cursor:pointer;border-top:1px dotted #8a867c}.chk i{flex:0 0 20px;height:20px;background:#fff;box-shadow:var(--sunk);font-style:normal;text-align:center;color:var(--red);font-weight:700}
 .dr{border-top:1px dotted #8a867c;padding:6px 0}.dr p{margin:.2em 0 0}
+.lstep{margin:14px 0 6px;font:700 14px var(--mono);text-transform:uppercase;border-top:1px dotted #8a867c;padding-top:10px}.lstep b{display:inline-block;min-width:22px;text-align:center;background:#0c0c0c;color:#f2efe8;margin-right:6px}
+.ldots{display:flex;gap:4px;margin:6px 0 10px}.ldots i{flex:1;height:8px;background:#fff;box-shadow:var(--sunk)}.ldots .done{background:#0c0c0c}.ldots .on{background:var(--red)}.ldots .end{flex:0 0 8px}
+.lles{display:flex;flex-direction:column;gap:3px;margin:0 0 6px 22px}.lles button{background:#e6e2d8}.road small{opacity:.75}
+a.btn{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.btn[disabled]{opacity:.45;cursor:default}
 .tipp{background:#0c0c0c;color:#f2efe8;padding:10px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.55);font-size:.95rem}.tipp b{color:var(--red);font:400 13px var(--mono);display:block}
 /* DESK-END */
 </style>
@@ -3567,6 +3571,119 @@ WISSEN.push(
 
 </script>
 <script>
+// Lehrvideos je Stufe (g1) und Lektion (g1:0). Alle per YouTube-oEmbed geprüft am 2026-12-13.
+var BOXVID={"g1":["https://www.youtube.com/watch?v=PEVDJbEKiTs","The Ultimate Guide to Boxing Footwork for Beginners","MyBoxingCoach","en"],
+"g1:0":["https://www.youtube.com/watch?v=PLU3-tlD3y4","Your Perfect Boxing Stance (Not what you think)","Tony Jeffries","en"],
+"g1:1":["https://www.youtube.com/watch?v=edoOw4w3UN0","How to Properly Hold Hands up in a Fight (in Guard)","fightTIPS","en"],
+"g1:2":["https://www.youtube.com/watch?v=dg2Jp3F30Lw","LEARN BEGINNER BOXING FOOTWORK IN 5 MINUTES | Beginner Boxing","FightCamp","en"],
+"g1:3":["https://www.youtube.com/watch?v=AYWOBZhSQAQ","Lateral Movement Close and Long - KILLER Boxing Footwork","MyBoxingCoach","en"],
+"g1:4":["https://www.youtube.com/watch?v=WBCcDNI5OpY","How to Breathe Properly in Boxing and Stay Relaxed","Tony Jeffries","en"],
+"g2":["https://www.youtube.com/watch?v=FSVcmMd9bR4","How To Throw The Perfect Jab (Boxing)","Tony Jeffries","en"],
+"g2:0":["https://www.youtube.com/watch?v=Cm06zG11nm4","How to Master the Jab for Boxing","Coach Anthony","en"],
+"g2:1":["https://www.youtube.com/watch?v=MsCErqZjQA8","Jab FootWork Drill For Boxing! [Very Useful!] Coach Anthony","Coach Anthony","en"],
+"g2:2":["https://www.youtube.com/watch?v=mhlkn88S-hY","The Double Jab Tactics | Complete Lesson #doublejab","Precision Striking","en"],
+"g2:3":["https://www.youtube.com/watch?v=_xERtLkw8Kc","Punching While Moving Backwards: 5 Boxing Footwork Patterns","fightTIPS","en"],
+"g2:4":["https://www.youtube.com/watch?v=kKoZUOuGsJM","One EASY Tip to Improve Your Punching Accuracy","fightTIPS","en"],
+"g3":["https://www.youtube.com/watch?v=vyTaKpylOcU","How to Throw a 1 - 2 / Jab - Cross in Boxing","Tony Jeffries","en"],
+"g3:0":["https://www.youtube.com/watch?v=sK-6Ujp3KYY","How to Throw the Perfect Cross (Right Hand / 2) in Boxing","Tony Jeffries","en"],
+"g3:1":["https://www.youtube.com/watch?v=YsFK1MMDQgk","How to Punch: Jab & Cross Beginner Boxing Tutorial","FightCamp","en"],
+"g3:2":["https://www.youtube.com/watch?v=GhKHCOR_Gsw","How to Throw the 1-2 in Boxing | 3 Footwork Variations of the Jab-Cross #boxing #jabcross","Precision Striking","en"],
+"g3:3":["https://www.youtube.com/watch?v=X85ynmH2hgI","Avoid Hyperextension Elbow in Boxing + How to Heal Injury","Tony Jeffries","en"],
+"g4":["https://www.youtube.com/watch?v=ReD58z0jFJM","How to Defend Any Punch in Boxing (2026 Update)","Tony Jeffries","en"],
+"g4:0":["https://www.youtube.com/watch?v=s4mNa-5MdmY","Here's Why You Have Trouble Parrying the Jab (+ Cross)","fightTIPS","en"],
+"g4:1":["https://www.youtube.com/watch?v=6G2z17P94Tw","How to catch and counter the jab using the rear hand!","Coach Anthony","en"],
+"g4:2":["https://www.youtube.com/watch?v=_wlSoYWIrbI","How To Block Punches In Boxing l Step By Step Tutorial","FightCamp","en"],
+"g4:3":["https://www.youtube.com/watch?v=kVdwi97tWrg","3 Counter Punch Drills You Can Do ShadowBoxing [MUST WATCH COMES WITH FREE DOWNLOADABLE PDF!]","Coach Anthony","en"],
+"g4:4":["https://www.youtube.com/watch?v=krh00SNH1Hg","How to Avoid Dropping Hands in Boxing (KEEP HANDS UP!)","Tony Jeffries","en"],
+"a1":["https://www.youtube.com/watch?v=vlLmPtwSQlM","Boxing | How to throw the Right & Left Hooks | Coach Anthony Boxing","Coach Anthony","en"],
+"a1:0":["https://www.youtube.com/watch?v=i3G3HsI1GGU","How to Throw a Lead Hook  |  4 Variations of Lead Hook","Tony Jeffries","en"],
+"a1:1":["https://www.youtube.com/watch?v=1ZZncRfkt0A","Throw A Perfect Lead & Rear Hook | Beginner Boxing Lesson","FightCamp","en"],
+"a1:2":["https://www.youtube.com/watch?v=H8VF1EQ2CCo","HOW TO LAND THE 1, 2, 3 ON THE BAG (JAB, CROSS, LEAD HOOK)","Matt Goddard - The Boxing Locker","en"],
+"a1:3":["https://www.youtube.com/watch?v=8ZIoMi_XCQU","5 Variations of the Double Hook in Boxing l How to Throw the Perfect Hook","Tony Jeffries","en"],
+"a2":["https://www.youtube.com/watch?v=KcagWYVfvBg","How To Throw A Proper Rear And Lead Uppercut | Slow Mo Boxing Tutorial","FightCamp","en"],
+"a2:0":["https://www.youtube.com/watch?v=zl2bZwxM_ws","How to Throw Lead Uppercut in Boxing","Tony Jeffries","en"],
+"a2:1":["https://www.youtube.com/watch?v=iInkodqd5pE","How to Throw the Rear Uppercut in Boxing | 3 Range","Tony Jeffries","en"],
+"a2:2":["https://www.youtube.com/watch?v=BjvhYzt8QMk","5 Ways to Land the Uppercut","fightTIPS","en"],
+"a2:3":["https://www.youtube.com/watch?v=xfedkS_apnY","8 Uppercut Boxing Combos with Tony Jeffries","Tony Jeffries","en"],
+"a3":["https://www.youtube.com/watch?v=_KnDPODyJ1w","Breaking down the BASIC Techniques You NEED to Develop Your Head Movement","Oliver Betts Boxing","en"],
+"a3:0":["https://www.youtube.com/watch?v=R0C2JkRXDXo","Proper Technique for Slipping Punches","Precision Striking","en"],
+"a3:1":["https://www.youtube.com/watch?v=XIja1S9SXI4","How to Roll a Punch in Boxing | Defense 101","Tony Jeffries","en"],
+"a3:2":["https://www.youtube.com/watch?v=7Pli4dauWSE","You’ve Been Doing it Wrong! Boxing Lean Back","Tony Jeffries","en"],
+"a3:3":["https://www.youtube.com/watch?v=cg6AMpPNIgA","I Teach a Professional Boxer How to Duck Punches...","hard2hurt","en"],
+"a3:4":["https://www.youtube.com/watch?v=dquXKxItg0w","How to Slip and Counter Punch in Boxing","Frank's Noble Art","en"],
+"a4":["https://www.youtube.com/watch?v=znheZoziNnE","How to throw the PERFECT body shot in boxing (and land it)","Tony Jeffries","en"],
+"a4:0":["https://www.youtube.com/watch?v=SQwnZ6tzwGE","How To Change Levels l Beginner Boxing Tutorial","FightCamp","en"],
+"a4:1":["https://www.youtube.com/watch?v=Xy54UGeUDyM","Master the Jab to the Body","Tony Jeffries","en"],
+"a4:2":["https://www.youtube.com/watch?v=7H0qK_lelwg","Liver Shots Explained | Boxing","Tony Jeffries","en"],
+"a4:3":["https://www.youtube.com/watch?v=fJaMA3FfB5M","4 \"Head - Body\" BOXING COMBINATIONS That You Should DO!","Tony Jeffries","en"],
+"f1":["https://www.youtube.com/watch?v=N5IJ4GjewlY","My Top 6 Boxing Combos | What are yours?","Precision Striking","en"],
+"f1:0":["https://www.youtube.com/watch?v=faMatiHL6WY","3 Realistic Boxing Combinations you Should Practice","Tony Jeffries","en"],
+"f1:1":["https://www.youtube.com/watch?v=RhYORIyXQ0I","Feinting in Boxing | My Top 3","Precision Striking","en"],
+"f1:2":["https://www.youtube.com/watch?v=qXpG0gGAY6s","Learn & UNDERSTAND the 4 Elements of Boxing Rhythm | EP 4 - Fundamentals","Skillr Boxing","en"],
+"f1:3":["https://www.youtube.com/watch?v=o9qPlLLGv6k","Basic Boxing Punch Numbers EXPLAINED","FightCamp","en"],
+"f2":["https://www.youtube.com/watch?v=-vDjwwj_eGs","Control Distance with Boxing Footwork | Work this Drill #boxingfootwork #boxingdrills","Precision Striking","en"],
+"f2:0":["https://www.youtube.com/watch?v=QnEE6RlxuBQ","The 3 Ranges In Boxing!! [ Must Watch ]","Coach Anthony","en"],
+"f2:1":["https://www.youtube.com/watch?v=ZE6IVZ-MQUA","How to Box - Boxing Footwork - Moving In and Out","MyBoxingCoach","en"],
+"f2:2":["https://www.youtube.com/watch?v=XLFzIZ1rUFo","Measuring Jabs for the Right Hand | Boxing Tactics","PalacBoxing","en"],
+"f2:3":["https://www.youtube.com/watch?v=OpdiM5yi0uk","How to Deceptively Get into Range in Boxing","Oliver Betts Boxing","en"],
+"f3":["https://www.youtube.com/watch?v=eyilP6luloo","How to Use Angles in Boxing | (4K)","Ben Stanoff","en"],
+"f3:0":["https://www.youtube.com/watch?v=72M0E5LM92M","How To Pivot in Boxing 101 | step by step Tutorial","Tony Jeffries","en"],
+"f3:1":["https://www.youtube.com/watch?v=8A3kEMs3Ibo","3 Simple Boxing Footwork Drills to Create Slick Angles","MyBoxingCoach","en"],
+"f3:2":["https://www.youtube.com/watch?v=hCDH0fEOh0Y","How to Cut off the Boxing Ring (step by step for beginners)","Fight your way Fit","en"],
+"f3:3":["https://www.youtube.com/watch?v=YYlcXkciWmU","Master The L-Step In 5 Min","TheBoxingFlo","en"],
+"f3:4":["https://www.youtube.com/watch?v=TKjPD_-8bcQ","How to Escape the Corner in Boxing (Defend & Counter the Right Hand)","World Class Boxing Channel","en"],
+"f4":["https://www.youtube.com/watch?v=zz1F4YxlS-4","How to Counter Punch in Boxing: 3 Drills That Work","MyBoxingCoach","en"],
+"f4:0":["https://www.youtube.com/watch?v=5SUp87XjIoo","How To Parry a Jab and Counter with the Left Hook","World Class Boxing Channel","en"],
+"f4:1":["https://www.youtube.com/watch?v=wxP4y-mOytw","LEARN The PULL COUNTER","Fast Eddie Chambers | HIIT FAST","en"],
+"f4:2":["https://www.youtube.com/watch?v=XexUwnzIjcI","1 Simple Way to Set Traps in Boxing (Give and Take)","ShortBoxing","en"],
+"f4:3":["https://www.youtube.com/watch?v=yfpXTRFnYX0","How to Counter Punch the Jab in Boxing","Tony Jeffries","en"],
+"f4:4":["https://www.youtube.com/watch?v=vFrpQDi7cpo","How to READ Your Opponent's Punches (and Movement) Better","expertboxing","en"],
+"f5":["https://www.youtube.com/watch?v=AJWu7TCwGTo","4 Styles of Boxing Guards","fightTIPS","en"],
+"f5:0":["https://www.youtube.com/watch?v=Xj84847BMwI","Why You Should Know the High Guard (Tips & Counter Punches)","Coach Pillow Fists","en"],
+"f5:1":["https://www.youtube.com/watch?v=RtgNuV_nr04","How To Use The PHILLY SHELL and The SHOULDER ROLL Explained (Pro Striking Breakdown)","Pro Striking","en"],
+"f5:2":["https://www.youtube.com/watch?v=Y83qdrLXHUE","Peekaboo Boxing For Beginners","Peekaboo Boxing Academy","en"],
+"f5:3":["https://www.youtube.com/watch?v=0c_iX-KRK80","Beginner's Guide to Long Guard Defense | Boxing, MMA, Muay Thai | Tutorial Film Study","eBoxing Academy","en"],
+"f5:4":["https://www.youtube.com/watch?v=tBJ4IWYzEWI","Which should you use? All types of boxing guards EXPLAINED","Skillr Boxing","en"],
+"w1":["https://www.youtube.com/watch?v=pnk38ecSG0o","Inside Fighting Technique for Boxers, PART 1 - How to Get into Close Range","expertboxing","en"],
+"w1:0":["https://www.youtube.com/watch?v=Y0grCBJ7pfo","INSIDE FIGHTING Tactics for Boxing (offense, defense, footwork)","expertboxing","en"],
+"w1:1":["https://www.youtube.com/watch?v=brnMbFcv9s0","How to Fight Inside Like a Pro in Boxing | Close Range Fighting Techniques","Tony Jeffries","en"],
+"w1:2":["https://www.youtube.com/watch?v=cJbafJHXpWI","Inside Fighting Tactics (Framing, Guard Manipulation, Angles)","Coach Pillow Fists","en"],
+"w1:3":["https://www.youtube.com/watch?v=oplciEKdU3E","How to Change The Angle in Boxing When Fighting Inside","Tony Jeffries","en"],
+"w1:4":["https://www.youtube.com/watch?v=_x9MMvC3Bd0","Learn how the Clinch works IN BOXING","Skillr Boxing","en"],
+"w2":["https://www.youtube.com/watch?v=aLRIlssR3qM","How to FIGHT and BEAT a SOUTHPAW in Boxing","Tony Jeffries","en"],
+"w2:0":["https://www.youtube.com/watch?v=va2yPrrjs9Y","The Southpaw Inside Angle: Battle of the Lead Foot | Boxing Breakdowns","Surgical Boxing","en"],
+"w2:1":["https://www.youtube.com/watch?v=o3ZEYZdeiWY","HOW TO HAND FIGHT IN BOXING: 10 Tips for Fencing with the Lead | #1 Long Guard + Anti-Southpaw Skill","eBoxing Academy","en"],
+"w2:2":["https://www.youtube.com/watch?v=-I0LtEab9zQ","4 Best Boxing Combinations against Southpaw Boxers","Tony Jeffries","en"],
+"w2:3":["https://www.youtube.com/watch?v=CwwrohZCylI","The Secrets of Switch Hitting - Changing Stances Mid Combo","The Modern Martial Artist","en"],
+"w2:4":["https://www.youtube.com/watch?v=Xqr1WNHcDmc","2 Southpaw Boxing Drills to Use Against Orthodox Fighters","PalacBoxing","en"],
+"w3":["https://www.youtube.com/watch?v=zmS5Id0bV_4","Sparring Tips in Boxing - Beginners Should Know before First Fight","Tony Jeffries","en"],
+"w3:0":["https://www.youtube.com/watch?v=saZEYD-0D5g","CUBAN BOXING: TECHNICAL SPARRING DRILLS","Charles Salbox","en"],
+"w3:1":["https://www.youtube.com/watch?v=fJdJTbed2kI","7 Tips for Sparring in Boxing | 2026","Tony Jeffries","en"],
+"w3:2":["https://www.youtube.com/watch?v=ZjoRASZiPFc","STOP SPARRING Before It's Too Late!","Tony Jeffries","en"],
+"w3:3":["https://www.youtube.com/watch?v=9ektrrP09fs","Boxing Equipment: Everything You NEED To Start Training","BoxingwithEddie","en"],
+"w4":["https://www.youtube.com/watch?v=oCOn48haz3w","Boxing Game Plans that Will Help Win Fights","Tony Jeffries","en"],
+"w4:0":["https://www.youtube.com/watch?v=xStq1UBYp5E","How to Read Opponents in a Fight","expertboxing","en"],
+"w4:1":["https://www.youtube.com/watch?v=B7gOISlpsk4","10 Expert Boxing Tips: Beating Taller Opponents","Tony Jeffries","en"],
+"w4:2":["https://www.youtube.com/watch?v=2m64qiJVtRs","How to Fight Pressure Fighters in Boxing (AND WIN!!)","Tony Jeffries","en"],
+"w4:4":["https://www.youtube.com/watch?v=W_MferbJJzo","6 Expert Boxing Tips: Beating Stronger Opponent","Tony Jeffries","en"],
+"w5":["https://www.youtube.com/watch?v=3MDpSjcXzVg","AMATEUR BOXING Competition Fight Strategy","expertboxing","en"],
+"w5:0":["https://www.youtube.com/watch?v=doL9l6FPTbg","Rules Of Amateur Boxing","Keefy A Boxing & Fitness","en"],
+"w5:2":["https://www.youtube.com/watch?v=ay2dZIxRE4k","Avoid These Weight Cut Mistakes | Boxing Nutrition","El Yuyu","en"],
+"w5:3":["https://www.youtube.com/watch?v=J8t0G1ZnAR4","How Your First Fight Will Be Like in Boxing","Coach Pillow Fists","en"],
+"w5:4":["https://www.youtube.com/watch?v=4Z6so9VPtUY","How to Score a Boxing Match (for beginners)","Fight your way Fit","en"],
+"p1":["https://www.youtube.com/watch?v=hpmZpMUcIBc","How to Last Longer in Boxing (Save Energy!)","Tony Jeffries","en"],
+"p1:0":["https://www.youtube.com/watch?v=PkA8SdpOwQU","3 Boxing Stamina Secrets","Tony Jeffries","en"],
+"p1:1":["https://www.youtube.com/watch?v=WBCcDNI5OpY","How to Breathe Properly in Boxing and Stay Relaxed","Tony Jeffries","en"],
+"p1:2":["https://www.youtube.com/watch?v=zkKGg-aXa6c","Control Pace of the Fight in Boxing (using your last punch)","expertboxing","en"],
+"p1:3":["https://www.youtube.com/watch?v=gJ01EqIwI5c","How to Talk to Fighters in the Corner (between rounds)","expertboxing","en"],
+"p1:4":["https://www.youtube.com/watch?v=Mr1ZIkgsCJ4","Amateur & Pro boxing - what are the differences","DanMorleyBoxing","en"],
+"p2":["https://www.youtube.com/watch?v=3ctOlUBwO8E","Training Session Explained | Pro Boxing","Tony Jeffries","en"],
+"p2:0":["https://www.youtube.com/watch?v=0fQZaw1uyT8","Fight Camp Programming: The Complete 12-Week Breakdown","Phil Daru","en"],
+"p2:1":["https://www.youtube.com/watch?v=FXsMPzMSoU4","The Best Interval Run for Boxing","Tony Jeffries","en"],
+"p2:3":["https://www.youtube.com/watch?v=1R_LUFUVnTA","Turning Professional in Boxing | Pros and Cons","Tony Jeffries","en"]};
+
+</script>
+<script>
 (function(){
 "use strict";
 var START=new Date(2026,10,30);
@@ -4192,38 +4309,63 @@ function tippHeute(){var T=window.TIPPS||[];if(!T.length)return"";var tg=profTag
 /* ---------- Box-Roadmap ---------- */
 function boxStage(){var R=window.BOXROAD;if(!R||!R.length)return null;var i=(days._cfg||{}).boxst|0;return R[Math.min(i,R.length-1)]}
 var boxView=null,boxCall=null;
-function boxFocus(w,p){var st=boxStage();if(p.k=="lei")return["Leichte Woche","Nur wiederholen, halber Umfang."];if(p.k=="ram")return["Locker halten","Weniger Runden, nur saubere Technik aus deiner Stufe."];return st?[st.t,st.ziel]:["Schattenboxen","Stand, Jab, Cross. Technik vor Tempo."]}
+function boxFocus(w,p){var st=boxStage();if(p.k=="lei")return["Leichte Woche","Nur wiederholen, halber Umfang."];if(p.k=="ram")return["Locker halten","Weniger Runden, nur saubere Technik aus deiner Stufe."];if(st){var l5=boxPos().cl;return[st.t,(l5<st.tech.length?"Lektion "+(l5+1)+": "+st.tech[l5].n:"Abschluss-Check")+". Im Boxen-Tab steht Schritt für Schritt, was du machst."]}return ["Schattenboxen","Stand, Jab, Cross. Technik vor Tempo."]}
 function boxRounds(w,p){var st=boxStage(),r=st?st.runden.slice():[3,120,60];if(p.k=="ram")r[0]=Math.min(r[0],3);if(p.k=="abi")r[0]=Math.min(r[0],4);if(p.k=="lei")r[0]=Math.max(2,Math.ceil(r[0]/2));return r}
 var BGER={kh:"Kurzhanteln",spiegel:"Spiegel",kamera:"Handy zum Filmen",sack:"Boxsack",seil:"Springseil",band:"Widerstandsband",ball:"Reflexball",partner:"Trainingspartner",pratzen:"Pratzen + Partner",verein:"Boxverein / Trainer"};
 function bgerOf(){var c=(days._cfg||{}).bger;if(c)return c;var g=["kamera","spiegel"];if(PR.ich||has("kh")||has("gym"))g.push("kh");if(has("band"))g.push("band");if(has("gym"))g.push("sack","seil");return g}
 function gOk(x){var a=bgerOf();return(x.g||[]).every(function(k){return a.indexOf(k)>=0})}
 function bcfg(){var c=day("_cfg");c.boxchk=c.boxchk||{};return c}
+var boxLv=null;
+var BSTART=[[0,"Noch nie geboxt","Du startest bei Stand und Schritten."],[4,"Stand, Jab und Cross sitzen","Du startest bei den Haken."],[8,"Alle Schläge und Kopfbewegung sitzen","Du startest bei Kombinationen und Finten."],[13,"Ich mache schon Sparring","Du startest bei Nahkampf und Taktik."],[18,"Ich kämpfe schon","Du startest beim Profi-Niveau."]];
+function boxPos(){var R=window.BOXROAD||[],c=days._cfg||{},cur=Math.min(c.boxst|0,Math.max(0,R.length-1)),n=R[cur]?R[cur].tech.length:0;return{cur:cur,cl:Math.min(c.boxles|0,n)}}
+function boxVid(st,j){var V=window.BOXVID||{};return V[st.id+":"+j]||V[st.id]||null}
 function renderBoxen(){
- var d=today(),x=day(iso(d)),p=plan(d),R=window.BOXROAD||[],cur=Math.min((days._cfg||{}).boxst|0,Math.max(0,R.length-1)),vi=boxView==null?cur:boxView,st=R[vi],br=boxRounds(p.w,p.p);
- var h='<h1>Boxen</h1><div class="stack"><div class="card"><h2>runden-timer</h2><div class="disp"><b>'+br[0]+' × '+mmss(br[1])+'</b><span>'+mmss(br[2])+' Pause · 10 s Vorlauf</span></div>';
- h+='<button class="btn red" id="b-boxcall">Runden mit Kombi-Ansagen</button><button class="btn" id="b-boxtimer">Nur Timer</button><button class="btn" id="b-box">'+(x.boxen?'Heute geboxt ✓':'Als geboxt eintragen')+'</button>'+(p.t=="box"?'':'<p class="hint">Laut Plan ist heute kein Boxtag. Schattenboxen geht trotzdem.</p>')+'<p class="hint">Mit Ansagen ruft die App in jeder Runde Kombis aus deiner Stufe. Du brauchst nur Platz und einen Spiegel, keinen Sack, keinen Ball.</p></div>';
- h+='<div class="card"><h2>aufwärmen</h2>'+warmup("box")+'</div>';
+ var d=today(),x=day(iso(d)),p=plan(d),R=window.BOXROAD||[],c=days._cfg||{},br=boxRounds(p.w,p.p),h='<h1>Boxen</h1><div class="stack">';
  if(!R.length){el("v-boxen").innerHTML=h+'</div>';return}
- h+='<div class="card"><h2>ausrüstung</h2><p class="hint">Tipp an, was du hast. Drills und Kondition passen sich an.</p><div class="chips">'+Object.keys(BGER).map(function(k){var on=bgerOf().indexOf(k)>=0;return'<button data-bger="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(BGER[k])+'</button>'}).join("")+'</div></div>';
- h+='<div class="card"><h2>roadmap</h2><div class="road">'+R.map(function(s,i){return(s.lvl&&(i==0||R[i-1].lvl!=s.lvl)?'<p class="eyebrow">'+esc(s.lvl)+'</p>':'')+'<button data-bst="'+i+'" class="'+(i<cur?'done':i==cur?'cur':'')+(i==vi?' on':'')+'"><b>'+(i<cur?'✓':i+1)+'</b><span>'+esc(s.t.replace(/^Stufe \d+ · /,""))+'</span></button>'}).join("")+'</div><p class="hint">Du bist auf Stufe '+(cur+1)+' von '+R.length+'. Tipp eine Stufe an, um sie anzusehen.</p></div>';
- var ck=((days._cfg||{}).boxchk||{})[st.id]||[];
- h+='<div class="card"><h2>'+esc(st.t.toLowerCase())+'</h2><p><b>Ziel:</b> '+esc(st.ziel)+'</p><p class="muted">Dauer etwa '+esc(st.wochen)+' Wochen · Runden '+st.runden[0]+' × '+mmss(st.runden[1])+'</p>'+(st.warum?'<p>'+esc(st.warum)+'</p>':'')+'<p class="hint">'+esc(st.einheit)+'</p>'+(st.quelle?'<p class="mono muted" style="font-size:.72rem">Quellen: '+esc(st.quelle)+'</p>':'')+'</div>';
- h+='<div class="card"><h2>technik</h2>'+st.tech.map(function(t){return'<details class="wi"><summary>'+esc(t.n)+'</summary><div class="wi-b"><ol>'+t.s.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol><p><b>Typische Fehler</b></p><ul>'+t.f.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ul></div></details>'}).join("")+'</div>';
- var dOk=st.drills.filter(gOk),dNo=st.drills.length-dOk.length;h+='<div class="card"><h2>drills</h2>'+(dNo?'<p class="hint">'+dNo+' weitere Drills brauchen Ausrüstung, die du nicht angegeben hast.</p>':'')+dOk.map(function(r){return'<div class="dr"><b>'+esc(r.n)+'</b> <span class="mono muted">'+esc(r.dauer||"")+'</span><p>'+esc(r.d)+'</p></div>'}).join("")+'</div>';
- var cb=(window.COMBOS||[]).filter(function(c){return c[2]<=vi});
- if(cb.length)h+='<div class="card"><h2>kombis bis hier</h2><p class="hint">1 Jab · 2 Cross · 3 vorderer Haken · 4 hinterer Haken · 5 vorderer Aufwärtshaken · 6 hinterer Aufwärtshaken · b = Körper</p><div class="chips">'+cb.map(function(c){return'<button class="'+(c[2]==vi?'on':'')+'" title="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join("")+'</div></div>';
- h+='<div class="card"><h2>check zum aufsteigen</h2>'+st.check.map(function(c,i){return'<button class="chk'+(ck[i]?' on':'')+'" data-bchk="'+i+'" aria-pressed="'+!!ck[i]+'"><i>'+(ck[i]?'✓':'')+'</i>'+esc(c)+'</button>'}).join("")+(vi==cur&&cur<R.length-1?'<button class="btn'+(st.check.every(function(c,i){return ck[i]})?' red':'')+'" id="b-bnext">Stufe geschafft → Stufe '+(cur+2)+'</button>':'')+(vi!=cur?'<button class="btn" id="b-bset">Auf diese Stufe setzen</button>':'')+'<p class="hint">Film dich mit dem Handy und vergleich mit den Punkten. Erst weiter, wenn alles sitzt.</p></div>';
- var bl=(window.WISSEN||[]).filter(function(c){return /^bx_/.test(c.id)});if(bl.length)h+='<div class="card"><h2>schneller lernen · wissen</h2>'+bl.map(function(c){return'<details class="wi"><summary>'+esc(c.t)+'</summary><div class="wi-b">'+c.h+'</div></details>'}).join("")+'</div>';
- if(window.BOXKOND)h+='<div class="card"><h2>kondition und kraft</h2>'+BOXKOND.filter(gOk).map(function(k){return'<div class="dr"><b>'+esc(k.n)+'</b><p>'+esc(k.d)+'</p></div>'}).join("")+'</div>';
+ if(!c.boxstart){
+  h+='<div class="card"><h2>wo stehst du?</h2><p>Wähl deinen Stand. Danach bekommst du Lektion für Lektion gesagt, was du machst. Im Zweifel nimm die erste Zeile: Die Grundlagen gehen schnell, wenn du sie schon kannst.</p><div class="road">'+BSTART.map(function(s){return'<button data-bstart="'+s[0]+'"><b>'+(s[0]+1)+'</b><span>'+esc(s[1])+'<br><small>'+esc(s[2])+'</small></span></button>'}).join("")+'</div></div>';
+  el("v-boxen").innerHTML=h+'</div>';return}
+ var P=boxPos(),cur=P.cur,vi=boxView==null?cur:boxView,st=R[vi],n=st.tech.length,li=boxLv!=null?boxLv:(vi==cur?P.cl:0),isCur=vi==cur&&li==P.cl,ck=(c.boxchk||{})[st.id]||[];
+ h+='<div class="card"><p class="eyebrow">'+esc(st.t)+' · '+(li<n?'Lektion '+(li+1)+' von '+n:'Abschluss')+'</p><div class="ldots">'+st.tech.map(function(t,j){return'<i class="'+(vi<cur||(vi==cur&&j<P.cl)?'done':'')+(j==li?' on':'')+'"></i>'}).join("")+'<i class="end'+(li==n?' on':'')+'"></i></div>';
+ if(li<n){
+  var t=st.tech[li],v=boxVid(st,li),dOk=st.drills.filter(gOk),dr=dOk.filter(function(r,j){return j%n==li});
+  h+='<h2>'+esc(t.n.toLowerCase())+'</h2>';
+  h+='<p class="lstep"><b>1</b> Ansehen</p>'+(v?'<a class="btn" href="'+esc(v[0])+'" target="_blank" rel="noopener">▶ Video ansehen</a><p class="hint">'+esc(v[1])+' · '+esc(v[2])+(v[3]=="en"?' · englisch, die Bewegung siehst du auch ohne Ton':'')+'</p>':'<p class="hint">Zu dieser Lektion gibt es kein gutes Lehrvideo. Die Schritte unten reichen.</p>');
+  h+='<p class="lstep"><b>2</b> So geht es</p><ol>'+t.s.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol>';
+  h+='<p class="lstep"><b>3</b> Darauf achten</p><ul>'+t.f.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ul>';
+  h+='<p class="lstep"><b>4</b> Jetzt üben</p>'+(dr.length?dr.map(function(r){return'<div class="dr"><b>'+esc(r.n)+'</b> <span class="mono muted">'+esc(r.dauer||"")+'</span><p>'+esc(r.d)+'</p></div>'}).join(""):'<p>Mach die Schritte von oben langsam vor dem Spiegel: 3 × 1 Minute, dazwischen kurz lockern.</p>')+'<p>Danach '+br[0]+' Runden Schattenboxen mit dem Timer unten. Bau nur ein, was du bis hier gelernt hast.</p>';
+  h+=isCur?'<button class="btn red" id="b-lnext">Lektion sitzt → weiter</button><p class="hint">Erst weiter, wenn es sich ohne Nachdenken richtig anfühlt. Das dauert meist ein paar Einheiten.</p>':'<button class="btn" id="b-lcur">Zurück zu meiner Lektion</button><button class="btn" id="b-bset">Hier weitermachen</button>';
+ }else{
+  var all=st.check.every(function(q,i){return ck[i]});
+  h+='<h2>abschluss-check</h2><p>Film dich mit dem Handy und hak ab, was wirklich sitzt.</p>'+st.check.map(function(q,i){return'<button class="chk'+(ck[i]?' on':'')+'" data-bchk="'+i+'" aria-pressed="'+!!ck[i]+'"><i>'+(ck[i]?'✓':'')+'</i>'+esc(q)+'</button>'}).join("");
+  h+=isCur?(cur<R.length-1?'<button class="btn red" id="b-bnext"'+(all?'':' disabled')+'>Stufe geschafft → Stufe '+(cur+2)+'</button>'+(all?'':'<p class="hint">Der Knopf geht auf, wenn alle Punkte abgehakt sind.</p>'):'<p class="hint">Das ist die letzte Stufe.</p>'):'<button class="btn" id="b-lcur">Zurück zu meiner Lektion</button><button class="btn" id="b-bset">Hier weitermachen</button>';
+ }
+ h+='</div>';
+ h+='<div class="card"><h2>deine einheit</h2><p class="lstep"><b>1</b> Aufwärmen</p>'+warmup("box")+'<p class="lstep"><b>2</b> Lektion oben üben</p><p class="lstep"><b>3</b> Runden · '+br[0]+' × '+mmss(br[1])+', '+mmss(br[2])+' Pause</p><button class="btn red" id="b-boxcall">Runden mit Kombi-Ansagen</button><button class="btn" id="b-boxtimer">Nur Timer</button><p class="lstep"><b>4</b> Eintragen</p><button class="btn" id="b-box">'+(x.boxen?'Heute geboxt ✓':'Als geboxt eintragen')+'</button>'+(p.t=="box"?'':'<p class="hint">Laut Plan ist heute kein Boxtag. Eine kurze Technik-Einheit geht trotzdem.</p>')+'</div>';
+ h+='<div class="card"><h2>dein weg</h2><div class="road">'+R.map(function(s,i){var o=(s.lvl&&(i==0||R[i-1].lvl!=s.lvl)?'<p class="eyebrow">'+esc(s.lvl)+'</p>':'')+'<button data-bst="'+i+'" class="'+(i<cur?'done':i==cur?'cur':'')+(i==vi?' on':'')+'"><b>'+(i<cur?'✓':i+1)+'</b><span>'+esc(s.t.replace(/^Stufe \d+ · /,""))+'</span></button>';
+   if(i==vi)o+='<div class="lles">'+s.tech.map(function(t,j){var dn=i<cur||(i==cur&&j<P.cl);return'<button data-bles="'+j+'" class="'+(j==li?'on':'')+'"><b>'+(dn?'✓':j+1)+'</b><span>'+esc(t.n)+'</span></button>'}).join("")+'<button data-bles="'+s.tech.length+'" class="'+(li==s.tech.length?'on':'')+'"><b>★</b><span>Abschluss-Check</span></button></div>';return o}).join("")+'</div><p class="hint">Du bist bei Stufe '+(cur+1)+' von '+R.length+'. Tipp eine Stufe an, um ihre Lektionen zu sehen.</p></div>';
+ h+='<div class="card"><h2>mehr</h2>';
+ h+='<details class="wi"><summary>Über diese Stufe</summary><div class="wi-b"><p><b>Ziel:</b> '+esc(st.ziel)+'</p><p class="muted">Dauer etwa '+esc(st.wochen)+' Wochen</p>'+(st.warum?'<p>'+esc(st.warum)+'</p>':'')+(st.quelle?'<p class="mono muted" style="font-size:.72rem">Quellen: '+esc(st.quelle)+'</p>':'')+'</div></details>';
+ h+='<details class="wi"><summary>Meine Ausrüstung</summary><div class="wi-b"><p class="hint">Tipp an, was du hast. Die Übungen passen sich an.</p><div class="chips">'+Object.keys(BGER).map(function(k){var on=bgerOf().indexOf(k)>=0;return'<button data-bger="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(BGER[k])+'</button>'}).join("")+'</div></div></details>';
+ var cb=(window.COMBOS||[]).filter(function(q){return q[2]<=vi});
+ if(cb.length)h+='<details class="wi"><summary>Kombis bis hier</summary><div class="wi-b"><p class="hint">1 Jab · 2 Cross · 3 vorderer Haken · 4 hinterer Haken · 5 vorderer Aufwärtshaken · 6 hinterer Aufwärtshaken · b = Körper</p><div class="chips">'+cb.map(function(q){return'<button class="'+(q[2]==vi?'on':'')+'" title="'+esc(q[1])+'">'+esc(q[0])+'</button>'}).join("")+'</div></div></details>';
+ if(window.BOXKOND)h+='<details class="wi"><summary>Kondition und Kraft fürs Boxen</summary><div class="wi-b">'+BOXKOND.filter(gOk).map(function(k){return'<div class="dr"><b>'+esc(k.n)+'</b><p>'+esc(k.d)+'</p></div>'}).join("")+'</div></details>';
+ var bl=(window.WISSEN||[]).filter(function(q){return /^bx_/.test(q.id)});h+=bl.map(function(q){return'<details class="wi"><summary>Wissen: '+esc(q.t)+'</summary><div class="wi-b">'+q.h+'</div></details>'}).join("");
+ h+='<button class="btn" id="b-breset">Stand neu wählen</button></div>';
  el("v-boxen").innerHTML=h+'</div>'}
 function boxSay(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function comboWords(c){return c.replace(/b/g," Körper").replace(/-/g," ")}
 document.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
- if(b.dataset.bst!=null){boxView=+b.dataset.bst;render();return}
+ if(b.dataset.bst!=null){boxView=+b.dataset.bst;boxLv=null;render();return}
+ if(b.dataset.bles!=null){boxLv=+b.dataset.bles;render();window.scrollTo(0,0);return}
+ if(b.dataset.bstart!=null){var c0=bcfg();c0.boxst=+b.dataset.bstart;c0.boxles=0;c0.boxstart=1;boxView=boxLv=null;save("_cfg");render();window.scrollTo(0,0);return}
+ if(b.id=="b-lnext"){var c5=bcfg();c5.boxles=boxPos().cl+1;boxView=boxLv=null;save("_cfg");render();window.scrollTo(0,0);return}
+ if(b.id=="b-lcur"){boxView=boxLv=null;render();window.scrollTo(0,0);return}
+ if(b.id=="b-breset"){var c6=bcfg();c6.boxstart=0;save("_cfg");render();window.scrollTo(0,0);return}
  if(b.dataset.bchk!=null){var c=bcfg(),st=boxStage(),R=window.BOXROAD,s2=R[boxView==null?(c.boxst|0):boxView],a=c.boxchk[s2.id]=c.boxchk[s2.id]||[];a[+b.dataset.bchk]=!a[+b.dataset.bchk];save("_cfg");render();return}
  if(b.dataset.bger){var c4=day("_cfg"),a4=(c4.bger||bgerOf()).slice(),j4=a4.indexOf(b.dataset.bger);if(j4>=0)a4.splice(j4,1);else a4.push(b.dataset.bger);c4.bger=a4;save("_cfg");render();return}
- if(b.id=="b-bnext"){var c2=bcfg();c2.boxst=(c2.boxst|0)+1;boxView=null;save("_cfg");render();window.scrollTo(0,0);return}
- if(b.id=="b-bset"){var c3=bcfg();c3.boxst=boxView;boxView=null;save("_cfg");render();return}
+ if(b.id=="b-bnext"){var c2=bcfg();c2.boxst=(c2.boxst|0)+1;c2.boxles=0;boxView=boxLv=null;save("_cfg");render();window.scrollTo(0,0);return}
+ if(b.id=="b-bset"){var c3=bcfg();c3.boxst=boxView==null?boxPos().cur:boxView;c3.boxles=boxLv|0;boxView=boxLv=null;save("_cfg");render();return}
  if(b.id=="b-boxcall"){var pp=plan(today()),br=boxRounds(pp.w,pp.p),lv=(days._cfg||{}).boxst|0,L=(window.COMBOS||[]).filter(function(c){return c[2]<=lv});startRounds(br[0],br[1],br[2]);clearInterval(boxCall);
    var next=Date.now()+3000;boxCall=setInterval(function(){if(!TM){clearInterval(boxCall);return}if(TM.kind!="box"||TM.phases[TM.i].c!="go"||Date.now()<next)return;var c=L.length?L[Math.floor(Math.random()*L.length)][0]:"1-2";boxSay(comboWords(c));next=Date.now()+2500+Math.random()*2500},250);return}
 },true);
