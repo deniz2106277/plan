@@ -279,6 +279,12 @@ button.how{border:0;background:var(--card);box-shadow:var(--bev);font:700 12px/1
 #v-profil .field{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;font-size:.9rem}
 #v-profil .field input{width:100%;min-width:0;box-sizing:border-box}
 #v-profil .eyebrow{margin:8px 0 4px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:3px}.tlw{color:#fff;padding:3px 2px;text-align:center;box-shadow:var(--sunk);font-family:var(--mono)}.tlw b{display:block;font-size:13px}.tlw span{font-size:9px;opacity:.85}.tlw.now{outline:3px solid var(--ink);outline-offset:1px}
+.pt td{vertical-align:top}.pt td.n{white-space:nowrap}
+.road{display:flex;flex-direction:column;gap:4px}.road button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:#d4d0c6;box-shadow:var(--bev);padding:6px 8px;font:14px var(--mono);cursor:pointer}.road button b{min-width:22px;text-align:center}.road .done{background:#0c0c0c;color:#f2efe8}.road .cur{background:var(--red);color:#fff}.road .on{outline:2px dashed var(--ink);outline-offset:-4px}
+.chk{display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;border:0;background:none;padding:6px 0;font:inherit;cursor:pointer;border-top:1px dotted #8a867c}.chk i{flex:0 0 20px;height:20px;background:#fff;box-shadow:var(--sunk);font-style:normal;text-align:center;color:var(--red);font-weight:700}
+.dr{border-top:1px dotted #8a867c;padding:6px 0}.dr p{margin:.2em 0 0}
+.tipp{background:#0c0c0c;color:#f2efe8;padding:10px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.55);font-size:.95rem}.tipp b{color:var(--red);font:400 13px var(--mono);display:block}
 /* DESK-END */
 </style>
 
@@ -288,6 +294,7 @@ button.how{border:0;background:var(--card);box-shadow:var(--bev);font:700 12px/1
   <section id="v-woche" hidden></section>
   <section id="v-verlauf" hidden></section>
   <section id="v-boxen" hidden></section>
+  <section id="v-plan" hidden></section>
   <section id="v-wissen" hidden></section>
   <section id="v-profil" hidden></section>
   <p class="status" id="status">Lädt …</p>
@@ -299,6 +306,7 @@ button.how{border:0;background:var(--card);box-shadow:var(--bev);font:700 12px/1
   <button role="tab" id="t-woche" aria-selected="false" aria-label="Woche"><u>W</u><s>woche</s></button>
   <button role="tab" id="t-verlauf" aria-selected="false" aria-label="Verlauf"><u>V</u><s>verlauf</s></button>
   <button role="tab" id="t-boxen" aria-selected="false" aria-label="Boxen"><u>B</u><s>boxen</s></button>
+  <button role="tab" id="t-plan" aria-selected="false" aria-label="Trainingsplan"><u>P</u><s>plan</s></button>
   <button role="tab" id="t-wissen" aria-selected="false" aria-label="Wissen"><u>I</u><s>wissen</s></button>
 </nav>
 
@@ -792,6 +800,573 @@ var WISSEN=[
 
 </script>
 <script>
+WISSEN.push(
+ {id:"spannung",t:"Warum Muskeln wachsen: Spannung statt Brennen",tags:["alle","auf","zu","fort"],h:
+ "<p>Im Kapitel zum Muskelaufbau steht, was du tun sollst. Hier geht es darum, warum. Wenn du das Warum verstehst, fallen dir viele Trainingsmythen nicht mehr auf.</p>"+
+ "<h3>Der Hauptreiz: mechanische Spannung</h3>"+
+ "<p>Eine Muskelfaser „merkt“, wenn sie unter hoher Last arbeiten muss. Diese Zugkraft nennt man mechanische Spannung. Sensoren in der Zelle wandeln sie in ein Signal um, das den Aufbau von neuem Muskeleiweiß startet. Das ist nach heutigem Wissen der wichtigste Grund für Muskelwachstum.</p>"+
+ "<h3>Effektive Wiederholungen (Modell)</h3>"+
+ "<p>Am Anfang eines leichten Satzes arbeiten nur wenige Muskelfasern, und sie bewegen sich schnell. Je müder du wirst, desto mehr große Fasern schaltet dein Nervensystem dazu, und desto langsamer wird die Bewegung. Langsame Bewegung unter Anstrengung heißt: hohe Spannung pro Faser. Deshalb gelten vor allem die letzten etwa 5 Wiederholungen vor dem Versagen als besonders wirksam.</p>"+
+ "<ul><li>Das ist ein Modell, kein bewiesenes Gesetz. Es erklärt aber gut, warum leichte Sätze nur wirken, wenn sie hart enden.</li><li>Es erklärt auch, warum 10 lockere Wiederholungen mit RIR 8 wenig bringen: Die wirksamen Wiederholungen fehlen.</li></ul>"+
+ "<h3>Was weniger wichtig ist als gedacht</h3>"+
+ "<table><tr><th>Faktor</th><th>Stand der Forschung</th></tr>"+
+ "<tr><td>Metabolischer Stress (Brennen, Pump)</td><td>Fühlt sich nach Arbeit an, ist aber als eigener Wachstumsreiz schwach belegt. Er begleitet harte Sätze, ist aber nicht der Grund für das Wachstum.</td></tr>"+
+ "<tr><td>Muskelschaden und Muskelkater</td><td>Kein guter Wachstumsreiz. Viel Schaden kostet Erholung, die dann für Aufbau fehlt.</td></tr>"+
+ "<tr><td>Hormonspitzen nach dem Training</td><td>Kurze Anstiege von Testosteron oder Wachstumshormon sagen nicht voraus, wer mehr wächst.</td></tr></table>"+
+ "<h3>Wie schnell es geht</h3>"+
+ "<p>Nach einem harten Training ist der Muskelaufbau beim Anfänger etwa 24–48 Stunden erhöht, bei Fortgeschrittenen eher kürzer. In den ersten Wochen wird vor allem Schaden repariert. Echtes Wachstum zeigt sich meist erst nach 6–10 Wochen regelmäßigen Trainings messbar.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Bewerte einen Satz danach, wie nah er am Versagen war, nicht danach, wie stark es brennt.</li><li>Wenn die letzten 2–3 Wiederholungen langsamer werden, bist du im wirksamen Bereich.</li><li>Jage keinen Muskelkater. Gleiches Programm ohne Kater ist kein Zeichen für schlechtes Training.</li><li>Gib neuen Programmen mindestens 8 Wochen, bevor du urteilst.</li></ul>"+
+ "<p class=\"src\">Quellen: Schoenfeld 2010, J Strength Cond Res (Mechanismen der Hypertrophie); Wackerhage et al. 2019, J Appl Physiol (Stimuli und Sensoren); Damas et al. 2016, J Physiol (Muskelschaden und Wachstum); Morton et al. 2016, J Appl Physiol (Hormone und Hypertrophie).</p>"},
+
+ {id:"versagen",t:"Wie nah ans Versagen? Was RIR-Studien zeigen",tags:["alle","auf","fort","gym"],h:
+ "<p>RIR heißt Wiederholungen in Reserve. RIR 0 ist echtes Versagen, RIR 3 heißt: 3 saubere Wiederholungen wären noch gegangen. Die Frage ist, wie viel Reserve du lassen darfst, ohne Wachstum zu verschenken.</p>"+
+ "<h3>Was die Studien sagen</h3>"+
+ "<ul><li><b>Refalo und Kollegen 2023</b> (Meta-Analyse): Training bis zum Versagen und knapp davor bringt ähnlich viel Muskel. Je näher die Sätze am Versagen sind, desto eher steigt das Wachstum leicht an.</li><li><b>Robinson und Kollegen 2024</b> (Meta-Regression): Für Muskelwachstum gilt grob „näher ist besser“. Für Maximalkraft ist die Nähe zum Versagen ziemlich egal.</li><li><b>Refalo und Kollegen 2024</b>: Trainierte machten mit einem Bein Sätze bis zum Versagen, mit dem anderen mit 1–2 RIR. Nach 8 Wochen war das Wachstum ähnlich.</li></ul>"+
+ "<h3>Die Zahlen als Faustregel</h3>"+
+ "<table><tr><th>RIR</th><th>Wirkung auf Muskelaufbau</th><th>Kosten</th></tr>"+
+ "<tr><td>0 (Versagen)</td><td>Hoch</td><td>Hohe Ermüdung, längere Erholung</td></tr>"+
+ "<tr><td>1–2</td><td>Fast genauso hoch</td><td>Deutlich weniger Ermüdung</td></tr>"+
+ "<tr><td>3–4</td><td>Gut, aber spürbar weniger</td><td>Gering</td></tr>"+
+ "<tr><td>5 und mehr</td><td>Schwach</td><td>Kaum</td></tr></table>"+
+ "<h3>Das Schätzproblem</h3>"+
+ "<p>Studien zeigen: Viele Menschen schätzen ihre Reserve zu hoch. Wer RIR 2 sagt, hätte oft noch 4–5 geschafft. Am genauesten wird die Schätzung bei Sätzen unter etwa 12 Wiederholungen und kurz vor dem Ende des Satzes.</p>"+
+ "<h3>Wo Versagen sinnvoll ist</h3>"+
+ "<ul><li>Sinnvoll: letzter Satz einer Übung, Maschinen, Kabelzug, Isolationsübungen, Liegestütze.</li><li>Eher nicht: schwere Kniebeugen, Kreuzheben, Bankdrücken ohne Sicherung. Hier kostet Versagen viel Erholung, und die Technik bricht ein.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Ziele bei den meisten Sätzen auf RIR 1–2.</li><li>Teste alle 2–3 Wochen bei einer sicheren Übung einen Satz bis zum Versagen. So eichst du dein Gefühl.</li><li>Notiere neben dem Gewicht dein geschätztes RIR. Dann siehst du, ob du ehrlich bist.</li><li>Bei Grundübungen reicht RIR 2–3, bei Isolationsübungen darf es RIR 0–1 sein.</li></ul>"+
+ "<p class=\"src\">Quellen: Refalo et al. 2023, Sports Med (Nähe zum Versagen und Hypertrophie, Meta-Analyse); Robinson et al. 2024, Sports Med (RIR, Kraft und Hypertrophie); Refalo et al. 2024, J Sports Sci (Versagen vs. 1–2 RIR bei Trainierten); Grgic et al. 2022, J Sport Health Sci (Versagen vs. kein Versagen); Halperin et al. 2022, Sports Med (Genauigkeit von RIR-Schätzungen).</p>"},
+
+ {id:"frequenz",t:"Wie oft pro Woche einen Muskel trainieren",tags:["alle","auf","neu","fort","gym","zuhause"],h:
+ "<p>Frequenz heißt: wie oft pro Woche ein Muskel einen harten Reiz bekommt. Ganzkörper 3 × pro Woche heißt Frequenz 3 für jeden Muskel. Ein klassischer Brust-Tag einmal pro Woche heißt Frequenz 1.</p>"+
+ "<h3>Was die Forschung sagt</h3>"+
+ "<ul><li><b>Schoenfeld und Kollegen 2016:</b> 2 × pro Woche brachte mehr Wachstum als 1 × pro Woche.</li><li><b>Schoenfeld und Kollegen 2019:</b> Wenn die Gesamtzahl der Sätze gleich ist, ist die Frequenz fast egal. Der Vorteil von 2 × kommt vor allem daher, dass man so leichter mehr Sätze schafft.</li><li>Neuere Auswertungen deuten an: Bei gleichem Volumen bringt höhere Frequenz eher etwas für Kraft als für Muskelmasse, weil man die Bewegung öfter übt.</li></ul>"+
+ "<h3>Warum 2 × trotzdem die beste Wahl ist</h3>"+
+ "<p>Ein Muskel kann pro Einheit nur eine gewisse Menge gute Sätze verarbeiten. Ab etwa 6–10 harten Sätzen für denselben Muskel in einer Einheit werden die späteren Sätze schlechter, weil du müde bist. Wer 16 Sätze pro Woche will, macht besser 2 × 8 als 1 × 16.</p>"+
+ "<table><tr><th>Wochensätze pro Muskel</th><th>Sinnvolle Frequenz</th></tr>"+
+ "<tr><td>bis 8</td><td>1–2 ×</td></tr><tr><td>8–16</td><td>2 ×</td></tr><tr><td>über 16</td><td>2–3 ×</td></tr></table>"+
+ "<h3>Erholung zwischen den Einheiten</h3>"+
+ "<p>Ein Muskel braucht nach harten Sätzen meist 48–72 Stunden, bis er wieder voll leistungsfähig ist. Kleine Muskeln (Arme, Waden) erholen sich schneller als große (Beine, Rücken). Exzentrisch betonte Übungen wie rumänisches Kreuzheben machen länger müde.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Trainiere jeden Muskel mindestens 2 × pro Woche.</li><li>Mehr als etwa 8–10 harte Sätze für einen Muskel in einer Einheit lohnen sich selten. Verteile lieber.</li><li>Ganzkörper 3 × oder Oberkörper/Unterkörper 4 × pro Woche erfüllen das automatisch.</li><li>Wenn du nur 2 Tage hast: 2 × Ganzkörper reicht für gute Fortschritte.</li></ul>"+
+ "<p class=\"src\">Quellen: Schoenfeld, Ogborn & Krieger 2016, Sports Med (Frequenz und Hypertrophie); Schoenfeld, Grgic & Krieger 2019, J Sports Sci (Frequenz bei gleichem Volumen); Grgic et al. 2018, Sports Med (Frequenz und Kraft).</p>"},
+
+ {id:"satzpause",t:"Satzpausen: Wie lange wirklich",tags:["alle","auf","gym","fort"],h:
+ "<p>Lange galt: kurze Pausen von 60 Sekunden sind am besten für Muskeln, weil dann mehr Pump und mehr Hormone entstehen. Neuere Studien sehen das anders.</p>"+
+ "<h3>Die Studienlage</h3>"+
+ "<ul><li><b>Schoenfeld und Kollegen 2016:</b> Trainierte Männer machten 8 Wochen lang dasselbe Programm, einmal mit 1 Minute, einmal mit 3 Minuten Pause. Die 3-Minuten-Gruppe wurde stärker und hatte mehr Muskelzuwachs am Oberschenkel.</li><li><b>Singer und Kollegen 2024</b> (Bayes-Meta-Analyse): Pausen über 60 Sekunden bringen einen kleinen Vorteil für Muskelwachstum. Über etwa 90 Sekunden hinaus wurde kein deutlicher Zusatznutzen mehr gefunden.</li></ul>"+
+ "<h3>Warum zu kurze Pausen schaden</h3>"+
+ "<p>Wer nach 45 Sekunden wieder loslegt, schafft im nächsten Satz oft 2–4 Wiederholungen weniger. Weniger Wiederholungen bei gleichem Gewicht heißt weniger Arbeit insgesamt. Der Pump fühlt sich zwar gut an, aber das Volumen sinkt.</p>"+
+ "<h3>Faustregeln</h3>"+
+ "<table><tr><th>Übungsart</th><th>Pause</th></tr>"+
+ "<tr><td>Schwere Grundübungen (Kniebeuge, Kreuzheben, Bankdrücken)</td><td>2–3 Minuten, auch länger</td></tr>"+
+ "<tr><td>Mittlere Übungen (Rudern, Ausfallschritt, Schulterdrücken)</td><td>1,5–2 Minuten</td></tr>"+
+ "<tr><td>Kleine Übungen (Bizeps, Seitheben, Waden)</td><td>1–1,5 Minuten</td></tr></table>"+
+ "<h3>Zeit sparen ohne Nachteil</h3>"+
+ "<p>Wenn dir Zeit fehlt, kombiniere Übungen für verschiedene Muskeln (zum Beispiel Bankdrücken und Rudern abwechselnd). Mehr dazu im Kapitel über Reihenfolge und Supersätze.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Starte den nächsten Satz, wenn dein Atem ruhig ist und du dich bereit fühlst, nicht nach Stoppuhr-Druck.</li><li>Bei Grundübungen mindestens 2 Minuten. Das ist keine verschwendete Zeit.</li><li>Nutze einen Timer auf dem Handy, sonst werden Pausen durch Scrollen schnell 5 Minuten lang.</li><li>Wenn deine Wiederholungen von Satz zu Satz stark fallen (zum Beispiel 10, 6, 4), mach längere Pausen.</li></ul>"+
+ "<p class=\"src\">Quellen: Schoenfeld et al. 2016, J Strength Cond Res (1 vs. 3 Minuten Pause); Singer et al. 2024, Front Sports Act Living (Bayes-Meta-Analyse Satzpausen); Grgic et al. 2017, Eur J Sport Sci (Satzpausen und Hypertrophie, Review).</p>"},
+
+ {id:"volumen",t:"Wie viele Sätze: die Dosis-Wirkungs-Kurve",tags:["alle","auf","fort","gym"],h:
+ "<p>Volumen heißt hier: Zahl der harten Sätze pro Muskel pro Woche. Mehr Sätze bringen mehr Wachstum, aber jeder zusätzliche Satz bringt etwas weniger als der davor.</p>"+
+ "<h3>Die wichtigsten Zahlen</h3>"+
+ "<ul><li><b>Schoenfeld und Kollegen 2017:</b> Weniger als 5 Sätze pro Woche brachten im Schnitt etwa 5 % Muskelzuwachs, 10 oder mehr Sätze etwa 10 %. Jeder zusätzliche Satz pro Woche brachte grob 0,4 % mehr.</li><li><b>Pelland und Kollegen 2024</b> (große Meta-Regression, zuerst als Vorabversion erschienen): Muskelwachstum steigt auch über 20 Sätze hinaus noch leicht an, aber die Kurve flacht deutlich ab. Kraft steigt dagegen schon bei wenigen Sätzen stark und flacht früher ab.</li></ul>"+
+ "<h3>Was als Satz zählt</h3>"+
+ "<p>Viele Forscher zählen Sätze für direkt trainierte Muskeln als 1, für mittrainierte Muskeln als etwa 0,5. Beispiel: Bankdrücken zählt voll für die Brust, aber nur halb für den Trizeps. 6 Sätze Bankdrücken plus 4 Sätze Trizepsdrücken sind also etwa 7 Sätze für den Trizeps.</p>"+
+ "<h3>Mehr ist nicht immer besser</h3>"+
+ "<ul><li>Die hohen Werte aus Studien gelten für Leute, die gut essen, gut schlafen und oft jung sind.</li><li>Mehr Sätze kosten Zeit, Gelenkbelastung und Erholung. Bei Prüfungsstress, Diät oder schlechtem Schlaf verträgst du weniger.</li><li>Ein harter Satz mehr ist wertlos, wenn dafür alle Sätze schlechter werden.</li></ul>"+
+ "<table><tr><th>Situation</th><th>Sätze pro Muskel pro Woche</th></tr>"+
+ "<tr><td>Anfänger, erste 6 Monate</td><td>6–10</td></tr><tr><td>Normal, gute Erholung</td><td>10–16</td></tr><tr><td>Fortgeschritten, Schwachstelle</td><td>16–22</td></tr><tr><td>Diät, Prüfung, viel Stress</td><td>Erhalt: 4–8 reicht oft</td></tr></table>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Zähle einmal für jeden Muskel deine harten Wochensätze. Viele trainieren Brust mit 20 und Beine mit 6.</li><li>Steigere Volumen langsam: 1–2 Sätze pro Muskel pro Woche, nicht 6 auf einmal.</li><li>Wenn Leistung und Lust sinken, nimm Sätze weg statt welche dazu.</li><li>Im Defizit halte das Gewicht auf der Stange hoch, auch wenn du Sätze streichst. So hältst du Muskeln mit wenig Aufwand.</li></ul>"+
+ "<p class=\"src\">Quellen: Schoenfeld, Ogborn & Krieger 2017, J Sports Sci (Volumen-Dosis-Wirkung); Pelland et al. 2024, SportRxiv Preprint (Meta-Regression Volumen und Frequenz); Bickel et al. 2011, Med Sci Sports Exerc (Erhalt mit wenig Volumen).</p>"},
+
+ {id:"laenge",t:"Training in der Dehnung: lange Muskellänge",tags:["alle","auf","fort","gym","zuhause"],h:
+ "<p>Eine der spannendsten neuen Erkenntnisse: Wo in der Bewegung ein Muskel am meisten arbeitet, beeinflusst, wie gut er wächst. Muskeln scheinen besser zu wachsen, wenn sie in gedehnter Position unter Last stehen.</p>"+
+ "<h3>Die wichtigsten Studien</h3>"+
+ "<ul><li><b>Maeo und Kollegen 2021:</b> Beinbeuger im Sitzen (Hüfte gebeugt, Muskel stärker gedehnt) gegen Beinbeuger im Liegen. Im Sitzen wuchs der hintere Oberschenkel deutlich mehr, grob 14 % gegen 9 %.</li><li><b>Maeo und Kollegen 2023:</b> Trizeps über Kopf (langer Kopf gedehnt) gegen Trizepsdrücken am Kabel mit Arm neben dem Körper. Über Kopf wuchs der Trizeps etwa 1,4-mal so stark.</li><li><b>Pedrosa und Kollegen 2022:</b> Beinstrecker nur im gebeugten, gedehnten Teil der Bewegung brachte mehr Wachstum als nur im gestreckten Teil und mindestens so viel wie die volle Bewegung.</li></ul>"+
+ "<h3>Was das bedeutet und was nicht</h3>"+
+ "<ul><li>Volle Bewegung bleibt der Standard. Sie trainiert die Dehnposition automatisch mit.</li><li>Halbe Wiederholungen im gestreckten Bereich (zum Beispiel nur das obere Drittel beim Bankdrücken) sind für Muskelaufbau die schwächste Wahl.</li><li>„Lengthened Partials“ heißt: Wenn du am Ende eines Satzes keine volle Wiederholung mehr schaffst, machst du noch ein paar halbe im gedehnten Bereich. Das ist eine sinnvolle Option, aber noch nicht gut untersucht.</li><li>Viele Studien sind klein und an Untrainierten gemacht. Der Effekt ist wahrscheinlich echt, die genaue Größe ist unsicher.</li></ul>"+
+ "<h3>Gute Übungen mit Last in der Dehnung</h3>"+
+ "<table><tr><th>Muskel</th><th>Gute Wahl</th></tr>"+
+ "<tr><td>Brust</td><td>Kurzhantel-Bankdrücken tief, Kabelflys, Dips (vorsichtig)</td></tr>"+
+ "<tr><td>Rücken</td><td>Latzug mit voller Streckung oben, Rudern mit Dehnung vorne</td></tr>"+
+ "<tr><td>Trizeps</td><td>Überkopfstrecken mit Kabel oder Kurzhantel</td></tr>"+
+ "<tr><td>Bizeps</td><td>Schrägbank-Curls, Bayesian Curls am Kabel</td></tr>"+
+ "<tr><td>Hintere Oberschenkel</td><td>Beinbeuger im Sitzen, rumänisches Kreuzheben</td></tr>"+
+ "<tr><td>Waden</td><td>Wadenheben mit langer Pause unten in der Dehnung</td></tr></table>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Gehe bei jeder Übung kontrolliert in die tiefe Position. Nicht abfedern.</li><li>Wähle pro Muskel mindestens eine Übung, die in der Dehnung schwer ist.</li><li>Beim Wadenheben unten 1–2 Sekunden halten.</li><li>Am Ende des letzten Satzes kannst du 3–5 halbe Wiederholungen im gedehnten Bereich anhängen.</li></ul>"+
+ "<p class=\"src\">Quellen: Maeo et al. 2021, Med Sci Sports Exerc (Beinbeuger sitzend vs. liegend); Maeo et al. 2023, Eur J Sport Sci (Trizeps über Kopf); Pedrosa et al. 2022, Eur J Sport Sci (Teilbewegung in langer Muskellänge); Wolf et al. 2023, Int J Strength Cond (Review Teilbewegung vs. volle Bewegung).</p>"},
+
+ {id:"reihenfolge",t:"Reihenfolge, Supersätze, Tempo und Fokus",tags:["alle","auf","gym","zuhause","fort"],h:
+ "<p>Diese Details sind weniger wichtig als Volumen, Nähe zum Versagen und Steigerung. Sie können dir aber Zeit sparen oder kleine Vorteile bringen.</p>"+
+ "<h3>Reihenfolge der Übungen</h3>"+
+ "<p>Übungen am Anfang der Einheit werden mit frischer Kraft gemacht. Studien zeigen: Was zuerst kommt, wird am meisten stärker. Für Muskelwachstum ist die Reihenfolge weniger wichtig.</p>"+
+ "<ul><li>Große, schwere Übungen (Kniebeuge, Bankdrücken) meist zuerst, weil sie am meisten Konzentration brauchen.</li><li>Deine Schwachstelle darf aber auch an erster Stelle stehen.</li></ul>"+
+ "<h3>Supersätze</h3>"+
+ "<ul><li><b>Gegenspieler-Supersatz</b> (zum Beispiel Bankdrücken und Rudern abwechselnd): spart etwa ein Drittel bis die Hälfte der Zeit. Leistung und Wachstum bleiben nach Studien ähnlich.</li><li><b>Gleicher Muskel direkt hintereinander:</b> der zweite Satz wird schwächer. Kostet Leistung, bringt keinen Extra-Reiz.</li><li>Bei schweren Beinübungen ist ein Supersatz oft anstrengend für die Ausdauer. Lieber mit einer kleinen Übung kombinieren (zum Beispiel Kniebeuge und Bauch).</li></ul>"+
+ "<h3>Tempo</h3>"+
+ "<p>Eine Meta-Analyse fand: Wiederholungen zwischen etwa 0,5 und 8 Sekunden Dauer bringen ähnliches Wachstum. Extrem langsam (über 10 Sekunden) ist schlechter, weil du viel weniger Gewicht schaffst.</p>"+
+ "<ul><li>Hochdrücken: so schnell wie sauber möglich.</li><li>Absenken: kontrolliert, etwa 2–3 Sekunden. Das ist sicherer und hilft der Technik.</li></ul>"+
+ "<h3>Mind-Muscle-Connection</h3>"+
+ "<p>In einer Studie von Schoenfeld und Kollegen 2018 dachten Teilnehmer beim Bizeps-Curl bewusst an den Muskel. Ihr Bizeps wuchs etwa 12 % statt 7 %. Am Oberschenkel gab es keinen Unterschied. Bei kleinen Muskeln und leichten Übungen kann der Fokus also helfen. Bei schweren Übungen ist der Fokus auf die Bewegung besser.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Stelle schwere Grundübungen oder deine Schwachstelle an den Anfang.</li><li>Wenn die Zeit knapp ist: Gegenspieler-Supersätze für Oberkörper.</li><li>Absenken 2–3 Sekunden, hoch zügig.</li><li>Bei Isolationsübungen bewusst den Muskel spüren, bei Kniebeugen auf saubere Bewegung achten.</li></ul>"+
+ "<p class=\"src\">Quellen: Simão et al. 2012, Sports Med (Übungsreihenfolge); Krzysztofik et al. 2019, Int J Environ Res Public Health (Review fortgeschrittener Techniken, Supersätze); Schoenfeld, Ogborn & Krieger 2015, Sports Med (Wiederholungsdauer); Schoenfeld et al. 2018, Eur J Sport Sci (Mind-Muscle-Connection).</p>"},
+
+ {id:"periodisierung",t:"Periodisierung und Deloads: was belegt ist",tags:["fort","auf","gym"],h:
+ "<p>Periodisierung heißt: Du planst, wie sich Gewicht, Wiederholungen und Volumen über Wochen verändern. Klingt kompliziert, ist im Kern einfach.</p>"+
+ "<h3>Die zwei Grundformen</h3>"+
+ "<table><tr><th>Form</th><th>So geht es</th><th>Beispiel</th></tr>"+
+ "<tr><td>Linear</td><td>Über Wochen wird es schwerer und die Wiederholungen weniger.</td><td>Woche 1–3: 3 × 10, Woche 4–6: 4 × 8, Woche 7–9: 4 × 5</td></tr>"+
+ "<tr><td>Wellenförmig (undulierend)</td><td>Innerhalb der Woche wechseln schwere und leichtere Tage.</td><td>Montag 4 × 5 schwer, Mittwoch 3 × 10, Freitag 3 × 15</td></tr></table>"+
+ "<h3>Was die Forschung zeigt</h3>"+
+ "<ul><li>Eine Meta-Analyse von Moesgaard und Kollegen 2022: Bei gleichem Volumen bringt Periodisierung etwas mehr Kraft als gleichbleibendes Training. Für Muskelmasse gab es keinen klaren Unterschied.</li><li>Linear und wellenförmig sind ähnlich gut. Wähle, was dir Spaß macht und in deinen Alltag passt.</li><li>Für Anfänger reicht Doppel-Progression völlig. Periodisierung wird erst wichtig, wenn Fortschritt langsamer wird.</li></ul>"+
+ "<h3>Deloads: die neuen Daten</h3>"+
+ "<p>Coleman und Kollegen 2024 ließen Trainierte 9 Wochen trainieren. Eine Gruppe machte in der Mitte eine Woche Pause, die andere trainierte durch. Am Ende war der Muskelzuwachs ähnlich. Bei einzelnen Kraftwerten lag die Pausengruppe etwas zurück. Fazit: Eine leichte Woche kostet kaum etwas, bringt aber auch keinen Extra-Schub. Sie lohnt sich vor allem, wenn du müde bist oder Gelenke meckern.</p>"+
+ "<h3>Einfacher Fortgeschrittenen-Block</h3>"+
+ "<ol><li>Woche 1: Startgewichte, RIR 3.</li><li>Woche 2: gleiche Gewichte oder +1 Wiederholung, RIR 2.</li><li>Woche 3: +1 Satz für Hauptmuskeln, RIR 1–2.</li><li>Woche 4: +1 Wiederholung, RIR 0–1.</li><li>Woche 5: leichte Woche, halbe Sätze, RIR 3–4. Dann neu starten mit etwas mehr Gewicht.</li></ol>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Als Anfänger: keine Periodisierung nötig. Einfach steigern.</li><li>Wenn du 2–3 Wochen nicht mehr stärker wirst: probiere einen 4–6-Wochen-Block wie oben.</li><li>Leichte Woche nach Gefühl, nicht stur nach Kalender.</li><li>Schreibe Pläne so, dass du sie wirklich durchziehst. Der beste Plan ist der, den du schaffst.</li></ul>"+
+ "<p class=\"src\">Quellen: Moesgaard et al. 2022, Sports Med (Periodisierung bei gleichem Volumen, Meta-Analyse); Coleman et al. 2024, PeerJ (Deload-Woche); Rhea et al. 2002, J Strength Cond Res (linear vs. wellenförmig); Bell et al. 2023, Sports Med Open (Deload-Konsens).</p>"},
+
+ {id:"interferenz",t:"Stört Ausdauer den Muskelaufbau? Der Interferenz-Effekt",tags:["alle","ausd","laufen","boxen","auf","zu"],h:
+ "<p>Viele Leute haben Angst, dass Joggen oder Boxen ihre Muskeln „wegfrisst“. Diese Sorge heißt in der Forschung Interferenz-Effekt. Die gute Nachricht: Er ist kleiner als gedacht.</p>"+
+ "<h3>Was die Studien sagen</h3>"+
+ "<ul><li><b>Wilson und Kollegen 2012</b> (Meta-Analyse): Ausdauer plus Kraft bremst vor allem die Schnellkraft etwas. Laufen bremste mehr als Radfahren. Mehr Häufigkeit und längere Einheiten bremsten mehr.</li><li><b>Schumann und Kollegen 2022</b> (neuere Meta-Analyse): Kein messbarer Nachteil für Muskelwachstum und Maximalkraft. Nur die Explosivkraft (zum Beispiel Sprunghöhe) litt etwas, vor allem wenn beides in derselben Einheit stattfand.</li></ul>"+
+ "<h3>Warum es manchmal doch bremst</h3>"+
+ "<ul><li><b>Kalorien:</b> Wer zunehmen will und viel läuft, verbrennt schnell 300–600 kcal extra. Wenn das nicht gegessen wird, wächst nichts.</li><li><b>Müdigkeit:</b> Schwere Beine nach Intervallen machen die Kniebeuge am nächsten Tag schlechter.</li><li><b>Laufen</b> belastet durch die Aufprall- und Bremsarbeit die Beine stärker als Radfahren.</li></ul>"+
+ "<h3>So planst du beides</h3>"+
+ "<table><tr><th>Regel</th><th>Warum</th></tr>"+
+ "<tr><td>Mindestens 6 Stunden Abstand, besser getrennte Tage</td><td>Weniger Ermüdung beim zweiten Training</td></tr>"+
+ "<tr><td>Wenn am selben Tag: Kraft zuerst, wenn dir Kraft wichtiger ist</td><td>Frische Muskeln für das schwere Heben</td></tr>"+
+ "<tr><td>Harte Intervalle nicht direkt vor einem Beintag</td><td>Beine brauchen 24–48 Stunden</td></tr>"+
+ "<tr><td>Lockeres Ausdauertraining zuerst ausbauen, Intervalle sparsam</td><td>Kostet wenig Erholung</td></tr></table>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Beim Zunehmen: Für jede halbe Stunde Laufen oder Boxen etwa 250–400 kcal mehr essen.</li><li>Lege Ausdauer an Tage ohne Beintraining oder nach dem Krafttraining.</li><li>2–3 Ausdauereinheiten pro Woche sind für fast alle kein Problem für den Muskelaufbau.</li><li>Wenn dir Sprungkraft wichtig ist (Boxen, Sport), trenne die Einheiten.</li></ul>"+
+ "<p class=\"src\">Quellen: Wilson et al. 2012, J Strength Cond Res (Interferenz, Meta-Analyse); Schumann et al. 2022, Sports Med (aktualisierte Meta-Analyse); Murlasits et al. 2018, J Sports Sci (Reihenfolge Kraft und Ausdauer).</p>"},
+
+ {id:"eiweisstiming",t:"Eiweiß über den Tag verteilen",tags:["alle","auf","zu","ab","veg","vegan"],h:
+ "<p>Die Tagesmenge ist das Wichtigste (siehe Kapitel Eiweiß). Wenn die stimmt, kannst du mit guter Verteilung noch ein bisschen mehr herausholen.</p>"+
+ "<h3>Wie viel pro Mahlzeit</h3>"+
+ "<ul><li>Lange hieß es: Mehr als 20–25 g pro Mahlzeit kann der Körper nicht nutzen. Das stimmt so nicht.</li><li><b>Trommelen und Kollegen 2023:</b> 100 g Eiweiß nach dem Training regten den Muskelaufbau stärker und viel länger an (über 12 Stunden) als 25 g. Der Körper verschwendet große Portionen also nicht einfach.</li><li>Trotzdem ist es sinnvoll, über den Tag zu verteilen. Eine Faustregel: <b>etwa 0,4 g pro kg Körpergewicht pro Mahlzeit, 4 Mahlzeiten</b>. Bei 60 kg sind das etwa 25 g pro Mahlzeit.</li></ul>"+
+ "<h3>Leucin: der Startschalter</h3>"+
+ "<p>Leucin ist ein Baustein im Eiweiß, der den Muskelaufbau anschaltet. Pro Mahlzeit sind etwa 2–3 g Leucin ein guter Wert. Das steckt in etwa 25–30 g Eiweiß aus Fleisch, Milch, Eiern oder Fisch.</p>"+
+ "<table><tr><th>Quelle</th><th>Etwa so viel für 2,5 g Leucin</th></tr>"+
+ "<tr><td>Magerquark oder Skyr</td><td>250 g</td></tr><tr><td>Hähnchenbrust</td><td>110 g</td></tr><tr><td>Eier</td><td>4–5 Stück</td></tr><tr><td>Tofu</td><td>300 g</td></tr><tr><td>Linsen (gekocht)</td><td>400 g</td></tr></table>"+
+ "<p>Pflanzliches Eiweiß hat oft etwas weniger Leucin. Deshalb sollten Vegetarier und Veganer pro Mahlzeit etwas mehr Eiweiß einplanen, etwa 30–40 g, oder Quellen mischen.</p>"+
+ "<h3>Verteilung im Test</h3>"+
+ "<p>Areta und Kollegen 2013 verglichen 80 g Eiweiß über 12 Stunden: 8 × 10 g, 4 × 20 g oder 2 × 40 g. Am meisten Aufbau gab es bei 4 × 20 g. Das spricht für 3–5 Eiweißmahlzeiten am Tag.</p>"+
+ "<h3>Vor dem Schlafen</h3>"+
+ "<p>Res und Kollegen 2012: 40 g Kasein (langsames Milcheiweiß) vor dem Schlafen steigerte den Muskelaufbau in der Nacht. Langzeitstudien zeigen einen kleinen Vorteil, aber vor allem, weil die Tagesmenge dadurch steigt. Magerquark ist eine billige Kasein-Quelle.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Plane 3–5 Mahlzeiten mit je 25–40 g Eiweiß.</li><li>Frühstück ist oft das Loch: Skyr, Eier oder Quark morgens schließt es.</li><li>Abends 250 g Magerquark ist ein günstiger Abschluss, wenn dir Eiweiß fehlt.</li><li>Wenn du fastest oder nur 2 Mahlzeiten schaffst: Dann eben größere Portionen. Das funktioniert auch.</li></ul>"+
+ "<p class=\"src\">Quellen: Trommelen et al. 2023, Cell Rep Med (100 g Eiweiß); Areta et al. 2013, J Physiol (Verteilung über den Tag); Res et al. 2012, Med Sci Sports Exerc (Kasein vor dem Schlafen); Schoenfeld & Aragon 2018, JISSN (Eiweiß pro Mahlzeit); Snijders et al. 2015, J Nutr (Eiweiß vor dem Schlafen über 12 Wochen); van Vliet et al. 2015, J Nutr (pflanzliches vs. tierisches Eiweiß).</p>"},
+
+ {id:"kreatin",t:"Kreatin genau erklärt",tags:["alle","auf","zu","veg","vegan","frau","pruefung"],h:
+ "<p>Kreatin ist das am besten untersuchte Sport-Supplement. Es gibt Hunderte Studien. Hier steht, wie es wirkt und was an den Gerüchten dran ist.</p>"+
+ "<h3>Wie es wirkt</h3>"+
+ "<p>Muskeln speichern Kreatin als Kreatinphosphat. Das ist ein schneller Energiespeicher für kurze, harte Belastung bis etwa 10 Sekunden. Mit Kreatin steigen die Speicher im Muskel um etwa 20–40 %. Dadurch schaffst du oft 1–2 Wiederholungen mehr pro Satz. Über Monate werden daraus mehr Kraft und etwas mehr Muskel.</p>"+
+ "<h3>Laden oder nicht?</h3>"+
+ "<table><tr><th>Methode</th><th>Menge</th><th>Speicher voll nach</th></tr>"+
+ "<tr><td>Ladephase</td><td>20 g pro Tag (4 × 5 g) für 5–7 Tage, dann 3–5 g</td><td>etwa 1 Woche</td></tr>"+
+ "<tr><td>Ohne Laden</td><td>3–5 g pro Tag</td><td>etwa 3–4 Wochen</td></tr></table>"+
+ "<p>Am Ende sind die Speicher gleich voll. Laden ist nur schneller. Bei empfindlichem Magen ist der Weg ohne Laden besser, weil große Mengen Bauchweh machen können.</p>"+
+ "<h3>Wer profitiert weniger</h3>"+
+ "<p>Ein Teil der Menschen reagiert kaum. Das sind oft Menschen, deren Speicher schon voll sind, zum Beispiel weil sie viel Fleisch und Fisch essen. Vegetarier und Veganer haben meist niedrigere Speicher und profitieren oft stärker.</p>"+
+ "<h3>Kreatin und Gehirn</h3>"+
+ "<p>Auch das Gehirn nutzt Kreatin. Meta-Analysen finden kleine Vorteile beim Gedächtnis, eher bei Älteren, bei Vegetariern und bei Schlafmangel. Die Studien sind klein und die Ergebnisse gemischt. Für Prüfungen ist es kein Wundermittel, aber ein möglicher kleiner Bonus.</p>"+
+ "<h3>Gerüchte geprüft</h3>"+
+ "<ul><li><b>Nieren:</b> Bei Gesunden kein Schaden in Studien bis zu mehreren Jahren. Aber: Kreatin erhöht den Blutwert Kreatinin. Sag deinem Arzt bei einer Blutabnahme, dass du es nimmst. Bei Nierenerkrankung nur nach ärztlicher Rücksprache.</li><li><b>Haarausfall:</b> Kommt aus einer einzigen Studie von 2009, die einen Hormonwert (DHT) gemessen hat, aber keine Haare. Sie wurde nie bestätigt. Belege für Haarausfall gibt es nicht.</li><li><b>Wasser:</b> 1–2 kg mehr auf der Waage am Anfang sind Wasser im Muskel, kein Fett und keine Aufschwemmung unter der Haut.</li><li><b>Pausen machen:</b> nicht nötig. Du kannst Kreatin dauerhaft nehmen.</li><li><b>Unter 18:</b> Studien bei Jugendlichen sind weniger zahlreich. Sprich mit Eltern oder Arzt und achte zuerst auf Essen und Schlaf.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Nimm 3–5 g Kreatin-Monohydrat täglich, auch an trainingsfreien Tagen.</li><li>Die Uhrzeit ist egal. Kopple es an eine feste Mahlzeit, dann vergisst du es nicht.</li><li>Kauf einfaches Monohydrat, am besten mit Prüfsiegel. Teure Sonderformen bringen nichts extra.</li><li>Bewerte die Wirkung frühestens nach 4–6 Wochen.</li></ul>"+
+ "<p class=\"src\">Quellen: Kreider et al. 2017, JISSN (ISSN Position Stand Kreatin); Antonio et al. 2021, JISSN (häufige Fragen und Irrtümer); Hultman et al. 1996, J Appl Physiol (Laden vs. kleine Dosis); Syrotuik & Bell 2004, J Strength Cond Res (Responder und Non-Responder); Avgerinos et al. 2018, Exp Gerontol (Kognition); Prokopidis et al. 2023, Nutr Rev (Gedächtnis); van der Merwe et al. 2009, Clin J Sport Med (DHT-Studie).</p>"},
+
+ {id:"koffein",t:"Koffein richtig dosieren",tags:["alle","pruefung","ausd","laufen","boxen","jung","frau"],h:
+ "<p>Koffein ist eines der wenigen Mittel, die Leistung messbar verbessern. Es blockiert im Gehirn Rezeptoren für Adenosin, einen Stoff, der dich müde macht. Du fühlst dich wacher, und Anstrengung fühlt sich leichter an.</p>"+
+ "<h3>Wie viel bringt es</h3>"+
+ "<ul><li>Bei Ausdauer meist einige Prozent mehr Leistung, bei Kraft und Sprints kleinere Effekte.</li><li>Wirksame Menge: <b>3–6 mg pro kg Körpergewicht</b>. Bei 70 kg sind das 210–420 mg. Oft reichen schon 2–3 mg/kg.</li><li>Mehr als 6 mg/kg bringt kaum mehr, aber mehr Nebenwirkungen: Zittern, Herzrasen, Bauchweh, Unruhe.</li></ul>"+
+ "<h3>Wie viel steckt worin (ungefähr)</h3>"+
+ "<table><tr><th>Getränk</th><th>Koffein</th></tr>"+
+ "<tr><td>Espresso</td><td>60–80 mg</td></tr><tr><td>Tasse Filterkaffee (200 ml)</td><td>80–120 mg</td></tr><tr><td>Energydrink (250 ml)</td><td>80 mg</td></tr><tr><td>Cola (330 ml)</td><td>30–35 mg</td></tr><tr><td>Schwarztee (200 ml)</td><td>30–50 mg</td></tr><tr><td>Pre-Workout-Pulver</td><td>oft 200–400 mg pro Portion</td></tr></table>"+
+ "<h3>Grenzen (EFSA)</h3>"+
+ "<ul><li>Erwachsene: bis 400 mg pro Tag und 200 mg auf einmal gelten als unbedenklich.</li><li>Kinder und Jugendliche: bis etwa 3 mg pro kg pro Tag.</li><li>Schwangere: höchstens 200 mg pro Tag.</li></ul>"+
+ "<h3>Der Preis: Schlaf</h3>"+
+ "<p>Koffein wird langsam abgebaut. Die Hälfte ist nach etwa 5 Stunden weg, bei manchen nach 2, bei anderen erst nach 8 Stunden. In einer Studie (Drake 2013) verkürzten 400 mg sogar 6 Stunden vor dem Schlafen den Schlaf um über eine Stunde. Viele merken das nicht, weil sie trotzdem einschlafen können. Der Tiefschlaf wird aber schlechter.</p>"+
+ "<h3>Gewöhnung</h3>"+
+ "<p>Wer täglich viel trinkt, spürt den Kick weniger. Die Leistungswirkung bleibt aber oft teilweise erhalten. Eine Pause vor einem wichtigen Wettkampf ist kein Muss.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Nimm Koffein etwa 30–60 Minuten vor dem Training.</li><li>Letzte Koffeinmenge mindestens 8 Stunden vor dem Schlafen. Wer um 23 Uhr schläft, trinkt nach 15 Uhr keinen Kaffee mehr.</li><li>Abends trainieren? Dann lieber ohne Koffein. Schlaf bringt mehr als 3 % Leistung.</li><li>Teste neue Mengen nie an einem Wettkampf- oder Prüfungstag.</li><li>Rechne Energydrinks, Cola und Pre-Workout zusammen. Da kommt schnell mehr zusammen, als du denkst.</li></ul>"+
+ "<p class=\"src\">Quellen: Guest et al. 2021, JISSN (ISSN Position Stand Koffein); Grgic et al. 2020, Br J Sports Med (Umbrella-Review Koffein); EFSA 2015, EFSA Journal (Sicherheit von Koffein); Drake et al. 2013, J Clin Sleep Med (Koffein 0, 3 und 6 Stunden vor dem Schlafen).</p>"},
+
+ {id:"neat",t:"Alltagsbewegung und der „kaputte“ Stoffwechsel",tags:["alle","ab","halt","zu"],h:
+ "<p>Dein Tagesverbrauch hat vier Teile. Den größten Spielraum hat ausgerechnet der Teil, an den die wenigsten denken.</p>"+
+ "<h3>Die vier Teile des Verbrauchs</h3>"+
+ "<table><tr><th>Teil</th><th>Anteil (grob)</th><th>Erklärung</th></tr>"+
+ "<tr><td>Grundumsatz</td><td>60–70 %</td><td>Organe, Gehirn, Körperwärme in Ruhe</td></tr>"+
+ "<tr><td>Verdauung (TEF)</td><td>etwa 10 %</td><td>Eiweiß kostet am meisten Energie beim Verdauen</td></tr>"+
+ "<tr><td>Sport</td><td>5–10 %</td><td>Weniger, als die meisten denken</td></tr>"+
+ "<tr><td>Alltagsbewegung (NEAT)</td><td>sehr unterschiedlich, 15–30 %</td><td>Gehen, Stehen, Treppen, Zappeln, Haushalt</td></tr></table>"+
+ "<h3>NEAT: der unterschätzte Hebel</h3>"+
+ "<p>In einer berühmten Studie (Levine 1999) aßen Menschen 8 Wochen lang 1000 kcal pro Tag zu viel. Manche nahmen kaum zu, andere viel. Der Grund war vor allem NEAT: Bei manchen stieg die Alltagsbewegung um fast 700 kcal pro Tag, bei anderen gar nicht. Das erklärt, warum „Hardgainer“ oft unbewusst viel herumlaufen.</p>"+
+ "<h3>Adaptive Thermogenese</h3>"+
+ "<p>Wenn du abnimmst, sinkt dein Verbrauch. Der größte Teil davon ist logisch: Ein leichterer Körper verbraucht weniger. Ein kleinerer Teil ist eine zusätzliche Sparreaktion des Körpers. Sie heißt adaptive Thermogenese. Bei normalen Diäten liegt dieser Extra-Effekt meist bei etwa 50–150 kcal pro Tag. Der größte Teil davon steckt in weniger NEAT: Du bewegst dich unbewusst weniger.</p>"+
+ "<h3>Mythos: Stoffwechsel kaputt</h3>"+
+ "<ul><li>Ein Stoffwechsel geht durch Diäten nicht kaputt. Er passt sich an und erholt sich zum großen Teil, wenn du wieder normal isst.</li><li>Extreme Fälle (zum Beispiel Teilnehmer einer TV-Abnehmshow mit riesigen Defiziten) zeigen stärkere Anpassungen. Das betrifft normale Diäten kaum.</li><li>Auch Sport erhöht den Verbrauch nicht unbegrenzt. Bei sehr viel Training spart der Körper an anderer Stelle etwas ein (Pontzer 2016).</li></ul>"+
+ "<h3>Set Point oder Settling Point</h3>"+
+ "<p>Der Körper verteidigt sein Gewicht eher gegen Abnehmen als gegen Zunehmen. Viele Forscher sehen das Gewicht aber nicht als fest eingestellt, sondern als Gleichgewicht aus Umgebung, Gewohnheiten und Biologie. Ändern sich die Gewohnheiten dauerhaft, stellt sich ein neues Gleichgewicht ein.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Zähle Schritte. Halte im Defizit deinen Schnitt, auch wenn du müde bist. 8000–10000 sind ein gutes Ziel.</li><li>Wenn das Abnehmen stockt, prüfe zuerst deine Schritte, bevor du Kalorien kürzt.</li><li>Beim Zunehmen: Wenn das Gewicht nicht steigt, obwohl du „viel isst“, bewegst du dich vielleicht unbewusst mehr. Dann einfach 200 kcal drauf.</li><li>Nach einer Diät: Kalorien schrittweise erhöhen, Gewicht weiter wöchentlich prüfen.</li></ul>"+
+ "<p class=\"src\">Quellen: Levine et al. 1999, Science (NEAT bei Überernährung); Rosenbaum & Leibel 2010, Int J Obes (adaptive Thermogenese); Müller & Bosy-Westphal 2013, Obesity (Anpassung des Verbrauchs); Fothergill et al. 2016, Obesity (Extremfall TV-Show); Pontzer et al. 2016, Curr Biol (begrenzter Gesamtverbrauch); Speakman et al. 2011, Dis Model Mech (Set Point und Settling Point).</p>"},
+
+ {id:"hunger",t:"Hungerhormone einfach erklärt",tags:["alle","ab","halt","zu","magen"],h:
+ "<p>Hunger ist kein Charakterfehler. Er wird von Hormonen und Signalen aus Magen, Darm und Fettgewebe gesteuert. Wer sie versteht, kann besser mit ihnen arbeiten.</p>"+
+ "<h3>Die wichtigsten Signale</h3>"+
+ "<table><tr><th>Signal</th><th>Woher</th><th>Was es macht</th></tr>"+
+ "<tr><td>Ghrelin</td><td>Magen</td><td>Macht hungrig. Steigt vor gewohnten Essenszeiten und sinkt nach dem Essen.</td></tr>"+
+ "<tr><td>Leptin</td><td>Fettgewebe</td><td>Meldet dem Gehirn: Es ist genug Energie gespeichert. Sinkt bei Diät schnell.</td></tr>"+
+ "<tr><td>GLP-1, PYY, CCK</td><td>Darm</td><td>Machen satt nach dem Essen. Eiweiß und Ballaststoffe lösen sie gut aus.</td></tr>"+
+ "<tr><td>Magendehnung</td><td>Magen</td><td>Großes Volumen macht satt, auch bei wenig Kalorien.</td></tr></table>"+
+ "<h3>Was beim Abnehmen passiert</h3>"+
+ "<p>Sumithran und Kollegen 2011 zeigten: Nach einer starken Diät war Ghrelin erhöht und Leptin erniedrigt, und das noch ein Jahr später. Die Teilnehmer hatten mehr Hunger. Das erklärt, warum Gewicht halten nach einer Diät schwer ist. Diese Studie nutzte eine sehr strenge Diät. Bei langsamem Abnehmen sind die Effekte meist kleiner.</p>"+
+ "<h3>Gewohnheit steuert mit</h3>"+
+ "<p>Ghrelin lernt deine Essenszeiten. Wer immer um 16 Uhr snackt, bekommt um 16 Uhr Hunger. Das gilt auch umgekehrt: Neue Essenszeiten fühlen sich nach 1–2 Wochen normal an. Das ist auch der Grund, warum Fasten nach den ersten Tagen leichter wird.</p>"+
+ "<h3>Was satt macht</h3>"+
+ "<ul><li><b>Eiweiß:</b> sättigt am stärksten pro Kalorie. Mehr Eiweiß führte in Studien dazu, dass Menschen von selbst weniger aßen.</li><li><b>Volumen und Ballaststoffe:</b> Gemüse, Obst, Kartoffeln, Haferflocken. Gekochte Kartoffeln lagen in einem bekannten Sättigungstest ganz oben.</li><li><b>Schlaf:</b> Nach kurzen Nächten steigt Ghrelin und der Appetit auf Süßes.</li><li><b>Langsam essen:</b> Sättigungssignale brauchen etwa 15–20 Minuten.</li></ul>"+
+ "<h3>Beim Zunehmen umgekehrt</h3>"+
+ "<p>Wer wenig Hunger hat, nutzt die Signale andersherum: weniger Ballaststoffe, mehr Flüssiges, mehr Fett, kleinere Mahlzeiten öfter.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Jede Mahlzeit beginnt mit einer Eiweißquelle.</li><li>Feste Essenszeiten machen Hunger berechenbar.</li><li>Leg nach dem ersten Teller 10 Minuten Pause ein, bevor du nachnimmst.</li><li>Wenn du nach einer Diät viel Hunger hast: Das ist normal. Plane Eiweiß und Volumen, statt dich zu verurteilen.</li></ul>"+
+ "<p class=\"src\">Quellen: Sumithran et al. 2011, N Engl J Med (Hormone nach Gewichtsverlust); Weigle et al. 2005, Am J Clin Nutr (eiweißreiche Ernährung und Kalorienaufnahme); Holt et al. 1995, Eur J Clin Nutr (Sättigungsindex); Spiegel et al. 2004, Ann Intern Med (Schlafmangel, Leptin und Ghrelin); Cummings et al. 2004, Am J Physiol Endocrinol Metab (Ghrelin vor Mahlzeiten).</p>"},
+
+ {id:"glykogen",t:"Glykogen, Wasser und Salz: warum die Waage springt",tags:["alle","ab","zu","halt","ausd","fasten"],h:
+ "<p>Du hast gestern Pizza gegessen und wiegst heute 1,5 kg mehr? Das ist kein Fett. Fast immer steckt Wasser dahinter. Hier ist der Mechanismus.</p>"+
+ "<h3>Glykogen: der Kohlenhydratspeicher</h3>"+
+ "<ul><li>Dein Körper speichert Kohlenhydrate als Glykogen: etwa 300–500 g in den Muskeln und etwa 80–100 g in der Leber.</li><li>Jedes Gramm Glykogen bindet etwa 3 g Wasser.</li><li>Volle oder leere Speicher machen deshalb schnell 1–2 kg Unterschied auf der Waage.</li></ul>"+
+ "<p>Das erklärt, warum Low-Carb-Diäten in der ersten Woche 2–3 kg „bringen“. Das meiste davon ist Wasser. Es kommt zurück, sobald du wieder Kohlenhydrate isst.</p>"+
+ "<h3>Salz</h3>"+
+ "<p>Natrium (im Salz) hält Wasser im Körper. Ein sehr salziges Essen kann am nächsten Tag 0,5–1 kg mehr Wasser bedeuten. Nach 2–3 Tagen ist es wieder weg.</p>"+
+ "<table><tr><th>Stoff</th><th>Empfehlung (Erwachsene)</th><th>Wo</th></tr>"+
+ "<tr><td>Salz</td><td>höchstens 5–6 g pro Tag (WHO, DGE)</td><td>Brot, Wurst, Käse, Fertiggerichte, Soßen</td></tr>"+
+ "<tr><td>Kalium</td><td>etwa 3,5–4 g pro Tag</td><td>Kartoffeln, Bananen, Hülsenfrüchte, Gemüse, Nüsse</td></tr></table>"+
+ "<p>Die meisten Menschen essen zu viel Salz und zu wenig Kalium. Kalium hilft, den Blutdruck zu senken.</p>"+
+ "<h3>Wann du mehr Salz brauchst</h3>"+
+ "<p>Wer viel schwitzt, verliert Natrium. Im Schweiß stecken grob 0,5–1,5 g Natrium pro Liter, je nach Mensch. Bei langem Ausdauertraining in der Hitze, beim Boxen in warmen Hallen oder beim Fasten im Sommer kann eine Prise Salz mehr sinnvoll sein. Weiße Ränder auf dem Shirt deuten auf salzigen Schweiß hin.</p>"+
+ "<h3>Weitere Wasser-Ursachen</h3>"+
+ "<ul><li>Neues oder härteres Training: Muskeln halten nach Belastung für ein paar Tage mehr Wasser.</li><li>Kreatin: 1–2 kg mehr in den ersten Wochen.</li><li>Zyklus: In der zweiten Zyklushälfte halten viele Frauen 0,5–2 kg mehr Wasser.</li><li>Stress und wenig Schlaf können ebenfalls Wasser einlagern.</li><li>Darminhalt: Viel Ballaststoffe oder eine große Mahlzeit spät abends wiegen am Morgen mit.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Bewerte nie einen einzelnen Tag. Vergleiche Wochenschnitte.</li><li>Nach einem salzigen Essen: normal weiteressen, gut trinken, 3 Tage warten.</li><li>Iss täglich kaliumreich: eine Banane, Kartoffeln oder eine Portion Hülsenfrüchte.</li><li>Bei Low-Carb: Freu dich nicht über die erste Woche, und ärgere dich nicht, wenn das Wasser zurückkommt.</li></ul>"+
+ "<p class=\"src\">Quellen: Kreitzman et al. 1992, Am J Clin Nutr (Glykogen und Gewichtsverlust); Olsson & Saltin 1970, Acta Physiol Scand (Glykogen und Wasser); WHO 2012 (Leitlinien Natrium und Kalium); DGE (Referenzwerte Natrium, Kalium); Barnes et al. 2019, J Sports Sci (Natrium im Schweiß).</p>"},
+
+ {id:"schlafstress",t:"Schlaf, Stress und Cortisol: was wirklich zählt",tags:["alle","pruefung","jung","auf","ab"],h:
+ "<p>Das Kapitel Schlaf erklärt die Grundlagen. Hier geht es darum, was Schlafmangel und Stress im Muskel konkret machen, und was am Cortisol-Hype übertrieben ist.</p>"+
+ "<h3>Eine Nacht ohne Schlaf</h3>"+
+ "<p>Lamon und Kollegen 2021 ließen junge Erwachsene eine Nacht wach bleiben. Am nächsten Tag war der Muskelaufbau um etwa 18 % niedriger. Cortisol war um etwa 21 % höher, Testosteron um etwa 24 % niedriger. Eine Nacht ist kein Drama. Wochenlang zu wenig Schlaf summiert sich aber.</p>"+
+ "<h3>Schlaf im Defizit</h3>"+
+ "<p>In einer Studie (Nedeltcheva 2010) machten Menschen dieselbe Diät, einmal mit 8,5 und einmal mit 5,5 Stunden Schlaf. Mit wenig Schlaf kam etwa die Hälfte weniger des Gewichtsverlusts aus Fett, dafür mehr aus fettfreier Masse. Und das bei gleichen Kalorien.</p>"+
+ "<h3>Cortisol realistisch</h3>"+
+ "<ul><li>Cortisol ist kein Feind. Es steigt jeden Morgen, damit du wach wirst, und beim Training, damit du Energie hast. Das ist normal und gesund.</li><li>Problematisch ist nur dauerhaft hoher Stress ohne Erholung: viel Druck, wenig Schlaf, große Diät gleichzeitig.</li><li>Keine Pille, kein Tee und kein „Cortisol-Detox“ löst das. Schlaf, Pausen und genug Essen schon.</li></ul>"+
+ "<h3>Psychischer Stress bremst Training</h3>"+
+ "<p>Bartholomew und Kollegen 2008: Studenten mit viel Lebensstress hatten nach 12 Wochen Training geringere Kraftzuwächse als Studenten mit wenig Stress. Andere Studien zeigen, dass sich Muskeln unter Stress langsamer erholen. Stress ist also ein echter Faktor, nicht nur Einbildung.</p>"+
+ "<h3>Gegen schlechten Schlaf (belegt)</h3>"+
+ "<table><tr><th>Maßnahme</th><th>Warum</th></tr>"+
+ "<tr><td>Feste Aufstehzeit</td><td>Stellt die innere Uhr am stärksten</td></tr>"+
+ "<tr><td>Morgens 10–30 Minuten Tageslicht</td><td>Macht abends früher müde</td></tr>"+
+ "<tr><td>Abends gedimmtes Licht</td><td>Helles Licht verschiebt die innere Uhr nach hinten</td></tr>"+
+ "<tr><td>Grübelzettel 1 Stunde vor dem Schlafen</td><td>Gedanken aufschreiben entlastet den Kopf</td></tr>"+
+ "<tr><td>Bett nur zum Schlafen</td><td>Das Gehirn verknüpft Bett mit Schlaf statt mit Handy</td></tr></table>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>In stressigen Wochen (Prüfungen, Umzug): Volumen um ein Drittel senken, Gewicht halten.</li><li>Keine Diät in Phasen mit viel Stress und wenig Schlaf. Erhalt reicht.</li><li>Nach einer schlechten Nacht: trotzdem trainieren, aber leichter und ohne Versagen.</li><li>Wenn du dauerhaft unter 6 Stunden schläfst, ist das dein größter Hebel, nicht ein neues Programm.</li></ul>"+
+ "<p class=\"src\">Quellen: Lamon et al. 2021, Physiol Rep (Schlafentzug und Muskelaufbau); Nedeltcheva et al. 2010, Ann Intern Med (Schlaf im Defizit); Dattilo et al. 2011, Med Hypotheses (Schlaf und Muskelerholung); Bartholomew et al. 2008, J Strength Cond Res (Stress und Kraftzuwachs); Stults-Kolehmainen et al. 2014, J Strength Cond Res (Stress und Erholung); Fullagar et al. 2015, Sports Med (Schlaf und Leistung).</p>"},
+
+ {id:"aufwaermen",t:"Aufwärmen und Dehnen: was die Forschung sagt",tags:["alle","neu","aelter","laufen","boxen","gym","zuhause"],h:
+ "<p>Über Aufwärmen und Dehnen gibt es viele Meinungen. Die Studien zeigen ein klareres Bild, als man denkt.</p>"+
+ "<h3>Aufwärmen hilft</h3>"+
+ "<p>Ein Review (Fradkin 2010) fand: In etwa 80 % der Studien verbesserte Aufwärmen die Leistung. Warme Muskeln ziehen sich schneller zusammen, Nerven leiten schneller, Gelenke bewegen sich leichter.</p>"+
+ "<h3>Gutes Aufwärmen fürs Krafttraining</h3>"+
+ "<ol><li>3–5 Minuten locker bewegen (Rad, Seilspringen, Hampelmann), bis du leicht warm bist.</li><li>Ein paar dynamische Bewegungen für die Gelenke, die du trainierst (Armkreisen, Beinpendel, tiefe Kniebeuge ohne Gewicht).</li><li>Aufwärmsätze der ersten Übung: zum Beispiel 10 × 40 %, 5 × 60 %, 3 × 80 % des Arbeitsgewichts.</li></ol>"+
+ "<p>Für die zweite und dritte Übung reicht meist ein leichter Satz, weil du schon warm bist.</p>"+
+ "<h3>Statisches Dehnen vor dem Training</h3>"+
+ "<ul><li>Behm und Kollegen 2016: Kurzes Halten (unter 60 Sekunden pro Muskel) senkt die Leistung nur um etwa 1–2 %. Das ist für Hobbysportler egal.</li><li>Langes Halten (über 60 Sekunden pro Muskel) direkt vor Sprints oder schwerem Heben kann stärker bremsen.</li><li>Dynamisches Dehnen passt vor dem Training besser.</li></ul>"+
+ "<h3>Wie Dehnen beweglicher macht</h3>"+
+ "<p>Der Muskel wird durch Dehnen kaum länger. Vor allem gewöhnt sich dein Nervensystem an das Ziehen. Das nennt man Dehntoleranz. Krafttraining mit voller Bewegung macht laut einer Meta-Analyse ähnlich beweglich wie Dehnen.</p>"+
+ "<h3>Verhindert Dehnen Verletzungen?</h3>"+
+ "<p>Lauersen und Kollegen 2014 (Meta-Analyse): Krafttraining senkte Sportverletzungen auf weniger als ein Drittel. Dehnen hatte keinen messbaren Schutzeffekt. Wer also Verletzungen vermeiden will, sollte vor allem kräftigen.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Vor dem Training: 5 Minuten locker plus Aufwärmsätze. Das reicht.</li><li>Dehnen, wenn du beweglicher werden willst: 2–3 × pro Woche, pro Muskel insgesamt etwa 2–5 Minuten. Zeitpunkt ist egal, zum Beispiel abends.</li><li>Für Kampfsport oder Tiefe in der Kniebeuge kann gezieltes Dehnen sinnvoll sein.</li><li>Ab 40: Aufwärmen etwas länger, etwa 8–10 Minuten.</li></ul>"+
+ "<p class=\"src\">Quellen: Fradkin et al. 2010, J Strength Cond Res (Aufwärmen und Leistung); Behm et al. 2016, Appl Physiol Nutr Metab (Dehnen und Leistung); Weppler & Magnusson 2010, Phys Ther (Dehntoleranz); Afonso et al. 2021, Healthcare (Krafttraining vs. Dehnen für Beweglichkeit); Lauersen et al. 2014, Br J Sports Med (Verletzungsprävention).</p>"},
+
+ {id:"erholung",t:"Muskelkater und Erholungsmethoden im Check",tags:["alle","neu","boxen","laufen","gym"],h:
+ "<p>Im Netz wird viel verkauft: Eisbäder, Massagepistolen, Kompressionshosen, Spezial-Shakes. Was hilft wirklich?</p>"+
+ "<h3>Was Muskelkater ist</h3>"+
+ "<p>Muskelkater (DOMS) entsteht durch kleine Schäden und eine Entzündungsreaktion nach ungewohnter Belastung, vor allem beim Bremsen (Absenken). Er beginnt nach 12–24 Stunden, ist nach 24–72 Stunden am stärksten und vergeht dann. Nach 1–2 Wiederholungen derselben Übung wird er viel schwächer. Das nennt man Repeated-Bout-Effekt.</p>"+
+ "<h3>Die Rangliste</h3>"+
+ "<table><tr><th>Methode</th><th>Bewertung</th></tr>"+
+ "<tr><td>Schlaf</td><td>Wichtigster Faktor für Erholung. Kostenlos.</td></tr>"+
+ "<tr><td>Genug Essen und Eiweiß</td><td>Basis für Reparatur und Aufbau.</td></tr>"+
+ "<tr><td>Massage</td><td>In einer großen Meta-Analyse die beste Methode gegen Muskelkater und Müdigkeitsgefühl. Wirkt eher auf das Gefühl als auf die Leistung.</td></tr>"+
+ "<tr><td>Faszienrolle, Massagepistole</td><td>Kleiner, kurzer Effekt auf Schmerz und Beweglichkeit. Schadet nicht.</td></tr>"+
+ "<tr><td>Kompressionskleidung</td><td>Kleiner Effekt auf Muskelkater.</td></tr>"+
+ "<tr><td>Lockere Bewegung</td><td>Fühlt sich gut an, kleiner Effekt.</td></tr>"+
+ "<tr><td>Eisbad direkt nach dem Krafttraining</td><td>Lindert Kater, kann aber den Muskelaufbau bremsen (siehe unten).</td></tr>"+
+ "<tr><td>Hohe Dosen Schmerzmittel regelmäßig</td><td>Nicht als Erholungsmittel nutzen. Bei Bedarf nur nach Packungsbeilage.</td></tr></table>"+
+ "<h3>Eisbad und Muskelaufbau</h3>"+
+ "<p>Roberts und Kollegen 2015: Männer machten 12 Wochen Krafttraining. Eine Gruppe ging danach jeweils 10 Minuten in 10 °C kaltes Wasser, die andere fuhr locker Rad. Die Eisbad-Gruppe baute weniger Muskeln und Kraft auf. Kälte dämpft offenbar die Signale, die nach dem Training Wachstum auslösen.</p>"+
+ "<ul><li>Wer Muskeln aufbauen will: kein Eisbad in den ersten Stunden nach dem Krafttraining.</li><li>Für Wettkämpfe mit mehreren Kämpfen oder Läufen kurz hintereinander kann Kälte sinnvoll sein, weil dann schnelle Erholung wichtiger ist als Anpassung.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Investiere in Schlaf und Essen, bevor du Geld für Geräte ausgibst.</li><li>Bei Muskelkater: leicht trainieren ist erlaubt. Das gleiche Training wieder machen lässt den Kater schneller verschwinden.</li><li>Neue Übungen mit 1–2 Sätzen weniger und weiter weg vom Versagen einführen. Das spart viel Kater.</li><li>Kalt duschen ist okay, wenn es dir gut tut. Ein langes Eisbad direkt nach dem Krafttraining lieber lassen.</li></ul>"+
+ "<p class=\"src\">Quellen: Dupuy et al. 2018, Front Physiol (Meta-Analyse Erholungsmethoden); Roberts et al. 2015, J Physiol (Kaltwasser und Krafttraining); Wiewelhove et al. 2019, Front Physiol (Faszienrolle); Hyldahl et al. 2017, Front Physiol (Repeated-Bout-Effekt).</p>"},
+
+ {id:"hormone",t:"Testosteron und natürliche Grenzen",tags:["alle","auf","zu","jung","fort","frau"],h:
+ "<p>Im Internet wird Testosteron als Geheimnis für Muskeln verkauft. Das stimmt nur teilweise. Hier ist, was wirklich zählt, und warum die meisten Fitness-Körper im Netz nicht natürlich sind.</p>"+
+ "<h3>Testosteron im normalen Bereich</h3>"+
+ "<ul><li>Bei gesunden Männern schwanken die Werte stark, etwa 300 bis 1000 ng/dl. Innerhalb dieses Bereichs erklärt der Wert nur einen kleinen Teil davon, wer mehr Muskeln aufbaut.</li><li>Kurze Anstiege nach dem Training sagen nichts über das Wachstum voraus (West und Phillips 2012, Morton 2016).</li><li>Frauen haben etwa 10–20-mal weniger Testosteron, bauen relativ zum Startwert aber ähnlich viel Muskel auf wie Männer.</li></ul>"+
+ "<h3>Was den Wert wirklich drückt</h3>"+
+ "<ul><li>Dauerhaft zu wenig Schlaf</li><li>Lange, starke Diäten und sehr niedriger Körperfettanteil</li><li>Sehr wenig Fett in der Ernährung</li><li>Starkes Übergewicht</li><li>Viel Alkohol</li></ul>"+
+ "<p>Testo-Booster aus dem Internet heben den Wert bei gesunden Menschen nicht messbar so, dass mehr Muskeln wachsen. Gute Gewohnheiten schon.</p>"+
+ "<h3>Was Steroide wirklich machen</h3>"+
+ "<p>Bhasin und Kollegen 1996 gaben Männern 600 mg Testosteron pro Woche, viel mehr als der Körper selbst macht. Die Gruppe mit Testosteron ohne Training baute mehr Muskeln auf als die Gruppe mit Training ohne Testosteron. Das zeigt, wie groß der Unterschied ist. Deshalb kannst du dich nicht mit Steroid-Nutzern vergleichen.</p>"+
+ "<h3>Die natürliche Grenze: FFMI</h3>"+
+ "<p>FFMI heißt Fettfreie-Masse-Index. Er ist wie der BMI, nur ohne Fett:</p>"+
+ "<ul><li>Fettfreie Masse = Gewicht × (1 − Körperfettanteil)</li><li>FFMI = fettfreie Masse in kg / (Größe in m)²</li></ul>"+
+ "<p>Beispiel: 75 kg, 12 % Fett, 1,80 m. Fettfreie Masse = 66 kg. FFMI = 66 / 3,24 = etwa 20,4.</p>"+
+ "<table><tr><th>FFMI (Männer)</th><th>Einordnung</th></tr>"+
+ "<tr><td>17–19</td><td>Untrainiert, normal</td></tr><tr><td>20–22</td><td>Sichtbar trainiert</td></tr><tr><td>22–24</td><td>Sehr gut trainiert, Jahre Arbeit</td></tr><tr><td>über 25</td><td>Natürlich sehr selten (Kouri 1995)</td></tr></table>"+
+ "<p>Für Frauen liegen die Werte grob 3–4 Punkte niedriger. Die Grenze von 25 ist eine Faustregel, kein Naturgesetz. Einzelne liegen darüber.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Schlaf 7–9 Stunden, nicht dauerhaft unter etwa 20 % der Kalorien aus Fett, keine Dauerdiät. Das schützt deine Hormone.</li><li>Kein Geld für Testo-Booster.</li><li>Vergleiche dich nicht mit Influencern mit FFMI 27 und „nur Hähnchen und Reis“.</li><li>Rechne einmal deinen FFMI aus. So siehst du, wie viel Platz du noch hast.</li></ul>"+
+ "<p class=\"src\">Quellen: Bhasin et al. 1996, N Engl J Med (Testosteron und Training); Kouri et al. 1995, Clin J Sport Med (FFMI-Grenze); West & Phillips 2012, Eur J Appl Physiol (Hormone nach Training und Hypertrophie); Morton et al. 2016, J Appl Physiol; Roberts, Nuckols & Krieger 2020, J Strength Cond Res (Geschlechtsunterschiede im Krafttraining).</p>"},
+
+ {id:"gene",t:"Gene, Responder und warum du dich nicht vergleichen solltest",tags:["alle","neu","fort","jung"],h:
+ "<p>Zwei Menschen machen genau dasselbe Programm. Einer wächst stark, der andere kaum. Das ist kein Mythos, sondern gut gemessen.</p>"+
+ "<h3>Die große Studie</h3>"+
+ "<p>Hubal und Kollegen 2005 ließen 585 junge Menschen 12 Wochen lang den Arm trainieren. Die Ergebnisse:</p>"+
+ "<ul><li>Muskelquerschnitt: von leicht weniger (etwa −2 %) bis fast +60 %.</li><li>Kraft: von 0 % bis über +200 %.</li></ul>"+
+ "<p>Gleiches Programm, riesige Unterschiede.</p>"+
+ "<h3>Woran es liegt</h3>"+
+ "<ul><li>Gene beeinflussen, wie stark Muskeln auf Training reagieren, wie viele Muskelfasern du hast und wo dein Fett sitzt.</li><li>Auch Schlaf, Essen, Stress und wie hart die Sätze wirklich waren, spielen in diesen Studien mit.</li><li>Fast jeder spricht auf Krafttraining an. Echte „Non-Responder“ sind selten, wenn genug Volumen gemacht wird. In einer Studie reagierten Leute, die mit wenig Volumen kaum wuchsen, mit mehr Sätzen doch.</li></ul>"+
+ "<h3>Was du nicht ändern kannst</h3>"+
+ "<ul><li>Muskelansätze (zum Beispiel ob die Bauchmuskeln symmetrisch sind, ob der Bizeps lang oder kurz ist)</li><li>Knochenbau und Schulterbreite</li><li>Wo du zuerst Fett verlierst</li></ul>"+
+ "<h3>Was du ändern kannst</h3>"+
+ "<p>Fast alles andere: wie viel Muskel du am Ende hast, wie fit du bist, wie viel Fett du trägst. Gene setzen die Spannweite, Gewohnheiten bestimmen, wo du darin landest.</p>"+
+ "<h3>Grobe Erwartungen für Männer (natürlich)</h3>"+
+ "<table><tr><th>Trainingsjahr</th><th>Muskelzuwachs pro Jahr</th></tr>"+
+ "<tr><td>1</td><td>etwa 4–8 kg</td></tr><tr><td>2</td><td>etwa 2–4 kg</td></tr><tr><td>3</td><td>etwa 1–2 kg</td></tr><tr><td>danach</td><td>unter 1 kg</td></tr></table>"+
+ "<p>Das sind Erfahrungswerte von Trainern, keine exakten Studienwerte. Frauen grob die Hälfte. Die Spannweite ist groß.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Vergleiche dich nur mit dir selbst vor 3, 6 und 12 Monaten.</li><li>Wenn ein Muskel kaum wächst: zuerst 2–4 Sätze pro Woche mehr probieren, bevor du an Gene denkst.</li><li>Mach Fotos im gleichen Licht. Langsamer Fortschritt ist im Spiegel unsichtbar, auf Fotos nach Monaten aber sichtbar.</li><li>Lass dich von Influencern nicht entmutigen. Viele haben Top-Gene, gutes Licht, Filter oder nehmen Mittel.</li></ul>"+
+ "<p class=\"src\">Quellen: Hubal et al. 2005, Med Sci Sports Exerc (Variabilität bei 585 Teilnehmern); Ahtiainen et al. 2016, Age (Responder und Non-Responder); Hammarström et al. 2020, J Physiol (Volumen und individuelle Reaktion).</p>"},
+
+ {id:"vo2max",t:"VO2max, Zone 2 und Intervalle",tags:["ausd","laufen","boxen","alle","aelter"],h:
+ "<p>VO2max ist die größte Menge Sauerstoff, die dein Körper pro Minute verwerten kann. Sie ist ein guter Messwert für deine Ausdauer und hängt eng mit Gesundheit zusammen.</p>"+
+ "<h3>Warum sie wichtig ist</h3>"+
+ "<p>Mandsager und Kollegen 2018 werteten über 120000 Belastungstests aus. Menschen mit sehr niedriger Fitness hatten ein deutlich höheres Sterberisiko als sehr fitte. Der Unterschied war größer als bei vielen bekannten Risiken wie Rauchen. Das ist ein Zusammenhang, kein Beweis für Ursache und Wirkung, aber ein starker Hinweis.</p>"+
+ "<h3>Zone 2: locker, aber wirksam</h3>"+
+ "<ul><li>Zone 2 heißt: Du kannst noch in ganzen Sätzen reden, atmest aber hörbar. Etwa 60–70 % deines Maximalpulses.</li><li>Sie trainiert Herz, Blutgefäße und die Kraftwerke der Muskelzellen (Mitochondrien) und kostet wenig Erholung.</li><li>Ausdauer-Profis trainieren etwa 80 % ihrer Zeit locker und nur etwa 20 % hart (Seiler 2010).</li><li>Der Zone-2-Hype im Netz ist übertrieben: Sie ist gut, aber keine Wunderzone. Für Menschen mit wenig Zeit bringen härtere Einheiten mehr pro Minute.</li></ul>"+
+ "<h3>Das norwegische 4 × 4</h3>"+
+ "<p>Helgerud und Kollegen 2007 verglichen verschiedene Trainingsformen über 8 Wochen. Das 4 × 4-Intervall steigerte die VO2max um etwa 7 %, lockeres Dauertraining kaum.</p>"+
+ "<ol><li>10 Minuten einlaufen.</li><li>4 Minuten hart: etwa 85–95 % des Maximalpulses. Du kannst nur noch einzelne Wörter sprechen.</li><li>3 Minuten locker gehen oder traben.</li><li>Das Ganze 4 ×.</li><li>5 Minuten auslaufen.</li></ol>"+
+ "<p>Gesamtzeit etwa 40 Minuten. Geht auch auf dem Rad, am Crosstrainer, beim Schattenboxen oder Seilspringen.</p>"+
+ "<h3>Gute Wochenaufteilung</h3>"+
+ "<table><tr><th>Ziel</th><th>Locker (Zone 2)</th><th>Hart</th></tr>"+
+ "<tr><td>Gesundheit, wenig Zeit</td><td>1 × 30–45 Min</td><td>1 × 4 × 4</td></tr>"+
+ "<tr><td>Besser laufen oder boxen</td><td>2–3 × 30–60 Min</td><td>1–2 × Intervalle</td></tr></table>"+
+ "<p>Maximalpuls grob schätzen: 208 − 0,7 × Alter. Bei Einzelnen weicht das um 10 Schläge oder mehr ab.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Mache die meisten Ausdauereinheiten so locker, dass du reden kannst.</li><li>Einmal pro Woche hart: zum Beispiel 4 × 4 Minuten.</li><li>Starte mit 2 × 4 Minuten, wenn du neu bist, und steigere über Wochen.</li><li>Keine harten Intervalle an zwei Tagen hintereinander.</li></ul>"+
+ "<p class=\"src\">Quellen: Helgerud et al. 2007, Med Sci Sports Exerc (4 × 4-Intervalle); Seiler 2010, Int J Sports Physiol Perform (Intensitätsverteilung); Mandsager et al. 2018, JAMA Netw Open (Fitness und Sterblichkeit); Tanaka et al. 2001, J Am Coll Cardiol (Maximalpuls-Formel).</p>"},
+
+ {id:"laufoekonomie",t:"Besser laufen: Ökonomie, Schrittfrequenz und Krafttraining",tags:["laufen","ausd","neu","fort"],h:
+ "<p>Laufökonomie heißt: Wie viel Energie brauchst du für ein bestimmtes Tempo? Zwei Läufer mit gleicher VO2max können unterschiedlich schnell sein, weil einer sparsamer läuft.</p>"+
+ "<h3>Schrittfrequenz</h3>"+
+ "<ul><li>Die Zahl 180 Schritte pro Minute ist kein Gesetz. Sie stammt aus Beobachtungen von Spitzenläufern bei hohem Tempo.</li><li>Heiderscheit und Kollegen 2011: Wer seine Schrittfrequenz um 5–10 % erhöht, belastet Knie und Hüfte messbar weniger. Die Schritte werden kürzer, der Fuß landet näher unter dem Körper.</li><li>Das kann bei Knieproblemen helfen. Wer schmerzfrei läuft, muss nichts ändern.</li></ul>"+
+ "<h3>So misst du deine Frequenz</h3>"+
+ "<p>Zähle 30 Sekunden lang, wie oft dein rechter Fuß aufsetzt. Mal 4 genommen ergibt deine Schritte pro Minute. Willst du erhöhen: nur um etwa 5 % auf einmal, zum Beispiel von 160 auf 168.</p>"+
+ "<h3>Krafttraining macht schneller</h3>"+
+ "<p>Meta-Analysen zeigen: Krafttraining verbessert die Laufökonomie, oft um einige Prozent. Besonders schweres Training und Sprungübungen helfen. Stärkere Beine und Sehnen speichern mehr Energie bei jedem Schritt.</p>"+
+ "<h3>Die 10-%-Regel</h3>"+
+ "<p>Die Regel „nie mehr als 10 % mehr Kilometer pro Woche“ ist ein vernünftiger Richtwert. In einer Studie (Buist 2008) schützte ein langsamer Plan nach dieser Regel aber nicht besser vor Verletzungen als ein normaler Plan. Wichtiger scheint, große Sprünge zu vermeiden, besonders bei einzelnen langen Läufen.</p>"+
+ "<h3>Laufschuhe</h3>"+
+ "<p>Ein Schuh, der sich bequem anfühlt, ist meist die beste Wahl. Für Verletzungsschutz nach Fußtyp gibt es wenig Belege.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Mache 2 × pro Woche Krafttraining für die Beine, auch als Läufer. Waden nicht vergessen.</li><li>Bei Knieschmerzen: Schrittfrequenz um 5 % erhöhen, kürzere Schritte.</li><li>Ein einzelner Lauf sollte nicht viel länger sein als dein längster Lauf der letzten 30 Tage, grob höchstens 10 % mehr.</li><li>Kauf Schuhe nach Bequemlichkeit, nicht nach Werbung.</li></ul>"+
+ "<p class=\"src\">Quellen: Heiderscheit et al. 2011, Med Sci Sports Exerc (Schrittfrequenz und Gelenkbelastung); Barnes & Kilding 2015, Sports Med (Laufökonomie); Balsalobre-Fernández et al. 2016, J Strength Cond Res (Krafttraining und Laufökonomie); Buist et al. 2008, Am J Sports Med (10-%-Regel); Nigg et al. 2015, Br J Sports Med (Komfort bei Laufschuhen).</p>"},
+
+ {id:"verletzung",t:"Verletzungen vorbeugen: Belastung und Sehnen",tags:["alle","laufen","boxen","neu","jung","aelter"],h:
+ "<p>Die meisten Sportverletzungen sind keine Unfälle. Sie entstehen, weil die Belastung schneller steigt, als der Körper sich anpassen kann.</p>"+
+ "<h3>Muskeln schnell, Sehnen langsam</h3>"+
+ "<ul><li>Muskeln passen sich in Wochen an. Sehnen, Bänder und Knochen brauchen Monate.</li><li>Sehnen haben weniger Blutversorgung und erneuern sich viel langsamer als Muskeln.</li><li>Das Problem: Nach 2–3 Monaten fühlst du dich stark und steigerst schnell. Die Sehnen sind aber noch nicht so weit. Typische Folgen: Schmerzen an Achillessehne, Knie (unter der Kniescheibe) oder Ellbogen.</li><li>Jugendliche im Wachstum sind besonders betroffen, weil Muskeln schnell kräftiger werden.</li></ul>"+
+ "<h3>Was Sehnen stärkt</h3>"+
+ "<p>Sehnen werden vor allem durch schwere, langsame Belastung stärker. Ein Review (Bohm 2015) fand gute Effekte bei hoher Last (über etwa 70 % der Maximalkraft) und Anspannungen von einigen Sekunden, über mindestens 12 Wochen.</p>"+
+ "<h3>Belastung steuern</h3>"+
+ "<p>Gabbett 2016 zeigte: Gut aufgebaute hohe Belastung schützt eher vor Verletzungen. Gefährlich sind schnelle Sprünge, zum Beispiel nach einer Pause sofort wieder voll. Das bekannte Verhältnis von akuter zu chronischer Belastung (ACWR) wurde aber stark kritisiert (Impellizzeri 2020). Es taugt als grobe Idee, nicht als exakte Formel.</p>"+
+ "<table><tr><th>Situation</th><th>Faustregel</th></tr>"+
+ "<tr><td>Neu mit Laufen oder Springen</td><td>Erste 8–12 Wochen langsam steigern, Gehpausen einbauen</td></tr>"+
+ "<tr><td>Nach 2+ Wochen Pause</td><td>Mit etwa 50–70 % des alten Umfangs starten</td></tr>"+
+ "<tr><td>Neues Programm</td><td>In Woche 1 weiter weg vom Versagen bleiben</td></tr>"+
+ "<tr><td>Mehr Boxen oder Sparring</td><td>Nicht gleichzeitig Laufumfang stark erhöhen</td></tr></table>"+
+ "<h3>Schmerz einschätzen</h3>"+
+ "<ul><li>Leichter Schmerz bis etwa 3 von 10, der am nächsten Morgen nicht schlimmer ist: Training meist okay, Last anpassen.</li><li>Stechender Schmerz, Schwellung, Schmerz in Ruhe oder nachts: Pause und ärztlich abklären.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Steigere nie mehrere Dinge gleichzeitig (Gewicht, Volumen, Häufigkeit).</li><li>Nach einer Pause bewusst leichter einsteigen, auch wenn es sich langweilig anfühlt.</li><li>Für Läufer: Wadenheben schwer und langsam, 3 × 8–12, zweimal pro Woche.</li><li>Notiere Schmerzen kurz im Trainingsbuch. So erkennst du Muster früh.</li></ul>"+
+ "<p class=\"src\">Quellen: Magnusson & Kjaer 2019, J Physiol (Sehnen, Belastung und Alter); Bohm, Mersmann & Arampatzis 2015, Sports Med Open (Sehnenanpassung); Gabbett 2016, Br J Sports Med (Trainings-Verletzungs-Paradox); Impellizzeri et al. 2020, Int J Sports Physiol Perform (Kritik am ACWR); Lauersen et al. 2018, Br J Sports Med (Krafttraining und Verletzungen); Silbernagel et al. 2007, Am J Sports Med (Schmerzmonitoring).</p>"},
+
+ {id:"routine",t:"Gewohnheiten aus Sicht der Forschung",tags:["alle","neu","pruefung","jung"],h:
+ "<p>Motivation kommt und geht. Gewohnheiten bleiben. Die Forschung zeigt ziemlich genau, wie Gewohnheiten entstehen.</p>"+
+ "<h3>Wie lange es dauert</h3>"+
+ "<p>Lally und Kollegen 2010 begleiteten Menschen, die eine neue Gewohnheit aufbauen wollten. Im Mittel dauerte es <b>66 Tage</b>, bis sie automatisch lief. Die Spannweite war riesig: 18 bis 254 Tage. Einfache Dinge (ein Glas Wasser nach dem Frühstück) gingen schneller als schwere (50 Sit-ups).</p>"+
+ "<p>Wichtig: Ein ausgelassener Tag hatte kaum Einfluss. Wer einmal patzte und am nächsten Tag weitermachte, war genauso erfolgreich. „21 Tage“ ist dagegen ein Mythos.</p>"+
+ "<h3>Wenn-dann-Pläne</h3>"+
+ "<p>Ein Wenn-dann-Plan (Implementation Intention) legt fest, wann, wo und wie du etwas tust. Eine große Auswertung von 94 Studien (Gollwitzer und Sheeran 2006) fand einen mittleren bis großen Effekt auf das Erreichen von Zielen.</p>"+
+ "<ul><li>Schwach: „Ich will mehr trainieren.“</li><li>Stark: „Wenn ich Montag, Mittwoch und Freitag aus der Schule komme, ziehe ich sofort die Sportsachen an und trainiere 45 Minuten im Zimmer.“</li><li>Für Probleme: „Wenn ich keine Lust habe, mache ich nur das Aufwärmen. Danach darf ich aufhören.“</li></ul>"+
+ "<h3>Gewohnheiten koppeln</h3>"+
+ "<p>Hänge die neue Gewohnheit an eine bestehende. Nach dem Zähneputzen: Kreatin nehmen. Nach dem Mittagessen: 10 Minuten gehen. Die alte Gewohnheit wird zum Auslöser.</p>"+
+ "<h3>Umgebung schlägt Willenskraft</h3>"+
+ "<ul><li>Was sichtbar ist, wird gemacht oder gegessen. Was versteckt ist, weniger.</li><li>Je weniger Schritte bis zum Start, desto öfter passiert es.</li><li>Willenskraft ist kein Muskel, auf den man sich jeden Tag verlassen kann. Gute Planung entlastet sie.</li></ul>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Schreib für jedes Training einen Wenn-dann-Satz mit Tag, Uhrzeit und Ort.</li><li>Rechne mit 2–3 Monaten, bis Training sich normal anfühlt. Bis dahin hilft Planung mehr als Gefühl.</li><li>Nie zweimal hintereinander ausfallen lassen. Einmal ist egal.</li><li>Mach den Start lächerlich leicht: Kleidung bereitlegen, Wasserflasche füllen, Plan offen.</li><li>Hake jedes Training sichtbar ab. Eine Kette von Haken motiviert.</li></ul>"+
+ "<p class=\"src\">Quellen: Lally et al. 2010, Eur J Soc Psychol (Gewohnheitsbildung im Alltag); Gollwitzer & Sheeran 2006, Adv Exp Soc Psychol (Meta-Analyse Wenn-dann-Pläne); Gardner, Lally & Wardle 2012, Br J Gen Pract (Gewohnheiten in der Gesundheitsberatung); Wood & Neal 2007, Psychol Rev (Gewohnheit und Ziel).</p>"},
+
+ {id:"koerperfett",t:"Körperfett messen: Methoden und ihre Fehler",tags:["alle","ab","auf","zu","halt"],h:
+ "<p>Viele wollen ihren Körperfettanteil wissen. Das Problem: Jede Methode hat Fehler, und die sind oft größer, als die Werbung sagt.</p>"+
+ "<h3>Die Methoden im Vergleich</h3>"+
+ "<table><tr><th>Methode</th><th>Typischer Fehler</th><th>Bewertung</th></tr>"+
+ "<tr><td>DEXA-Scan</td><td>etwa 1–3 Prozentpunkte</td><td>Recht genau, teuer, wird durch Wasser und Essen beeinflusst</td></tr>"+
+ "<tr><td>Hautfaltenzange (geübte Person)</td><td>etwa 3–4 Prozentpunkte</td><td>Gut für Verlauf, wenn immer dieselbe Person misst</td></tr>"+
+ "<tr><td>Körperfettwaage (BIA)</td><td>oft 3–8 Prozentpunkte</td><td>Schwankt stark mit Wasser, Essen, Uhrzeit und Training</td></tr>"+
+ "<tr><td>Formel mit Umfängen (z. B. Navy-Methode)</td><td>etwa 3–4 Prozentpunkte</td><td>Billig, für Verlauf brauchbar</td></tr>"+
+ "<tr><td>Schätzung nach Fotos</td><td>groß</td><td>Influencer liegen oft weit daneben</td></tr></table>"+
+ "<h3>Das Wasser-Problem bei der BIA</h3>"+
+ "<p>Körperfettwaagen schicken einen schwachen Strom durch den Körper. Wasser leitet gut, Fett schlecht. Hast du gerade viel getrunken, viel Salz gegessen oder trainiert, zeigt die Waage einen ganz anderen Wert. Unterschiede von mehreren Prozentpunkten an einem Tag sind normal.</p>"+
+ "<h3>Was du eigentlich wissen willst</h3>"+
+ "<p>Meist willst du nur wissen: Geht Fett runter und bleibt Muskel? Das zeigen Verläufe besser als einzelne Zahlen.</p>"+
+ "<ul><li><b>Taillenumfang</b> auf Nabelhöhe, morgens, nüchtern. Sinkt er, verlierst du Fett.</li><li><b>Gewicht im Wochenschnitt</b> zusammen mit Umfang und Kraft.</li><li><b>Fotos</b> alle 2–4 Wochen, gleiches Licht, gleiche Pose, gleiche Uhrzeit.</li></ul>"+
+ "<h3>Grobe Einordnung (Erwachsene)</h3>"+
+ "<table><tr><th></th><th>Männer</th><th>Frauen</th></tr>"+
+ "<tr><td>Sehr schlank, sichtbare Bauchmuskeln</td><td>etwa 8–12 %</td><td>etwa 16–20 %</td></tr>"+
+ "<tr><td>Fit, gesund</td><td>etwa 12–20 %</td><td>etwa 20–28 %</td></tr></table>"+
+ "<p>Frauen brauchen mehr Fett für Hormone und Zyklus. Werte deutlich unter etwa 16–17 % können bei Frauen den Zyklus stören.</p>"+
+ "<p><b>Praktisch heißt das:</b></p>"+
+ "<ul><li>Miss deinen Taillenumfang alle 1–2 Wochen am gleichen Wochentag.</li><li>Wenn du eine Körperfettwaage nutzt: immer morgens, nach der Toilette, vor dem Trinken. Achte nur auf den Trend über Wochen.</li><li>Kein Geld für ständige Messungen ausgeben. Waage, Maßband und Fotos reichen.</li><li>Vergleiche Prozentwerte verschiedener Geräte nie miteinander.</li></ul>"+
+ "<p class=\"src\">Quellen: ACSM 2021, Guidelines for Exercise Testing and Prescription, 11. Auflage (Körperzusammensetzung); Kyle et al. 2004, Clin Nutr (ESPEN, Bioimpedanz); Nana et al. 2015, Sports Med (DEXA-Standardisierung); Hodgdon & Beckett 1984, Naval Health Research Center (Navy-Methode).</p>"}
+);
+
+var TIPPS=[
+ ["alle","Leg die Trainingskleidung am Abend raus. Wer die Hürde senkt, trainiert öfter."],
+ ["alle","Schreib nach jedem Training Gewicht, Wiederholungen und geschätztes RIR auf. Ohne Notizen merkst du keinen Fortschritt."],
+ ["alle","Wiege dich morgens nach der Toilette und vor dem Frühstück. Bewerte nur den Wochenschnitt."],
+ ["alle","Trink morgens als Erstes ein großes Glas Wasser. Das ist eine einfache Startgewohnheit."],
+ ["alle","Plane jede Mahlzeit um eine Eiweißquelle herum. Der Rest kommt dazu."],
+ ["alle","Geh nach dem Mittagessen 10 Minuten spazieren. Das bringt Schritte und hilft der Verdauung."],
+ ["alle","Stell dir einen festen Wecker zum Schlafengehen. Feste Zeiten verbessern den Schlaf mehr als jedes Supplement."],
+ ["alle","Nach einem ausgelassenen Training: Mach das nächste normal. Einmal ist egal, zweimal hintereinander wird zur Gewohnheit."],
+ ["alle","Schreib einen Wenn-dann-Satz für dein nächstes Training, mit Tag, Uhrzeit und Ort."],
+ ["alle","Letzter Kaffee oder Energydrink mindestens 8 Stunden vor dem Schlafen."],
+ ["alle","Miss einmal pro Woche den Taillenumfang auf Nabelhöhe. Er verrät mehr als die Körperfettwaage."],
+ ["alle","Mach Fortschrittsfotos alle 4 Wochen im gleichen Licht. Im Spiegel siehst du langsame Veränderung nicht."],
+ ["alle","Halte die letzten 2–3 Wiederholungen jedes Satzes sauber. Wenn sie langsamer werden, bist du im wirksamen Bereich."],
+ ["alle","Zähl heute deine Schritte. Kennst du deinen Schnitt nicht, kannst du ihn nicht steuern."],
+ ["alle","Nimm Kreatin jeden Tag zur gleichen Mahlzeit. So vergisst du es nicht."],
+ ["alle","Leg das Handy 30 Minuten vor dem Schlafen außer Reichweite."],
+ ["alle","Steigere nie Gewicht, Sätze und Trainingstage gleichzeitig. Ändere immer nur eine Sache."],
+ ["alle","Geh morgens 10 Minuten ans Tageslicht. Das stellt deine innere Uhr und macht abends müde."],
+ ["alle","Plane eine leichtere Woche, wenn du dich mehrere Einheiten lang platt fühlst. Halbe Sätze, gleiches Gewicht."],
+ ["alle","Bewerte ein neues Programm erst nach 8 Wochen. Vorher siehst du vor allem Übungseffekte."],
+ ["zu","Trink einen Teil deiner Kalorien. 500 ml Vollmilch mit Haferflocken und Banane sind schnell 700 kcal."],
+ ["zu","Steigt dein Wochenschnitt 2 Wochen lang nicht, iss 200 kcal mehr pro Tag. Nicht warten, bis es von selbst klappt."],
+ ["zu","Gib einen Esslöffel Olivenöl über Reis oder Nudeln. Das sind etwa 90 kcal ohne mehr Volumen."],
+ ["zu","Für jede halbe Stunde Laufen oder Boxen iss 250–400 kcal extra, sonst frisst die Ausdauer dein Plus."],
+ ["zu","Plane eine feste Snack-Zeit am Nachmittag. Dein Hunger gewöhnt sich nach 1–2 Wochen daran."],
+ ["zu","Ziel: 0,25–0,5 % deines Körpergewichts pro Woche zunehmen. Bei 55 kg sind das etwa 150–275 g."],
+ ["zu","Erdnussbutter, Nüsse und Trockenobst sind kalorienreich bei wenig Volumen. Hab immer etwas davon dabei."],
+ ["ab","Beginne jede Mahlzeit mit Gemüse oder Salat. Das füllt den Magen mit wenigen Kalorien."],
+ ["ab","Stockt das Abnehmen, prüf zuerst deine Schritte. Oft sinkt die Alltagsbewegung unbemerkt um 2000–3000."],
+ ["ab","Ziel: 0,5–1 % deines Körpergewichts pro Woche abnehmen. Schneller kostet meist Muskeln."],
+ ["ab","Halte im Defizit die Gewichte auf der Stange hoch. Weniger Sätze sind okay, weniger Gewicht nicht."],
+ ["ab","Nach einem salzigen Essen wiegst du 0,5–1 kg mehr. Iss normal weiter und warte 3 Tage."],
+ ["ab","Iss im Defizit etwa 2 g Eiweiß pro kg Körpergewicht. Das schützt Muskeln und macht satt."],
+ ["ab","Leg nach dem ersten Teller 10 Minuten Pause ein, bevor du nachnimmst. Sättigung braucht Zeit."],
+ ["ab","Zähle Getränke mit. Ein Liter Saft oder Limo hat etwa 400–450 kcal."],
+ ["auf","Trainiere jeden Muskel mindestens 2 × pro Woche. Verteilen bringt mehr als alles an einem Tag."],
+ ["auf","Wähle pro Muskel eine Übung, die in der Dehnung schwer ist, zum Beispiel Beinbeuger im Sitzen oder Trizeps über Kopf."],
+ ["auf","Zähle einmal deine harten Wochensätze pro Muskel. Ziel für die meisten: 10–16."],
+ ["auf","Verteile dein Eiweiß auf 3–5 Mahlzeiten mit je 25–40 g."],
+ ["auf","Mach zwischen schweren Sätzen 2–3 Minuten Pause. Längere Pausen bringen mehr Wiederholungen und mehr Wachstum."],
+ ["auf","Senke das Gewicht in 2–3 Sekunden ab und drück zügig hoch."],
+ ["ausd","Mach die meisten Ausdauereinheiten so locker, dass du in ganzen Sätzen reden kannst."],
+ ["ausd","Einmal pro Woche hart reicht für mehr Ausdauer: zum Beispiel 4 × 4 Minuten mit 3 Minuten Pause."],
+ ["ausd","Leg harte Intervalle nicht direkt vor einen Beintag. Die Beine brauchen 24–48 Stunden."],
+ ["ausd","Bei Einheiten über 60 Minuten in der Hitze: nimm etwas Salz oder ein salziges Snack mit."],
+ ["ausd","Schätze deinen Maximalpuls mit 208 minus 0,7 × Alter. Für Zone 2 nimm 60–70 % davon."],
+ ["boxen","Trainiere Kraft und Boxen an getrennten Tagen, wenn dir Explosivkraft wichtig ist."],
+ ["boxen","Mach 3 Runden Schattenboxen à 3 Minuten mit 1 Minute Pause als kurzes Intervalltraining zuhause."],
+ ["boxen","Wiege dich vor und nach dem Training. Jedes verlorene Kilo ersetzt du mit etwa 1–1,5 Liter Wasser."],
+ ["boxen","Trainiere Nacken und Rumpf 2 × pro Woche. Ein starker Rumpf hilft bei Schlagkraft und Stabilität."],
+ ["boxen","Erhöhe nicht gleichzeitig Sparring und Laufumfang. Steigere immer nur eins."],
+ ["laufen","Zähle 30 Sekunden lang, wie oft dein rechter Fuß aufsetzt, mal 4. Das ist deine Schrittfrequenz."],
+ ["laufen","Bei Knieschmerzen beim Laufen: Erhöhe die Schrittfrequenz um etwa 5 % und mach kürzere Schritte."],
+ ["laufen","Mach 2 × pro Woche schweres Wadenheben, 3 × 8–12. Das schützt die Achillessehne."],
+ ["laufen","Ein einzelner Lauf sollte nicht viel länger sein als dein längster Lauf der letzten 30 Tage."],
+ ["laufen","Als Anfänger: Lauf-Geh-Wechsel ist kein Versagen. 1 Minute laufen, 1 Minute gehen ist ein guter Start."],
+ ["laufen","Kauf Laufschuhe nach Bequemlichkeit. Für Schutz nach Fußtyp gibt es wenig Belege."],
+ ["fasten","Leg im Ramadan das Krafttraining kurz vor das Iftar oder 1–2 Stunden danach. Dann kannst du sofort trinken."],
+ ["fasten","Iss zum Suhur eine eiweißreiche Mahlzeit mit langsamen Kohlenhydraten, zum Beispiel Haferflocken mit Quark."],
+ ["fasten","Trink zwischen Iftar und Suhur verteilt, nicht alles auf einmal. Etwa 2–3 Liter über den Abend."],
+ ["fasten","Senke im Fastenmonat das Volumen um ein Drittel und halte das Gewicht. So bleiben deine Muskeln."],
+ ["fasten","Eine Prise Salz zum Suhur hilft, Wasser zu halten, besonders im Sommer."],
+ ["pruefung","Senke in der Prüfungsphase dein Trainingsvolumen um ein Drittel. Kurze Einheiten sind besser als ausfallende."],
+ ["pruefung","Mach nach 50 Minuten Lernen 5 Minuten Bewegung: Treppe, Kniebeugen, kurz raus."],
+ ["pruefung","Probier in der Prüfungswoche keine neuen Supplemente oder Koffeinmengen aus."],
+ ["pruefung","Schlaf vor der Prüfung ist wichtiger als die letzte Lernstunde. 7–9 Stunden Ziel."],
+ ["pruefung","Schreib abends deine Sorgen auf einen Zettel. Das entlastet den Kopf beim Einschlafen."],
+ ["magen","Iss große Mahlzeiten mindestens 2–3 Stunden vor dem Training, kleine Snacks bis 1 Stunde vorher."],
+ ["magen","Nimm Kreatin ohne Ladephase, 3–5 g täglich. Große Mengen auf einmal machen oft Bauchweh."],
+ ["magen","Steigere Ballaststoffe langsam über 2–3 Wochen. Sonst kommen Blähungen."],
+ ["magen","Teste neue Lebensmittel nie direkt vor einem Training oder Wettkampf."],
+ ["magen","Flüssige Kalorien wie Shakes sind bei empfindlichem Magen oft leichter als große feste Mahlzeiten."],
+ ["veg","Plane pro Mahlzeit etwa 30–40 g Eiweiß ein, wenn es pflanzlich ist. Pflanzliches Eiweiß hat etwas weniger Leucin."],
+ ["veg","Skyr, Magerquark und Eier sind günstige Eiweißquellen für Vegetarier."],
+ ["veg","Kreatin wirkt bei Vegetariern oft stärker, weil die Speicher niedriger sind."],
+ ["vegan","Nimm Vitamin B12 als Supplement. Bei veganer Ernährung ist das Pflicht."],
+ ["vegan","Kombiniere Hülsenfrüchte und Getreide über den Tag. So bekommst du alle wichtigen Bausteine."],
+ ["vegan","Tofu, Tempeh, Seitan und Sojamilch sind die eiweißreichsten veganen Grundlagen."],
+ ["vegan","Iss Vitamin-C-reiches Obst oder Gemüse zu eisenhaltigen Mahlzeiten. Das verbessert die Eisenaufnahme."],
+ ["frau","Vergleiche dein Gewicht mit derselben Zyklusphase im Vormonat. In der zweiten Zyklushälfte halten viele 0,5–2 kg Wasser."],
+ ["frau","Trainiere mit schweren Gewichten. Du wirst davon nicht massig, sondern stärker und straffer."],
+ ["frau","Bleibt deine Periode bei einer Diät aus, iss mehr und sprich mit einer Ärztin."],
+ ["frau","Plane Eisen ein: Fleisch, Hülsenfrüchte, Vollkorn. Bei Müdigkeit Blutwert beim Arzt prüfen lassen."],
+ ["neu","Lerne in den ersten 4 Wochen die Technik mit leichten Gewichten. Steigere erst, wenn die Bewegung sitzt."],
+ ["neu","Starte mit 2–3 Ganzkörper-Einheiten pro Woche. Mehr ist am Anfang nicht nötig."],
+ ["neu","Teste einmal bei einer sicheren Übung, wie Versagen sich anfühlt. Dann schätzt du dein RIR besser."],
+ ["neu","Muskelkater in den ersten Wochen ist normal. Er wird nach 2–3 Einheiten viel schwächer."],
+ ["neu","Rechne mit 2–3 Monaten, bis Training sich normal anfühlt. Bis dahin hilft Planung mehr als Motivation."],
+ ["fort","Kommst du 3 Wochen nicht weiter, prüf zuerst Schlaf und Essen, dann Satzqualität, dann Volumen."],
+ ["fort","Plane Blöcke von 4–6 Wochen mit steigender Anstrengung und einer leichten Woche danach."],
+ ["fort","Hänge am letzten Satz einer Isolationsübung 3–5 halbe Wiederholungen im gedehnten Bereich an."],
+ ["fort","Füge für einen schwachen Muskel 2–4 Wochensätze hinzu, bevor du über Gene nachdenkst."],
+ ["fort","Wechsle Übungsvarianten alle 6–12 Wochen, nicht jede Woche. Sonst kannst du keinen Fortschritt messen."],
+ ["zuhause","Ohne schwere Gewichte: Gehe näher ans Versagen, etwa RIR 0–1. Dann wirken auch leichte Übungen."],
+ ["zuhause","Mach Liegestütze mit erhöhten Füßen oder langsam abgesenkt, wenn normale zu leicht werden."],
+ ["zuhause","Ein Rucksack mit Büchern oder Wasserflaschen ist ein billiges Zusatzgewicht."],
+ ["zuhause","Bulgarische Split Squats auf einem Stuhl machen die Beine auch ohne Hantel richtig müde."],
+ ["zuhause","Leg die Matte sichtbar ins Zimmer. Was du siehst, machst du eher."],
+ ["gym","Nutze einen Timer für Satzpausen. Sonst werden aus 2 Minuten durch Scrollen schnell 6."],
+ ["gym","Mach zuerst die Übung, die dir am wichtigsten ist, solange du frisch bist."],
+ ["gym","Spar Zeit mit Gegenspieler-Supersätzen, zum Beispiel Bankdrücken und Rudern abwechselnd."],
+ ["gym","Geh bei Maschinen und Kabelzug ruhig bis zum Versagen. Bei schweren Kniebeugen lieber 2 Wiederholungen übrig lassen."],
+ ["gym","Mach bei der ersten Übung 2–3 Aufwärmsätze mit etwa 40, 60 und 80 % des Arbeitsgewichts."],
+ ["jung","Unter 18 zählt vor allem Technik und regelmäßiges Training. Maximalversuche können warten."],
+ ["jung","Achte als Jugendlicher auf 8–10 Stunden Schlaf. Im Wachstum brauchst du mehr als Erwachsene."],
+ ["aelter","Ab 40 wärm dich 8–10 Minuten auf, bevor du schwer trainierst."],
+ ["aelter","Krafttraining 2 × pro Woche schützt im Alter Muskeln, Knochen und Gleichgewicht."],
+ ["halal","Prüfe bei Proteinpulver und Gummibärchen-Supplementen die Gelatine. Es gibt halal-zertifizierte Produkte."],
+ ["halt","Wiege dich beim Halten weiter wöchentlich. Steigt der Schnitt über 1–1,5 kg, korrigiere früh."]
+];
+
+</script>
+<script>
 var UEB={
  "Dips":{s:["Stütz dich mit gestreckten Armen auf den Barren, Schultern runter.","Oberkörper leicht nach vorn neigen, Ellbogen zeigen nach hinten.","Langsam runter, bis die Oberarme etwa waagerecht sind (2 s).","Kräftig hochdrücken, oben nicht ganz ins Gelenk fallen."],f:["Schultern rutschen zu den Ohren → Schultern aktiv runterdrücken.","Zu tief runter, Schulter tut vorne weh → nur bis Oberarm waagerecht.","Ellbogen gehen weit nach außen → Ellbogen nah am Körper nach hinten führen."],l:"Dips mit Füßen auf einer Kiste oder mit Gummiband als Hilfe",x:"Dips mit Zusatzgewicht (Rucksack oder Gürtel)"},
  "Klimmzug mit Rucksack":{s:["Rucksack fest auf den Rücken, Gurte eng, schwere Sachen unten und nah am Rücken.","Stange etwas breiter als schulterbreit greifen, ganz hängen, Schultern leicht runterziehen.","Brust zur Stange ziehen, bis das Kinn darüber ist.","Kontrolliert runter bis die Arme gestreckt sind (2 s)."],f:["Schwung aus den Beinen → Beine ruhig, Bauch fest.","Nur halbe Wiederholungen → unten ganz strecken, oben Kinn über die Stange.","Rucksack schaukelt → Gurte enger ziehen, Gewicht mit Handtüchern fixieren."],l:"Klimmzug ohne Rucksack",x:"Rucksack schwerer machen oder 3 s runter"},
@@ -855,6 +1430,263 @@ var UEB={
  "Kabel-Crunch":{s:["Vor dem Kabel knien, Seil neben dem Kopf halten.","Hüfte bleibt still, Po nicht auf die Fersen setzen.","Oberkörper einrollen, Ellbogen Richtung Knie, ausatmen.","Langsam wieder aufrollen."],f:["Bewegung kommt aus der Hüfte → Rücken rund einrollen, Hüfte bleibt.","Mit den Armen ziehen → Hände bleiben am Kopf.","Zu schwer → leichter und voll einrollen."],l:"Crunch am Boden",x:"Mehr Gewicht oder oben 1 s halten"},
  "Negative Klimmzüge, 5 s runter":{s:["Mit einem Stuhl oder Sprung in die obere Position, Kinn über der Stange.","Schultern runter, Bauch fest.","So langsam wie möglich runterlassen, mindestens 5 s zählen.","Unten ganz strecken, dann wieder hoch steigen. Stuhl steht stabil."],f:["Unten fällst du schnell durch → gleichmäßig bremsen bis ganz unten.","Zu viele Wiederholungen → aufhören, wenn du keine 5 s mehr schaffst.","Hochspringen ist wackelig → stabilen Stuhl nehmen und hochsteigen."],l:"Kürzer bremsen (3 s) oder mit Gummiband",x:"8–10 s runter oder mit Rucksack"}
 };
+
+</script>
+<script>
+Object.assign(UEB,{
+ "Klimmzug":{s:["Stange etwas breiter als schulterbreit greifen, Handflächen zeigen von dir weg. Ganz hängen, Schultern leicht runterziehen.","Bauch und Po anspannen, Beine leicht nach vorn oder gekreuzt.","Ellbogen nach unten zu den Hüften ziehen, bis das Kinn über der Stange ist.","Oben kurz halten, dann kontrolliert runter bis die Arme gestreckt sind (2 s)."],f:["Schwung aus den Beinen → Beine ruhig, Bauch fest.","Nur halbe Wiederholungen → unten ganz strecken, oben Kinn über die Stange.","Schultern rutschen zu den Ohren → Schulterblätter vor dem Ziehen nach hinten unten ziehen."],l:"Negative Klimmzüge (hochspringen, 4 s runterlassen) oder mit Gummiband als Hilfe",x:"Klimmzug mit Rucksack oder oben 2 s halten"},
+ "Schulterdrücken mit Band":{s:["Steh mit beiden Füßen mittig auf dem Band, hüftbreit. Prüfe vorher, dass das Band keine Risse hat.","Greif das Band auf Schulterhöhe, Ellbogen leicht vor dem Körper.","Po und Bauch anspannen, Band gerade nach oben drücken, bis die Arme gestreckt sind.","Langsam zurück auf Schulterhöhe (2 s)."],f:["Hohlkreuz beim Drücken → Po und Bauch fest, Rippen runter.","Band rutscht unter dem Fuß weg → Band breit und mittig unter den Fuß legen, mit Schuhen stehen.","Halbe Bewegung → ganz von Schulterhöhe bis oben gestreckt."],l:"Band kürzer greifen (weniger Spannung) oder sitzend auf dem Band",x:"Dickeres Band, breiter greifen oder einarmig"},
+ "Pike-Liegestütz, Füße erhöht":{s:["Füße auf Stuhl oder Bank, Hände schulterbreit am Boden, Hüfte hoch, Körper bildet ein umgedrehtes V.","Beine fast gestreckt, Bauch fest.","Ellbogen beugen und den Kopf zwischen die Hände Richtung Boden senken.","Kräftig hochdrücken, bis die Arme gestreckt sind."],f:["Ellbogen gehen weit nach außen → Ellbogen schräg nach hinten, etwa 45 Grad.","Hüfte sackt ab → Hüfte hoch halten, Füße näher an die Hände.","Kopf landet vor den Händen → Kopf zwischen die Hände, nicht davor."],l:"Pike-Liegestütz mit Füßen am Boden",x:"Füße höher stellen oder mit 3 s Abwärtsphase"},
+ "Rudern mit Band":{s:["Band sicher befestigen: um einen stabilen Pfosten legen oder in der Tür am Scharnier, Tür geschlossen und abgeschlossen. Prüfe das Band auf Risse.","Mit gestreckten Armen und etwas Spannung hinstellen, Rücken gerade, Brust raus.","Ellbogen nach hinten zu den Hüften ziehen, Schulterblätter zusammenführen.","Kurz halten, langsam zurück bis die Arme gestreckt sind (2 s)."],f:["Oberkörper lehnt sich nach hinten → Rumpf fest, Füße fest stehen.","Schultern gehen zu den Ohren → Schultern runter, erst die Schulterblätter bewegen.","Nur mit den Armen gezogen → an die Ellbogen denken, nicht an die Hände."],l:"Weiter zur Befestigung hin stellen (weniger Spannung)",x:"Weiter weg stellen oder oben 2 s halten"},
+ "Trizepsdrücken mit Band":{s:["Band oben sicher befestigen: über die Tür-Oberkante am Scharnier, Tür geschlossen und abgeschlossen. Prüfe das Band auf Risse.","Stell dich davor, Band mit beiden Händen greifen, Ellbogen eng an den Rippen.","Nur die Unterarme nach unten drücken, bis die Arme gestreckt sind.","Langsam zurück, bis die Hände etwa auf Brusthöhe sind."],f:["Ellbogen wandern nach vorn oder außen → Ellbogen am Körper festhalten.","Oberkörper kippt mit → Aufrecht stehen, Bauch fest.","Handgelenke knicken ab → Handgelenke gerade, Kraft aus dem Trizeps."],l:"Band kürzer greifen oder dünneres Band",x:"Dickeres Band, einarmig oder unten 2 s halten"},
+ "Diamant-Liegestütz":{s:["Hände eng unter der Brust, Daumen und Zeigefinger bilden eine Raute.","Körper von Kopf bis Ferse gerade, Bauch und Po fest.","Ellbogen nah am Körper beugen und runter, bis die Brust die Hände fast berührt.","Kräftig hochdrücken, oben nicht ins Gelenk fallen."],f:["Hüfte hängt durch → Po und Bauch fest, Körper wie ein Brett.","Ellbogen gehen weit nach außen → Ellbogen eng an den Rippen entlang führen.","Handgelenke tun weh → Hände etwas breiter oder auf Fäusten."],l:"Liegestütz mit Händen eng, aber nicht ganz zusammen, oder auf den Knien",x:"Füße erhöht oder 3 s runter"},
+ "Seitheben mit Band":{s:["Steh mit beiden Füßen mittig auf dem Band. Prüfe das Band auf Risse.","Griffe seitlich am Körper, Ellbogen leicht gebeugt, Bauch fest.","Arme seitlich bis auf Schulterhöhe heben, nicht höher.","Langsam senken (2 s), ohne die Spannung zu verlieren."],f:["Schwung aus dem Rücken → Oberkörper ruhig, leichteres Band nehmen.","Schultern gehen hoch → Schultern bewusst runter, Ellbogen führen.","Arme gehen höher als die Schultern → bei Schulterhöhe stoppen."],l:"Band kürzer greifen oder dünneres Band",x:"Dickeres Band, oben 2 s halten oder einarmig"},
+ "Rumänisches Kreuzheben Kurzhanteln":{s:["Stand hüftbreit, Kurzhanteln vor den Oberschenkeln, Knie leicht gebeugt.","Hüfte nach hinten schieben, Rücken gerade, Hanteln gleiten nah an den Beinen nach unten.","Runter bis du hinten in den Oberschenkeln deutlich Zug spürst, etwa Schienbeinmitte.","Hüfte nach vorn schieben und aufrichten, oben Po anspannen."],f:["Rundrücken → Brust raus, Blick leicht nach vorn auf den Boden, nur so tief wie der Rücken gerade bleibt.","Hanteln wandern vom Körper weg → Hanteln nah an den Beinen führen.","Knie beugen zu stark (wird zur Kniebeuge) → Knie nur leicht gebeugt, Hüfte nach hinten."],l:"Leichtere Hanteln oder nur bis zum Knie",x:"Mehr Gewicht, 3 s runter oder einbeinig"},
+ "Rumänisches Kreuzheben mit Band":{s:["Steh mit beiden Füßen mittig auf dem Band, Griffe in den Händen. Prüfe das Band auf Risse.","Knie leicht gebeugt, Hüfte nach hinten schieben, Rücken gerade, Griffe nah an den Beinen nach unten.","Runter, bis du hinten in den Oberschenkeln Zug spürst, etwa Schienbeinmitte.","Hüfte nach vorn schieben und aufrichten, oben Po anspannen."],f:["Rundrücken → Brust raus, nur so tief wie der Rücken gerade bleibt.","Band rutscht unter dem Fuß weg → Band breit und mittig unter die Füße, mit Schuhen stehen.","Mit dem Rücken gezogen statt mit der Hüfte → Hüfte nach vorn schieben, Rücken bleibt gerade."],l:"Band kürzer greifen (weniger Spannung) oder dünneres Band",x:"Dickeres Band, doppelt nehmen oder 3 s runter"},
+ "Hip Thrust am Boden, einbeinig":{s:["Auf den Rücken legen, ein Fuß flach am Boden nah am Po, das andere Bein gestreckt oder angewinkelt in der Luft.","Arme neben dem Körper, Bauch fest.","Mit dem Standbein die Hüfte hochdrücken, bis Knie, Hüfte und Schulter eine Linie bilden.","Oben Po fest anspannen, 1 s halten, kontrolliert absenken."],f:["Hohlkreuz oben → Rippen runter, Bauch fest, nur bis zur geraden Linie.","Hüfte kippt zur Seite → Becken waagerecht halten.","Kraft kommt aus dem unteren Rücken → Ferse in den Boden drücken, Po anspannen."],l:"Hip Thrust am Boden mit beiden Beinen",x:"Oben 3 s halten, Fuß erhöhen oder Gewicht auf die Hüfte"},
+ "Australian Pull-ups am niedrigen Holm":{s:["Leg dich unter einen stabilen niedrigen Holm und greif ihn etwas breiter als schulterbreit. Prüfe vorher, dass er sicher hält.","Körper von Kopf bis Ferse gerade, Fersen am Boden, Arme gestreckt.","Brust zum Holm ziehen, Schulterblätter zusammen.","Langsam runter, bis die Arme gestreckt sind (2 s)."],f:["Hüfte hängt durch → Po und Bauch fest, Körper wie ein Brett.","Nur mit den Armen gezogen → erst Schulterblätter zusammen, dann Ellbogen.","Kopf schiebt nach vorn → Nacken lang, Blick zur Decke."],l:"Knie anwinkeln oder Holm höher stellen",x:"Füße erhöht oder einarmig mit Hilfe"},
+ "Curls mit Band":{s:["Steh mit beiden Füßen mittig auf dem Band, hüftbreit. Prüfe das Band auf Risse.","Griffe mit Handflächen nach vorn, Ellbogen eng an den Rippen.","Nur die Unterarme nach oben zu den Schultern beugen.","Oben kurz anspannen, langsam senken (2 s), ohne die Spannung zu verlieren."],f:["Ellbogen wandern nach vorn → Ellbogen am Körper festhalten.","Schwung aus dem Rücken → Oberkörper ruhig, leichteres Band nehmen.","Unten nicht ganz gestreckt → Arme unten ganz strecken."],l:"Band kürzer greifen oder dünneres Band",x:"Dickeres Band, einarmig oder 3 s runter"}
+});
+
+</script>
+<script>
+// Box-Roadmap fuer Training allein zu Hause. Nur Spiegel, Handy, Wand, Tuerrahmen, Handtuch, Stuhl, Klebeband, optional leichte Hanteln/Wasserflaschen.
+// Alle Angaben fuer Rechtshaender (linker Fuss vorne). Linkshaender spiegeln alles.
+var BOXROAD=[
+ {id:"s1",t:"Stufe 1 · Stand und Bewegung",ziel:"Du stehst stabil, bleibst in Balance und bewegst dich in jede Richtung, ohne die Füße zu kreuzen.",wochen:"2–3",
+  tech:[
+   {n:"Grundstellung",s:["Stell die Füße etwa schulterbreit. Der linke Fuß steht vorne, der rechte hinten und etwas nach außen versetzt.","Beide Fußspitzen zeigen leicht nach rechts, etwa 45 Grad. Die rechte Ferse ist leicht angehoben.","Knie locker gebeugt. Das Gewicht liegt etwa 50 zu 50 auf beiden Füßen, eher auf den Fußballen.","Oberkörper leicht nach vorne, Hüfte schräg zum Ziel. So bist du schmaler und schwerer zu treffen.","Kinn nach unten, Blick nach vorne durch die Augenbrauen."],f:["Füße auf einer Linie wie auf einem Seil → Hinteren Fuß eine Handbreite zur Seite setzen, sonst kippst du seitlich.","Beine durchgestreckt → Knie leicht beugen, als würdest du gleich hochspringen.","Kinn oben → Kinn Richtung Brust ziehen, Schultern leicht hoch."]},
+   {n:"Grunddeckung",s:["Rechte Faust an die rechte Wange, Daumen am Kinn.","Linke Faust etwa auf Augenhöhe, eine Faustbreite vor dem Gesicht.","Ellbogen nach unten und nah am Körper. Sie schützen die Rippen.","Hände locker geschlossen, nicht verkrampft."],f:["Ellbogen zeigen nach außen → Ellbogen nach unten drehen, bis sie die Rippen berühren.","Hände sinken mit der Zeit → Im Spiegel prüfen, ob die Daumen auf Wangenhöhe bleiben.","Fäuste fest zugedrückt → Nur leicht schließen, erst beim Treffen kurz anspannen."]},
+   {n:"Schritt vor und zurück",s:["Nach vorne: Erst der vordere Fuß geht eine halbe Fußlänge vor.","Der hintere Fuß zieht sofort gleich weit nach. Danach stehst du wieder genau wie vorher.","Nach hinten: Erst der hintere Fuß geht zurück, dann zieht der vordere nach.","Füße bleiben knapp über dem Boden, kein Hüpfen."],f:["Nach dem Schritt stehen die Füße zu eng oder zu weit → Kleinere Schritte, nach jedem Schritt kurz Stand prüfen.","Der falsche Fuß beginnt → Merksatz: Der Fuß in Laufrichtung geht zuerst.","Oberkörper wippt vor und zurück → Kopf bleibt auf gleicher Höhe, Bewegung kommt aus den Beinen."]},
+   {n:"Seitschritt",s:["Nach links: Erst der linke Fuß geht zur Seite, dann zieht der rechte nach.","Nach rechts: Erst der rechte Fuß, dann der linke.","Die Füße kreuzen sich nie.","Abstand der Füße bleibt immer gleich."],f:["Füße kreuzen sich → Langsam üben, auf einer Klebeband-Linie am Boden.","Füße schlagen zusammen → Kleinere Schritte, nach jedem Schritt Stand prüfen.","Kopf schaut auf den Boden → Blick in den Spiegel."]},
+   {n:"Atmung und Lockerheit",s:["Atme ruhig durch die Nase ein.","Bei jeder Bewegung kurz und scharf durch den Mund aus, zum Beispiel mit einem „tss“.","Schultern zwischendurch kurz fallen lassen und wieder in Stellung gehen.","Zähne locker zusammen, Mund nicht weit offen."],f:["Luft anhalten → Bei jedem Schritt bewusst ausatmen.","Schultern bis zu den Ohren hochgezogen → Schultern nur leicht hoch, Nacken bleibt lang."]}
+  ],
+  drills:[
+   {n:"Klebeband-Stand",d:"Klebe zwei kurze Streifen auf den Boden, wo deine Füße in der Grundstellung stehen. Geh aus der Stellung raus, lauf kurz herum und spring zurück in die Stellung. Prüfe, ob die Füße auf den Streifen landen.",dauer:"3 × 1 Min"},
+   {n:"Spiegel-Schritte",d:"Vor dem Spiegel: Schritt vor, zurück, links, rechts. Achte darauf, dass dein Kopf auf gleicher Höhe bleibt und die Deckung oben ist.",dauer:"3 × 2 Min"},
+   {n:"Box-Quadrat",d:"Klebe am Boden ein Quadrat mit etwa 1 m Seitenlänge. Bewege dich mit Grundschritten an den Seiten entlang, jede Ecke einmal. Dann Richtung wechseln.",dauer:"3 × 2 Min"},
+   {n:"Ansage-Schritte",d:"Die App ruft „vor“, „zurück“, „links“, „rechts“. Du machst sofort den passenden Schritt und stehst danach wieder sauber.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 8 Min: Handgelenke kreisen, Schultern kreisen, Nacken langsam neigen (nicht kreisen), Hüfte kreisen, lockeres Auf-der-Stelle-Laufen. Danach 15 Min Drills vor dem Spiegel. Dann 3 Runden Schattenboxen nur mit Bewegung und Deckung, ohne Schläge. Zum Schluss 5 Min Dehnen für Waden, Hüfte und Schultern.",
+  runden:[3,120,60],
+  check:["Im Handyvideo von vorne: Füße schulterbreit und versetzt, Knie gebeugt, Kinn unten.","Du kannst 2 Minuten Schritte machen, ohne dass sich die Füße kreuzen oder zusammenschlagen.","Nach jedem Schritt stehst du wieder in derselben Stellung wie am Anfang.","Die Hände bleiben 2 Minuten lang auf Wangenhöhe, ohne zu sinken."]},
+
+ {id:"s2",t:"Stufe 2 · Der Jab",ziel:"Du schlägst einen geraden, schnellen Jab, der auf derselben Linie zurückkommt, und bleibst dabei in Balance.",wochen:"2–3",
+  tech:[
+   {n:"Jab im Stand",s:["Aus der Grundstellung schießt die linke Faust gerade nach vorne zum Ziel.","Kurz vor dem Ende dreht sich die Faust, so dass der Handrücken nach oben zeigt.","Gleichzeitig hebt sich die linke Schulter und schützt dein Kinn.","Kurz und scharf ausatmen beim Schlag.","Die Faust kommt auf derselben Linie sofort zur Wange zurück."],f:["Die Faust holt vorher aus → Schlag direkt aus der Deckung starten, keine Bewegung nach hinten.","Faust kommt tief zurück und fällt → Auf derselben Linie zurück, Blick in den Spiegel.","Ellbogen schlägt mit voller Wucht durch → Arm fast gestreckt, aber nie mit Tempo ins Gelenk knallen lassen."]},
+   {n:"Jab mit Schritt",s:["Der linke Fuß geht einen kleinen Schritt nach vorne.","Die Faust trifft im selben Moment, in dem der Fuß landet.","Der hintere Fuß zieht sofort nach.","Danach bist du wieder in Grundstellung."],f:["Fuß und Faust kommen nacheinander → Langsam üben und laut „jetzt“ sagen, wenn beides gleichzeitig ankommt.","Der Oberkörper fällt nach vorne → Der Schritt trägt dich, nicht das Lehnen.","Hinterer Fuß bleibt stehen → Sofort nachziehen, sonst stehst du zu breit."]},
+   {n:"Doppel-Jab",s:["Ersten Jab halb ausstrecken, kurz zurück bis etwa Kinnhöhe.","Sofort den zweiten Jab voll schlagen.","Beide Jabs bleiben auf derselben Linie.","Rechte Hand bleibt die ganze Zeit an der Wange."],f:["Rechte Hand fällt beim Jab → Rechte Faust bleibt am Kinn, im Video prüfen.","Beide Jabs ganz langsam → Der erste ist kurz und schnell, er stört nur."]},
+   {n:"Jab zurück (Rückwärts-Jab)",s:["Jab schlagen.","Während die Faust zurückkommt, geht der hintere Fuß nach hinten.","Der vordere Fuß zieht nach.","Deckung ist wieder oben, bevor du stehst."],f:["Beim Zurückgehen fallen die Hände → Erst Hand zurück, dann Schritt.","Zu großer Schritt nach hinten → Halbe Fußlänge reicht."]}
+  ],
+  drills:[
+   {n:"Spiegel-Ziel Jab",d:"Klebe ein kleines Kreuz auf den Spiegel auf Höhe deines Kinns. Stell dich so, dass deine Faust bei gestrecktem Arm etwa 10 cm davor stoppt. Schlag Jabs auf das Kreuz, ohne den Spiegel je zu berühren.",dauer:"3 × 2 Min"},
+   {n:"Handtuch unterm Kinn",d:"Klemm ein klein gefaltetes Handtuch zwischen Kinn und Brust. Schlag langsame Jabs. Fällt das Handtuch, war das Kinn oben.",dauer:"2 × 1 Min"},
+   {n:"Linien-Jab",d:"Klebe eine gerade Linie auf den Boden. Bewege dich mit Jab und Schritt vor die Linie entlang und mit Jab und Schritt zurück wieder zurück.",dauer:"3 × 2 Min"},
+   {n:"Ansage-Jabs",d:"Die App ruft „1“ oder „1-1“. Du schlägst sofort und gehst danach in die Deckung zurück.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 8 Min: Handgelenke, Schultern und Nacken mobilisieren, dann 2 Min lockere Schritte. Danach 15 Min Jab-Drills vor dem Spiegel, erst langsam, dann normal. Dann 3 Runden Schattenboxen nur mit Jab und Schritten. Zum Schluss 5 Min Dehnen, vor allem Schultern und Brust.",
+  runden:[3,120,60],
+  check:["Im Video von der Seite: Die Faust geht gerade hin und kommt auf derselben Linie zurück.","Beim Jab hebt sich die linke Schulter und die rechte Hand bleibt an der Wange.","Bei Jab mit Schritt landen Fuß und Faust gleichzeitig.","Du hörst bei jedem Jab ein kurzes Ausatmen."]},
+
+ {id:"s3",t:"Stufe 3 · Cross und 1-2",ziel:"Du schlägst einen kräftigen Cross mit Hüfte und Fuß und verbindest ihn flüssig mit dem Jab.",wochen:"2–3",
+  tech:[
+   {n:"Cross (gerade Rechte)",s:["Die rechte Faust geht gerade nach vorne zum Ziel.","Gleichzeitig dreht sich der rechte Fuß auf dem Ballen nach innen, die Ferse dreht nach außen.","Die rechte Hüfte und Schulter drehen mit nach vorne.","Das Gewicht wandert leicht auf das vordere Bein. Kurz ausatmen.","Die Faust kommt auf derselben Linie zur Wange zurück, die Hüfte dreht zurück."],f:["Nur der Arm schlägt, die Hüfte bleibt stehen → Ferse zuerst nach außen drehen, die Hüfte folgt.","Der Kopf geht weit über das vordere Knie → Kopf bleibt etwa über dem vorderen Knie, nicht davor.","Linke Hand fällt beim Cross → Linke Faust bleibt vor dem Gesicht und schützt."]},
+   {n:"1-2 (Jab – Cross)",s:["Jab schlagen.","Während der Jab zurückkommt, startet der Cross.","Beide Schläge auf dieselbe Stelle.","Zweimal kurz ausatmen.","Zurück in die Deckung."],f:["Pause zwischen 1 und 2 → Der Cross startet, wenn der Jab zurückkommt, nicht danach.","Der Jab wird schwach und hastig → Beide Schläge sauber, erst Technik, dann Tempo.","Nach dem 2 stehst du frontal → Hüfte zurückdrehen, wieder schräg stehen."]},
+   {n:"1-2 mit Schritt",s:["Jab mit kleinem Schritt nach vorne.","Cross, während der hintere Fuß nachzieht und dreht.","Danach sofort Schritt zurück oder zur Seite.","Deckung oben."],f:["Nach dem 1-2 bleibst du stehen → Immer rausgehen, nie nach dem Schlag stehen bleiben.","Zu weit nach vorne gelehnt → Nur so weit schlagen, wie der Arm reicht."]},
+   {n:"Arm schonen",s:["Strecke den Arm beim Schattenboxen nie mit vollem Tempo bis zum Anschlag durch.","Stoppe kurz vor der Streckung, der Ellbogen bleibt minimal gebeugt.","Bei Hanteln oder Flaschen nur langsam schlagen, nie schnell.","Bei Schmerz im Ellbogen sofort aufhören."],f:["Ellbogen knackt beim Schlag → Langsamer, Arm nicht voll strecken.","Mit Gewichten schnell schlagen → Gewichte nur für langsame Halteübungen nutzen."]}
+  ],
+  drills:[
+   {n:"Spiegel-Ziel 1-2",d:"Zwei Klebe-Kreuze auf dem Spiegel: eins auf Kinnhöhe, eins auf Nasenhöhe. Schlag 1-2 auf die Kreuze und stoppe immer etwa 10 cm vor dem Spiegel.",dauer:"3 × 2 Min"},
+   {n:"Fuß-Dreh-Check",d:"Klebe ein kurzes Stück Klebeband unter die rechte Ferse in Grundstellung. Nach jedem Cross muss die Ferse sichtbar nach außen gedreht sein und dann wieder zurück aufs Band.",dauer:"2 × 1 Min"},
+   {n:"Ansage 1, 2, 1-2",d:"Die App ruft „1“, „2“ oder „1-2“ in zufälliger Reihenfolge. Du schlägst sofort und gehst zurück in die Deckung.",dauer:"3 × 2 Min"},
+   {n:"1-2 und raus",d:"Schlag 1-2 und mach danach einen Schritt zurück oder zur Seite. Im Spiegel prüfen, ob die Deckung beim Rausgehen oben bleibt.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 8 Min: Handgelenke, Schultern, Nacken, Hüfte, dazu 1 Min lockere Schritte. Danach 15 Min Drills für Cross und 1-2. Dann 4 Runden Schattenboxen mit Jab, Cross und Bewegung. Zum Schluss 5 Min Dehnen für Schultern, Brust und Hüfte.",
+  runden:[4,120,60],
+  check:["Im Video von hinten: Beim Cross dreht die rechte Ferse sichtbar nach außen.","Nach jedem Schlag ist die Hand wieder an der Wange, bevor der nächste Schlag kommt.","Du schlägst 20 saubere 1-2, ohne aus der Balance zu kommen.","Kein Schlag wird mit Tempo bis zum Anschlag durchgestreckt."]},
+
+ {id:"s4",t:"Stufe 4 · Deckung und Abwehr",ziel:"Du kennst die Grundlagen der Abwehr: Deckung halten, ablenken, blocken, fangen und die Schulter nutzen.",wochen:"2–3",
+  tech:[
+   {n:"Parieren (Ablenken)",s:["Ein gerader Schlag kommt auf dein Gesicht.","Die rechte Hand tippt den Schlag mit der offenen Handfläche kurz zur Seite.","Die Bewegung ist klein, etwa eine Handbreite.","Die Hand geht sofort zurück an die Wange."],f:["Die Hand greift weit nach vorne → Erst parieren, wenn der Schlag fast da ist, nah am Gesicht.","Große Wischbewegung → Nur kurz antippen, sonst ist dein Gesicht offen."]},
+   {n:"Fangen (Catch)",s:["Die rechte Hand bleibt an der Wange, die Handfläche zeigt nach vorne.","Der Jab landet in deiner offenen Hand wie ein Ball.","Die Hand gibt minimal nach und federt ab.","Direkt danach kannst du mit einem Cross antworten."],f:["Die Hand geht dem Schlag entgegen → Hand bleibt am Gesicht, der Schlag kommt zu dir.","Kopf schaut weg → Augen bleiben offen und vorne."]},
+   {n:"Blocken",s:["Für Haken zum Kopf: Unterarm hoch an die Kopfseite, Faust am Hinterkopf, wie beim Telefonieren.","Für Körperhaken: Ellbogen nach unten an die Rippen, leicht zur Seite drehen.","Bauch anspannen und ausatmen, wenn der Treffer kommt.","Sofort zurück in die Grunddeckung."],f:["Der Ellbogen geht weg vom Körper → Ellbogen bleibt an den Rippen.","Nur die Faust schützt den Kopf → Ganzer Unterarm deckt die Kopfseite."]},
+   {n:"Schulterblock (Grundlage)",s:["Ein Cross kommt auf dein Kinn.","Du drehst den Oberkörper leicht nach rechts.","Die linke Schulter geht hoch und das Kinn versteckt sich dahinter.","Gewicht leicht auf das hintere Bein.","Zurückdrehen und mit einem Cross antworten."],f:["Kinn schaut über die Schulter heraus → Kinn nach unten und hinter die Schulter.","Zu weit gedreht, du siehst das Ziel nicht mehr → Nur eine kleine Drehung, Augen bleiben vorne."]},
+   {n:"Deckung halten",s:["Nach jedem Schlag und jeder Abwehr sind beide Hände wieder oben.","Ellbogen eng an den Rippen.","Kinn unten, Schultern leicht hoch.","Der Blick bleibt beim Gegner, nie auf dem Boden."],f:["Die Hände sinken bei Müdigkeit → Letzte Runde mit Spiegel-Check, Hände auf Wangenhöhe.","Augen beim Abwehren zu → Langsame Ansagen üben und dabei bewusst in den Spiegel schauen."]}
+  ],
+  drills:[
+   {n:"Ansage-Abwehr",d:"Die App ruft „Parry“, „Catch“, „Block links“, „Block rechts“ oder „Schulter“. Du machst sofort die passende Abwehr vor dem Spiegel und antwortest danach mit einem Cross.",dauer:"3 × 2 Min"},
+   {n:"Spiegel-Reaktion",d:"Stell dich vor den Spiegel und stell dir vor, dein Spiegelbild schlägt dich. Du siehst eine Bewegung der Schulter im Spiegel und reagierst mit Parry oder Catch. Mit der Zeit schneller werden.",dauer:"2 × 2 Min"},
+   {n:"Wand-Deckungs-Halten",d:"Stell dich mit dem Rücken an die Wand in Grunddeckung. Die Ellbogen berühren die Rippen. Halte die Deckung und atme ruhig. Optional leichte Flaschen in den Händen.",dauer:"3 × 45 Sek"},
+   {n:"Abwehr und Konter",d:"Nach jeder Abwehr kommt ein Schlag zurück: Parry dann 2, Catch dann 2, Schulterblock dann 2. Langsam, dann schneller.",dauer:"3 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 8 Min: Handgelenke, Schultern, Nacken und lockere Schritte. Danach 15 Min Abwehr-Drills, am besten mit Ansagen aus der App. Dann 4 Runden Schattenboxen: Schlagen, abwehren, kontern, bewegen. Zum Schluss 5 Min Dehnen für Nacken und Schultern.",
+  runden:[4,150,60],
+  check:["Im Video: Nach jeder Abwehr ist die Hand in unter einer Sekunde wieder an der Wange.","Du reagierst auf jede Ansage in der richtigen Art, ohne nachzudenken.","Beim Schulterblock ist das Kinn im Video hinter der Schulter versteckt.","Deine Ellbogen bleiben beim Blocken am Körper."]},
+
+ {id:"s5",t:"Stufe 5 · Haken und Aufwärtshaken",ziel:"Du schlägst Haken und Aufwärtshaken kurz, mit Körperdrehung und ohne auszuholen.",wochen:"3–4",
+  tech:[
+   {n:"Führhand-Haken (3)",s:["Der linke Ellbogen hebt sich, bis der Unterarm etwa waagerecht ist. Der Winkel im Ellbogen ist etwa 90 Grad.","Der linke Fuß dreht auf dem Ballen nach innen, die Hüfte dreht mit.","Die Faust bewegt sich in einem kurzen Bogen zum Ziel, wie eine Tür, die zuschlägt.","Rechte Hand bleibt an der Wange. Ausatmen.","Auf demselben Weg zurück in die Deckung."],f:["Du holst nach hinten aus → Haken direkt aus der Deckung starten, der Körper macht die Kraft.","Der Arm schwingt weit und offen → Ellbogen fest im 90-Grad-Winkel, kurzer Bogen.","Der vordere Fuß dreht nicht → Erst Fuß und Hüfte drehen, der Arm kommt mit."]},
+   {n:"Schlaghand-Haken (4)",s:["Der rechte Ellbogen hebt sich auf Schulterhöhe.","Der rechte Fuß dreht wie beim Cross, die Hüfte dreht nach vorne.","Die Faust kommt im kurzen Bogen zum Ziel.","Linke Hand schützt das Gesicht.","Zurück in die Deckung."],f:["Der Schlag wird zu einem weiten Schwinger → Nah am Ziel bleiben, der Haken ist ein kurzer Schlag.","Kopf geht mit nach vorne über die Füße → Kopf bleibt in der Mitte."]},
+   {n:"Führhand-Aufwärtshaken (5)",s:["Gewicht kurz leicht auf das vordere Bein, Knie etwas beugen.","Die Hüfte dreht nach rechts, die linke Faust kommt von unten nach oben.","Handfläche zeigt zu dir, der Ellbogen bleibt nah am Körper.","Die Faust stoppt etwa auf Kinnhöhe des Gegners. Ausatmen.","Zurück in die Deckung."],f:["Die Hand fällt zuerst weit nach unten → Nur eine kleine Senkung, die Kraft kommt aus den Beinen.","Die Faust geht über den Kopf hinaus → Auf Kinnhöhe stoppen."]},
+   {n:"Schlaghand-Aufwärtshaken (6)",s:["Rechtes Knie leicht beugen.","Der rechte Fuß drückt vom Boden ab und dreht nach innen.","Die rechte Faust kommt von unten nach oben, Handfläche zu dir.","Linke Hand bleibt am Gesicht.","Zurück in die Deckung."],f:["Du lehnst dich weit nach hinten → Oberkörper bleibt über den Füßen.","Ellbogen geht weit nach außen → Ellbogen nah am Körper führen."]},
+   {n:"Haken in Kombination",s:["Nach einem 1-2 steht dein Gewicht vorne. Das ist der perfekte Moment für den Führhand-Haken.","Der Cross dreht die Hüfte nach links, der Haken dreht sie zurück.","Jeder Schlag lädt den nächsten.","Nach der Kombination rausgehen."],f:["Jeder Schlag einzeln mit Pause → Die Hüfte pendelt von Schlag zu Schlag, kein Stillstand.","Haken zu weit weg geschlagen → Haken nur, wenn du nah dran bist."]}
+  ],
+  drills:[
+   {n:"Spiegel-Haken in Zeitlupe",d:"Schlag die Haken in Zeitlupe vor dem Spiegel. Achte auf den 90-Grad-Winkel im Ellbogen und auf den drehenden Fuß. Dann normal schnell.",dauer:"3 × 2 Min"},
+   {n:"Türrahmen-Haken",d:"Stell dich so in den Türrahmen, dass eine Seite des Rahmens dicht neben dir ist. Schlag Haken in die Luft, ohne den Rahmen zu berühren. So lernst du, kurz und eng zu schlagen, und holst nicht aus.",dauer:"2 × 2 Min"},
+   {n:"Ansage 3, 5, 6",d:"Die App ruft einzelne Haken oder kurze Kombis wie „1-2-3“ oder „5-2“. Du schlägst sofort und gehst zurück in die Deckung.",dauer:"3 × 2 Min"},
+   {n:"Klebe-Ziele für Uppercuts",d:"Klebe ein Kreuz auf den Spiegel auf Kinnhöhe eines gleich großen Gegners. Schlag Aufwärtshaken darauf zu und stoppe weit vor dem Spiegel.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Handgelenke, Schultern, Nacken, Hüfte und Rumpf drehen, danach 2 Min lockeres Schattenboxen mit Jab und Cross. Dann 15 Min Haken-Drills. Dann 4 Runden Schattenboxen mit allen Schlägen. Zum Schluss 5 Min Dehnen für Rumpf, Schultern und Hüfte.",
+  runden:[4,180,60],
+  check:["Im Video von vorne: Beim Haken ist der Ellbogen etwa 90 Grad gebeugt und es gibt kein Ausholen.","Bei jedem Haken dreht der passende Fuß sichtbar.","Die freie Hand bleibt bei allen Haken an der Wange.","Du schlägst 1-2-3 flüssig, ohne Pause zwischen den Schlägen."]},
+
+ {id:"s6",t:"Stufe 6 · Kopfbewegung",ziel:"Du weichst mit dem Kopf aus, ohne die Augen vom Ziel zu nehmen, und kommst in Schlagposition zurück.",wochen:"3–4",
+  tech:[
+   {n:"Slip (seitlich ausweichen)",s:["Der Kopf geht etwa eine Kopfbreite zur Seite, aus der Linie des Schlags.","Das passiert durch eine kleine Drehung der Hüfte und Schultern und leichtes Beugen der Knie, nicht durch Kippen im Nacken.","Slip nach rechts: Gewicht etwas auf das hintere Bein. Slip nach links: Gewicht etwas auf das vordere Bein.","Die Hände bleiben oben, die Augen beim Ziel.","Sofort zurück in die Mitte."],f:["Der Kopf kippt nur im Nacken → Die Bewegung kommt aus Knien und Hüfte, der Nacken bleibt gerade.","Zu großer Slip → Nur knapp aus der Linie, sonst verlierst du die Balance.","Augen schauen auf den Boden → Blick bleibt auf dem Klebe-Ziel."]},
+   {n:"Roll (unter dem Haken durch)",s:["Ein Haken kommt auf Kopfhöhe.","Du beugst die Knie und bewegst den Kopf in einem U-Bogen darunter durch.","Unten, zur Seite, wieder hoch auf der anderen Seite.","Der Rücken bleibt fast gerade, die Hände bleiben oben.","Danach stehst du bereit zum Schlagen."],f:["Du bückst dich aus der Hüfte → Knie beugen, nicht den Rücken krumm machen.","Kopf geht zu tief unter Hüfthöhe → Nur so tief, dass der Schlag knapp drüber geht.","Hände fallen beim Rollen → Deckung bleibt die ganze Zeit an den Wangen."]},
+   {n:"Abducken",s:["Die Knie beugen sich kurz, der Kopf geht gerade nach unten.","Der Oberkörper bleibt aufrecht.","Etwa eine Kopfhöhe tief.","Sofort wieder hoch."],f:["Du schaust nach unten → Kinn unten, aber Augen nach vorne.","Zu langsam wieder hoch → Abducken ist kurz, wie eine Feder."]},
+   {n:"Pull (zurücknehmen)",s:["Das Gewicht geht auf das hintere Bein.","Der Kopf geht etwas nach hinten aus der Reichweite.","Die Füße bleiben stehen.","Mit dem Gewicht wieder nach vorne und direkt mit einem Cross kontern."],f:["Du lehnst dich weit nach hinten und kippst → Nur eine kleine Bewegung, Kopf bleibt über dem hinteren Fuß.","Kinn geht hoch → Kinn bleibt unten."]}
+  ],
+  drills:[
+   {n:"Türrahmen-Slip",d:"Stell dich vor die Kante eines Türrahmens, so dass die Kante genau vor deiner Nase verläuft. Slip nach links und rechts, so dass dein Kopf jeweils neben der Kante ist. Dann zurück in die Mitte. Nicht gegen den Rahmen stoßen, etwa eine Armlänge Abstand.",dauer:"3 × 2 Min"},
+   {n:"Klebe-Linie für Roll",d:"Klebe auf dem Spiegel eine waagerechte Linie auf Höhe deiner Stirn. Roll unter der Linie durch: Kopf auf einer Seite runter, unter der Linie zur anderen Seite, wieder hoch. Im Spiegel prüfen, ob der Kopf wirklich unter der Linie war.",dauer:"3 × 2 Min"},
+   {n:"Ansage-Kopfbewegung",d:"Die App ruft „Slip“, „Roll“, „Pull“ oder „Duck“, manchmal gemischt mit Schlägen, zum Beispiel „Slip – 2“. Du reagierst sofort.",dauer:"3 × 2 Min"},
+   {n:"Spiegel-Reaktion Kopf",d:"Schau dein Spiegelbild an und stell dir vor, es schlägt einen Jab. Slip, sobald du dir den Schlag vorstellst, und konter mit einem 2. Später mit Ansagen aus der App, damit du nicht weißt, was kommt.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Nacken sanft neigen und drehen, Schultern, Handgelenke, Hüfte, dazu Kniebeugen ohne Gewicht. Danach 15 Min Kopfbewegungs-Drills am Türrahmen und an der Klebe-Linie. Dann 5 Runden Schattenboxen, in denen nach jeder Kombination eine Kopfbewegung kommt. Zum Schluss 5 Min Dehnen für Beine, Rücken und Nacken.",
+  runden:[5,180,60],
+  check:["Im Video: Beim Slip bewegt sich der Kopf durch Knie und Hüfte, nicht durch Kippen im Nacken.","Beim Roll ist der Kopf klar unter der Klebe-Linie und der Rücken bleibt fast gerade.","Bei jeder Kopfbewegung bleiben beide Hände oben.","Du reagierst auf zufällige Ansagen in unter einer Sekunde."]},
+
+ {id:"s7",t:"Stufe 7 · Körpertreffer und Ebenenwechsel",ziel:"Du gehst mit den Beinen auf Körperhöhe und schlägst Körpertreffer, ohne den Kopf ungeschützt zu lassen.",wochen:"2–3",
+  tech:[
+   {n:"Ebenenwechsel",s:["Für Körpertreffer gehst du mit den Knien runter, nicht mit dem Oberkörper.","Der Kopf bleibt hinter den Fäusten und leicht seitlich, nicht vor dem Gegner.","Die Deckung bleibt am Kopf.","Nach dem Schlag wieder hoch in die normale Stellung."],f:["Du bückst dich aus der Hüfte → Knie beugen, Rücken bleibt fast gerade.","Der Kopf geht nach vorne vor die Füße → Kopf bleibt über dem vorderen Knie."]},
+   {n:"Jab zum Körper (1b)",s:["Knie beugen, bis deine Schulter etwa auf Höhe des gegnerischen Brustbeins ist.","Jab gerade zum Bauch, Faust gedreht.","Die rechte Hand bleibt am Kinn.","Zurück und wieder hoch."],f:["Du schlägst nach unten, statt runterzugehen → Erst runter mit den Beinen, dann gerade schlagen.","Kopf ist ungeschützt → Linke Schulter hoch, rechte Hand am Kinn."]},
+   {n:"Cross zum Körper (2b)",s:["Knie beugen und leicht nach links versetzt runtergehen.","Rechter Fuß dreht, Hüfte dreht.","Die Faust geht gerade zum Bauch.","Linke Hand schützt den Kopf."],f:["Ganzer Körper fällt nach vorne → Gewicht bleibt in der Mitte, nur die Knie gehen runter.","Rechte Ferse dreht nicht → Fuß und Hüfte drehen wie beim normalen Cross."]},
+   {n:"Führhand-Haken zum Körper (3b)",s:["Knie beugen, Gewicht etwas auf das vordere Bein.","Der Ellbogen bleibt eher unten, die Faust zielt auf die Rippen unter dem Ellbogen des Gegners.","Hüfte und vorderer Fuß drehen.","Die Faust kann leicht von unten kommen.","Rechte Hand bleibt am Kinn."],f:["Arm wird weit und offen → Ellbogen nah am Körper, kurzer Schlag.","Du schaust beim Schlag nach unten → Blick bleibt auf der Brust des Gegners."]},
+   {n:"Kopf und Körper mischen",s:["Wenn du unten triffst, geht die Deckung des Gegners runter.","Dann ist oben frei.","Beispiel: Haken zum Körper, Haken zum Kopf.","Der Wechsel kommt aus den Knien."],f:["Alles auf eine Höhe → Mindestens einmal pro Runde unten anfangen und oben aufhören.","Du bleibst nach dem Körpertreffer unten → Mit dem nächsten Schlag wieder hochkommen."]}
+  ],
+  drills:[
+   {n:"Klebe-Ziele auf zwei Höhen",d:"Klebe auf den Spiegel ein Kreuz auf Kinnhöhe und eins auf Bauchhöhe. Schlag abwechselnd oben und unten, immer mit Abstand zum Spiegel.",dauer:"3 × 2 Min"},
+   {n:"Stuhl-Höhe",d:"Stell einen Stuhl hinter dich. Geh für jeden Körpertreffer so weit runter, als würdest du dich gleich hinsetzen, aber berühre den Stuhl nicht. So lernst du, mit den Beinen runterzugehen.",dauer:"2 × 2 Min"},
+   {n:"Ansage oben-unten",d:"Die App ruft Kombis mit „b“, zum Beispiel „1-2-3b“ oder „3b-3“. Du schlägst sofort und achtest auf den Ebenenwechsel.",dauer:"3 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Handgelenke, Schultern, Nacken, Hüfte, dazu 10 langsame Kniebeugen. Danach 15 Min Drills für Körpertreffer. Dann 5 Runden Schattenboxen, jede Runde mit vielen Ebenenwechseln. Zum Schluss 5 Min Dehnen für Oberschenkel, Hüfte und Rücken.",
+  runden:[5,180,60],
+  check:["Im Video von der Seite: Bei Körpertreffern gehen die Knie runter, der Rücken bleibt fast gerade.","Bei jedem Körpertreffer ist die freie Hand am Kinn.","Du schlägst 1-2-3b-3 flüssig, ohne aus der Balance zu kommen.","Der Blick bleibt beim Körpertreffer nach vorne, nicht auf den Boden."]},
+
+ {id:"s8",t:"Stufe 8 · Kombinationen, Finten und Rhythmus",ziel:"Du schlägst längere Kombinationen flüssig, täuschst an und wechselst das Tempo.",wochen:"3–4",
+  tech:[
+   {n:"Kombinationen aufbauen",s:["Jeder Schlag bereitet den nächsten vor: gerade, dann Haken, dann gerade.","Die Hüfte pendelt hin und her.","Nach jeder Kombination: Kopfbewegung oder Schritt raus.","Zuerst 3 Schläge, später 4 bis 5."],f:["Am Ende der Kombination stehst du still → Immer mit einer Bewegung enden.","Schläge werden am Ende schwach und schlampig → Weniger Schläge, dafür jeder sauber."]},
+   {n:"Finte (Täuschung)",s:["Du zeigst einen Schlag an, zum Beispiel ein kurzes Zucken mit der linken Schulter wie beim Jab.","Der Arm geht nur ein kleines Stück nach vorne.","Der Gegner reagiert, und du schlägst etwas anderes, zum Beispiel einen Cross.","Finten auch mit den Füßen: kleiner Ruck nach vorne, ohne zu schlagen."],f:["Die Finte ist zu groß und langsam → Klein und schnell, sie soll nur echt aussehen.","Nach der Finte zu lange warten → Der echte Schlag folgt sofort."]},
+   {n:"Rhythmus wechseln",s:["Nicht immer im gleichen Takt schlagen.","Mal ein langsamer Jab, dann ein schnelles 2-3.","Mal eine kurze Pause, dann eine Kombination.","Halbe Schläge einbauen, die nur stören."],f:["Immer gleicher Takt wie ein Metronom → Laut zählen und bewusst Pausen einbauen.","Pausen ohne Deckung → In der Pause Hände oben, Füße bewegen."]},
+   {n:"Schläge ausatmen",s:["Bei jedem Schlag kurz ausatmen.","Bei langen Kombinationen keine Luft anhalten.","Nach der Kombination ruhig durch die Nase einatmen.","So bleibst du auch in Runde 5 noch frisch."],f:["Gesicht wird rot, Luft angehalten → Bei jedem Schlag ein hörbares „tss“.","Mund weit offen beim Atmen → Zähne locker zusammen, Luft zwischen den Lippen raus."]}
+  ],
+  drills:[
+   {n:"Zufalls-Kombis",d:"Die App ruft Kombinationen aus deiner Stufe in zufälliger Reihenfolge und mit unterschiedlichen Pausen. Du schlägst jede sofort und endest mit einer Kopfbewegung oder einem Schritt.",dauer:"4 × 3 Min"},
+   {n:"Finten vor dem Spiegel",d:"Mach vor dem Spiegel eine Jab-Finte und schlag direkt danach den Cross. Im Spiegel muss die Finte wie ein echter Jab-Start aussehen.",dauer:"2 × 2 Min"},
+   {n:"Tempo-Wechsel-Runde",d:"20 Sekunden lockeres Schattenboxen, 10 Sekunden so schnell wie möglich gerade Schläge, dann wieder locker. Immer im Wechsel.",dauer:"3 × 2 Min"},
+   {n:"Video-Runde",d:"Film eine ganze Runde Schattenboxen mit dem Handy. Schau sie dir danach an: Wo fallen die Hände? Wo stehst du still? Notiere dir einen Punkt für das nächste Training.",dauer:"1 × 3 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Gelenke mobilisieren, 2 Min lockeres Schattenboxen. Danach 15 Min Drills mit Finten und Tempo. Dann 6 Runden Schattenboxen mit Ansagen aus der App, abwechselnd mit freien Runden. Zum Schluss Konditionsübungen und 5 Min Dehnen.",
+  runden:[6,180,60],
+  check:["Du schlägst eine 4-Schlag-Kombination, bei der jeder Schlag im Video sauber aussieht.","Nach jeder Kombination folgt eine Bewegung, du stehst nie still.","Deine Jab-Finte sieht im Video aus wie ein echter Jab-Start.","Du schaffst 6 Runden à 3 Minuten, ohne dass die Hände in der letzten Runde sinken."]},
+
+ {id:"s9",t:"Stufe 9 · Winkel, Pivots und Konter",ziel:"Du wechselst nach Kombinationen den Winkel, drehst dich weg und konterst nach Abwehr.",wochen:"3–4",
+  tech:[
+   {n:"Pivot (Drehung um den vorderen Fuß)",s:["Der linke Fuß bleibt stehen und dreht auf dem Ballen.","Der rechte Fuß schwingt in einem Bogen nach links hinten, etwa eine Vierteldrehung.","Danach stehst du in Grundstellung, aber in einem neuen Winkel.","Deckung oben während der Drehung."],f:["Du drehst auf der Ferse → Auf dem Ballen drehen.","Die Füße stehen danach zu eng → Hinterer Fuß schwingt in einem weiten Bogen."]},
+   {n:"Winkel nach einer Kombination",s:["Nach dem 1-2 oder 1-2-3 nicht gerade zurückgehen.","Mit einem Schritt nach links oder einem Pivot aus der Linie gehen.","Der Gegner muss sich jetzt drehen, du kannst schon wieder schlagen.","Nach dem Winkel direkt ein Schlag, zum Beispiel ein 2."],f:["Immer gerade rein und gerade raus → Nach jeder zweiten Kombination den Winkel wechseln.","Seitschritt mit gekreuzten Füßen → Der Fuß in Laufrichtung geht zuerst."]},
+   {n:"Konter auf den Jab",s:["Parry, Slip nach rechts oder Catch gegen den Jab.","Direkt danach dein 2 oder 1-2.","Der Konter kommt, solange der Arm des Gegners noch vorne ist.","Danach raus oder Winkel wechseln."],f:["Zu spät gekontert → Abwehr und Konter fast gleichzeitig, wie eine Bewegung.","Kontern ohne Abwehr → Erst sicher abwehren, dann schlagen."]},
+   {n:"Konter auf den Haken",s:["Roll unter dem Haken durch oder Block.","Aus dem Roll kommst du mit gebeugten Knien hoch, die Hüfte ist geladen.","Direkt einen Haken oder Aufwärtshaken zurück.","Danach wieder raus."],f:["Beim Hochkommen sind die Hände unten → Hände bleiben beim Roll oben, damit der Konter schnell kommt.","Haken auf der falschen Seite → Der Haken kommt auf der Seite, auf der du hochkommst."]},
+   {n:"Konter nach dem Pull",s:["Pull nach hinten, Gewicht auf das hintere Bein.","Das hintere Bein drückt nach vorne.","Cross mit dem Schwung zurück.","Wieder in Stellung."],f:["Nach dem Pull bleibst du hinten → Die Rückwärtsbewegung ist schon der Start des Konters.","Kinn geht beim Pull hoch → Kinn bleibt unten, nur das Gewicht wandert."]}
+  ],
+  drills:[
+   {n:"Stuhl als Gegner",d:"Stell einen Stuhl mitten in den Raum. Er ist dein Gegner. Schlag Kombis in die Luft vor dem Stuhl, dann Pivot oder Seitschritt, so dass du in einem neuen Winkel zum Stuhl stehst. Niemals den Stuhl schlagen.",dauer:"3 × 3 Min"},
+   {n:"Klebe-Pivot",d:"Klebe ein Kreuz auf den Boden für deinen vorderen Fuß. Mach 1-2, dann Pivot. Der vordere Fuß muss danach noch auf dem Kreuz stehen.",dauer:"2 × 2 Min"},
+   {n:"Ansage-Konter",d:"Die App ruft Abwehr und Konter, zum Beispiel „Slip – 2“, „Roll – 3-2“, „Pull – 2“. Du reagierst sofort vor dem Spiegel.",dauer:"3 × 3 Min"},
+   {n:"Türrahmen-Konter",d:"Wie beim Türrahmen-Slip: Slip an der Kante vorbei und direkt den passenden Konter schlagen. Slip nach rechts dann 3, Slip nach links dann 2.",dauer:"2 × 2 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Gelenke mobilisieren, lockeres Schattenboxen mit Kopfbewegung. Danach 15 Min Drills für Winkel und Konter. Dann 6 Runden Schattenboxen: abwechselnd Ansage-Runden und freie Runden mit Winkeln. Zum Schluss Konditionsübungen und 5 Min Dehnen.",
+  runden:[6,180,60],
+  check:["Im Video: Beim Pivot bleibt der vordere Fuß am Platz und dreht auf dem Ballen.","Nach jeder zweiten Kombination wechselst du den Winkel.","Auf die Ansage „Slip – 2“ kommt der Konter ohne Pause nach dem Slip.","Beim Konter aus dem Roll sind die Hände die ganze Zeit oben."]},
+
+ {id:"s10",t:"Stufe 10 · Stiloptionen und Weg in den Verein",ziel:"Du kennst zwei fortgeschrittene Stiloptionen und weißt, wie du sicher ins echte Training mit Partner und Trainer kommst.",wochen:"4+",
+  tech:[
+   {n:"Hohe Deckung (Peek-a-boo)",s:["Beide Fäuste liegen hoch an den Wangen, die Unterarme decken das Gesicht von vorne.","Die Ellbogen sind eng an den Rippen.","Du stehst etwas tiefer und frontaler als normal, Knie stärker gebeugt.","Der Kopf bewegt sich ständig leicht hin und her.","Aus der Deckung kommen kurze Haken und Aufwärtshaken auf naher Distanz."],f:["Die Deckung ist hoch, aber der Kopf steht still → Die Deckung funktioniert nur zusammen mit Kopfbewegung.","Zu viel frontal, die Füße stehen nebeneinander → Füße bleiben leicht versetzt, sonst fehlt Balance.","Du schaust hinter den Fäusten nichts mehr → Fäuste etwas auseinander, Augen sehen zwischen ihnen durch."]},
+   {n:"Achter-Weave (Pendeln mit Haken)",s:["Du rollst im Bogen nach links unten, dann nach rechts unten, immer wieder. Dein Kopf beschreibt eine liegende Acht.","Aus jedem Roll heraus kommt ein Haken auf der Seite, auf der du hochkommst.","Rollst du nach rechts, kommt der linke Haken. Rollst du nach links, kommt der rechte Haken.","Die Bewegung kommt aus Knien und Hüfte, der Rücken bleibt fast gerade.","Erst langsam, nur Bewegung. Dann mit Haken, dann schneller."],f:["Der Rücken krümmt sich, du bückst dich → Knie beugen, Kopf nicht unter die Hüfte.","Die Haken kommen ohne Hüftdrehung → Der Haken nutzt den Schwung aus dem Roll.","Zu lange in einer Richtung → Die Acht ist kurz und rund, nicht weit."]},
+   {n:"Sparring-Reife",s:["Sparring bedeutet kontrolliertes Üben mit einem Partner. Das machst du nur in einem Verein mit Trainer.","Du brauchst Kopfschutz, Mundschutz, Bandagen, Boxhandschuhe (meist 14 bis 16 Unzen) und einen Tiefschutz.","Nie mit Freunden ohne Trainer und Schutz sparren. Auch nicht nur zum Spaß.","Am Anfang ist das Sparring sehr leicht und technisch. Ziel ist Lernen, nicht Gewinnen."],f:["Zu Hause mit Kumpels ohne Schutz boxen → Nein. Nur im Verein mit Trainer, Kopfschutz und Mundschutz.","Im ersten Sparring mit voller Kraft schlagen → Tempo und Härte bestimmt der Trainer."]},
+   {n:"Warnzeichen für Gehirnerschütterung",s:["Nach einem Treffer am Kopf auf diese Zeichen achten: Kopfschmerzen, Schwindel, Übelkeit, verschwommenes Sehen, Lichtempfindlichkeit, Verwirrtheit, Gedächtnislücken, ungewöhnliche Müdigkeit.","Wenn eins davon auftritt: sofort aufhören. Nicht weitermachen, auch nicht in der nächsten Runde.","Dem Trainer und den Eltern Bescheid sagen und zum Arzt gehen.","Erst wieder trainieren, wenn ein Arzt es erlaubt. Kein Training mit Kopftreffern, solange noch Beschwerden da sind.","Bei Bewusstlosigkeit, Erbrechen oder starkem Kopfschmerz: Notruf 112."],f:["Nach einem Treffer „Geht schon“ sagen und weitermachen → Bei jedem Warnzeichen sofort aufhören und Bescheid sagen.","Am nächsten Tag wieder sparren, obwohl der Kopf noch weh tut → Erst nach Freigabe vom Arzt."]},
+   {n:"Einen Verein finden",s:["Such nach Boxvereinen in deiner Nähe, die zum Landesverband gehören.","Frag nach einem Probetraining. Die meisten Vereine bieten das kostenlos an.","Sag dem Trainer, dass du zu Hause allein trainiert hast. Er wird deine Technik trotzdem von vorne prüfen.","Unter 18 brauchst du für die Anmeldung meist die Unterschrift deiner Eltern."],f:["Gleich am ersten Tag sparren wollen → Erst Technik und Kondition zeigen, der Trainer sagt, wann du soweit bist.","Ohne eigene Ausrüstung kommen → Vorher fragen, was du mitbringen musst, Mundschutz immer selbst kaufen."]}
+  ],
+  drills:[
+   {n:"Klebe-Acht",d:"Klebe auf dem Spiegel eine waagerechte Linie auf Stirnhöhe. Mach den Achter-Weave unter der Linie durch, erst ohne Schläge, dann mit einem Haken auf jeder Seite.",dauer:"3 × 2 Min"},
+   {n:"Peek-a-boo-Runde",d:"Eine ganze Runde in hoher Deckung: ständig leichte Kopfbewegung, kurze Schritte nach vorne, kurze Haken und Aufwärtshaken. Mit dem Handy filmen.",dauer:"2 × 3 Min"},
+   {n:"Ansage-Mix",d:"Die App ruft alle Kombinationen und Abwehren aus allen Stufen in zufälliger Reihenfolge. Du reagierst so schnell und sauber wie möglich.",dauer:"4 × 3 Min"},
+   {n:"Technik-Prüfung per Video",d:"Film je eine Minute: Jab, Cross, Haken, Aufwärtshaken, Slip, Roll, Pivot. Vergleich mit den Stufen-Checks. Was nicht passt, übst du gezielt nach.",dauer:"1 × 7 Min"}
+  ],
+  einheit:"Aufwärmen 10 Min: Handgelenke, Schultern, Nacken, Hüfte und lockeres Schattenboxen. Danach 15 Min Drills für hohe Deckung und Achter-Weave. Dann 6 Runden Schattenboxen: 2 Runden Ansage-Mix, 2 Runden frei, 2 Runden in einem gewählten Stil. Zum Schluss Konditionsübungen und 5 Min Dehnen.",
+  runden:[6,180,60],
+  check:["Du schaffst 6 Runden à 3 Minuten Schattenboxen mit sauberer Technik bis zum Ende.","Im Video beim Achter-Weave: Kopf unter der Linie, Rücken fast gerade, Haken mit Hüftdrehung.","Du kannst alle Warnzeichen für eine Gehirnerschütterung aufzählen.","Du weißt, welche Schutzausrüstung du brauchst, und sparrst nur im Verein mit Trainer.","Du hast ein Probetraining in einem Boxverein ausgemacht oder besucht."]}
+];
+
+// Kombis: [Ansage, Beschreibung, ab Stufe (0-basiert)]. 1 Jab, 2 Cross, 3 Führhand-Haken, 4 Schlaghand-Haken, 5 Führhand-Aufwärtshaken, 6 Schlaghand-Aufwärtshaken, b = Körper.
+var COMBOS=[
+ ["Schritt vor – Schritt zurück","Grundschritt vor und wieder zurück",0],
+ ["Links – Rechts","Seitschritt links, dann Seitschritt rechts",0],
+ ["1","Jab",1],
+ ["1-1","Doppel-Jab",1],
+ ["1 – Schritt zurück","Jab, dann Schritt zurück",1],
+ ["2","Cross",2],
+ ["1-2","Jab – Cross",2],
+ ["1-1-2","Doppel-Jab – Cross",2],
+ ["1-2-1","Jab – Cross – Jab",2],
+ ["1-2 – Schritt zurück","Jab – Cross, dann Schritt zurück",2],
+ ["Catch – 2","Jab fangen, Cross zurück",3],
+ ["1-2 – Block","Jab – Cross, dann Deckung hoch und Haken blocken",3],
+ ["1-2-3","Jab – Cross – Führhand-Haken",4],
+ ["2-3-2","Cross – Führhand-Haken – Cross",4],
+ ["1-4","Jab – Schlaghand-Haken",4],
+ ["5-2","Führhand-Aufwärtshaken – Cross",4],
+ ["6-3","Schlaghand-Aufwärtshaken – Führhand-Haken",4],
+ ["1-2-3-2","Jab – Cross – Führhand-Haken – Cross",4],
+ ["Slip – 2","Slip nach rechts, Cross",5],
+ ["1 – Slip – 2","Jab, Slip, Cross",5],
+ ["Pull – 2","Zurücknehmen, Cross",5],
+ ["Roll – 3-2","Unter dem Haken durch, Führhand-Haken – Cross",5],
+ ["1-2 – Slip – Slip – 2","Jab – Cross, zweimal Slip, Cross",5],
+ ["1b","Jab zum Körper",6],
+ ["1b-2","Jab zum Körper – Cross zum Kopf",6],
+ ["1-2-3b","Jab – Cross – Führhand-Haken zum Körper",6],
+ ["3b-3","Führhand-Haken zum Körper – Führhand-Haken zum Kopf",6],
+ ["2b-3","Cross zum Körper – Führhand-Haken zum Kopf",6],
+ ["Finte 1 – 2","Jab andeuten, Cross schlagen",7],
+ ["1-1-2-3","Doppel-Jab – Cross – Führhand-Haken",7],
+ ["1-2-5-2","Jab – Cross – Führhand-Aufwärtshaken – Cross",7],
+ ["1-2-3b-3","Jab – Cross – Körperhaken – Kopfhaken",7],
+ ["1-6-3-2","Jab – Schlaghand-Aufwärtshaken – Führhand-Haken – Cross",7],
+ ["1-2 – Pivot","Jab – Cross, dann Pivot nach links",8],
+ ["1-2-3 – Pivot – 2","Jab – Cross – Haken, Pivot, Cross",8],
+ ["Slip – 2-3 – Pivot","Slip, Cross – Haken, Pivot",8],
+ ["Roll – 3-6-3","Roll, Haken – Aufwärtshaken – Haken",8],
+ ["Roll – 3 – Roll – 4","Achter-Weave: Roll, Führhand-Haken, Roll, Schlaghand-Haken",9],
+ ["Slip – 6-3-2","Slip, Aufwärtshaken – Haken – Cross",9],
+ ["1-2-3b-3-2 – Roll","Jab – Cross – Körperhaken – Kopfhaken – Cross, dann Roll",9]
+];
+
+var BOXKOND=[
+ {n:"Seilspringen ohne Seil",d:"Spring locker auf den Fußballen, als hättest du ein Seil. Hände drehen kleine Kreise neben der Hüfte. 3 Runden à 1 Minute, 30 Sekunden Pause."},
+ {n:"Schattenbox-Intervalle",d:"20 Sekunden so schnell wie möglich gerade Schläge (1-2), 10 Sekunden locker bewegen. 8 Durchgänge. Arm nie mit Tempo ganz durchstrecken."},
+ {n:"Liegestütze",d:"Hände unter den Schultern, Körper gerade wie ein Brett. 3 Sätze so viele saubere Wiederholungen, wie du schaffst. Zu schwer? Hände auf den Stuhl."},
+ {n:"Sprawl",d:"Aus der Grundstellung Hände auf den Boden, Beine nach hinten springen, Hüfte runter, wieder zurück in die Stellung, Deckung hoch. 3 × 10."},
+ {n:"Kniebeugen mit Deckung",d:"Grundstellung, Deckung oben, tiefe Kniebeugen. Nach jeder Kniebeuge ein 1-2. 3 × 12."},
+ {n:"Bergsteiger",d:"In Liegestützposition abwechselnd die Knie schnell zur Brust ziehen. Rücken gerade. 3 × 30 Sekunden."},
+ {n:"Stütz mit Schulter-Tippen",d:"In der Liegestützposition mit einer Hand die gegenüberliegende Schulter antippen, abwechselnd. Hüfte bleibt ruhig. 3 × 20 Tipps."},
+ {n:"Russischer Twist",d:"Sitz auf dem Boden, Knie gebeugt, Oberkörper leicht nach hinten. Dreh den Oberkörper von Seite zu Seite. Optional eine Wasserflasche halten. 3 × 20."},
+ {n:"Deckung halten mit Flaschen",d:"Grundstellung mit leichten Wasserflaschen oder Hanteln in den Händen. Halte die Deckung 45 Sekunden. Dann langsam 10 Jabs in Zeitlupe, nie schnell mit Gewicht. 3 Durchgänge."},
+ {n:"Wandsitzen",d:"Rücken an die Wand, Knie 90 Grad gebeugt, Deckung oben. 3 × 40 Sekunden."},
+ {n:"Ausfallschritte",d:"Großer Schritt nach vorne, hinteres Knie fast bis zum Boden, zurück. Abwechselnd. 3 × 10 pro Bein."},
+ {n:"Nacken stärken (sanft)",d:"Hand an die Stirn, Kopf leicht dagegen drücken, ohne dass er sich bewegt. 10 Sekunden halten. Dann Hinterkopf und beide Seiten. 2 Durchgänge. Nur leichter Druck, kein Schmerz."}
+];
 
 </script>
 <script>
@@ -1069,6 +1901,7 @@ function renderHeute(){
 
  var nx=nextStep(x,p,d);
  if(nx)h+='<div class="stack"><div class="next"><div><span class="eyebrow">Als Nächstes</span><b>'+esc(nx.t)+'</b><span style="font-size:.88rem;opacity:.9">'+esc(nx.s)+'</span></div>'+(nx.act?'<button data-next="'+nx.act+'">'+esc(nx.btn||"Erledigt")+'</button>':'')+'</div></div>';
+ var tp=tippHeute();if(tp)h+='<div class="stack"><div class="tipp"><b>tipp des tages</b>'+esc(tp)+'</div></div>';
  var cn=coach(x,p,d,fs);
  if(cn.length)h+='<div class="stack"><div class="card"><h2>Coach</h2>'+cn.map(function(c){return'<p class="flag '+c[0]+'">'+esc(c[1])+'</p>'}).join("")+'</div></div>';
  if(p.t!="vor"&&p.t!="ende"){var opts=cycleOf(p.p).filter(function(v,i,a){return a.indexOf(v)==i}).concat(["frei"]);
@@ -1176,7 +2009,7 @@ function renderWoche(){
  h+='<tr><td>Letzte</td><td class="n">'+(w1?f1(w1.avg)+' kg':'–')+'</td><td class="n">'+(w1?w1.n:0)+'/7</td></tr></table>';
  h+='<p class="flag '+v.c+'">'+esc(v.t)+'</p></div>';
  h+='<div class="card"><h2>Sonntags-Check</h2><p>Drei Fragen, zwei Minuten: Liegt der Wochenschnitt bei '+tempoTxt()+'? Sind Wiederholungen oder Gewichte gestiegen? Wie war der Magen? Was du dann änderst, steht im Tab Wissen.</p></div>';
- h+='<div class="card"><div class="spread"><h2>Profil</h2><button class="btn" id="b-prof">Ändern</button></div><p>'+esc((PR.name?PR.name+' · ':'')+ZIELE[PR.ziel]+' · '+ORTE[PR.ort]+' · '+(PR.ich?'Wochenplan':PR.tage+' Tage')+' · '+KOST[PR.kost])+'</p><p class="hint">Freund*innen schickst du den Link. Jede Person richtet beim ersten Öffnen ihr eigenes Profil ein.</p></div>';
+ h+='<div class="card"><div class="spread"><h2>Profil</h2><button class="btn" id="b-prof">Ändern</button></div><p>'+esc((PR.name?PR.name+' · ':'')+ZIELE[PR.ziel]+' · '+(PR.ich?'Stange, Barren, Hanteln':(gerOf(PR).map(function(k){return GER[k]}).join(', ')||'ohne Geräte'))+' · '+(PR.ich?'Wochenplan':PR.tage+' Tage')+' · '+KOST[PR.kost])+'</p><p class="hint">Freund*innen schickst du den Link. Jede Person richtet beim ersten Öffnen ihr eigenes Profil ein.</p></div>';
  h+='</div>';
  el("v-woche").innerHTML=h;
 }
@@ -1190,7 +2023,7 @@ function renderVerlauf(){
  h+='</div>'+prognose();
  // Tests
  var tests=PR.ich?[["2026-11-29","So 29.11."],["2027-02-06","Sa 6.2."],["2027-03-20","Sa 20.3."],["2027-04-24","Sa 24.4."],["2027-05-29","Sa 29.5."]]:[0,6,12,18,24,30,36,42,48].filter(function(k){return k<wochen()}).concat([wochen()]).map(function(k){var d=addDays(START,k*7-1);return[iso(d),DN[d.getDay()]+" "+fmt(d)]});
- h+='<div class="card"><h2>Tests</h2><p class="hint">Nach dem Aufwärmen, jede Übung einmal bis zum sauberen Ende. '+(PR.ich?'Ziel Ende Mai: 15 Klimmzüge, 12 Dips, 1 Muscle-up.':'Ziel: bei jedem Test ein paar Wiederholungen mehr.')+'</p><table><tr><th>Tag</th>'+(PR.ort=="nichts"?'<th>Tischrud.</th><th>Stuhl-Dips</th>':'<th>Klimmz.</th><th>Dips</th>')+'<th>Liegest.</th></tr>';
+ h+='<div class="card"><h2>Tests</h2><p class="hint">Nach dem Aufwärmen, jede Übung einmal bis zum sauberen Ende. '+(PR.ich?'Ziel Ende Mai: 15 Klimmzüge, 12 Dips, 1 Muscle-up.':'Ziel: bei jedem Test ein paar Wiederholungen mehr.')+'</p><table><tr><th>Tag</th>'+(!has("stange")?'<th>Tischrud.</th><th>Stuhl-Dips</th>':'<th>Klimmz.</th><th>Dips</th>')+'<th>Liegest.</th></tr>';
  tests.forEach(function(tt){var x=day(tt[0]),te=x.test||{};h+='<tr><td class="mono" style="white-space:nowrap">'+tt[1]+'</td>'+["kz","dips","ls"].map(function(k){return'<td><input class="tin" style="width:3.6em;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--mono);text-align:center" inputmode="numeric" aria-label="'+tt[1]+' '+k+'" data-test="'+tt[0]+'" data-k="'+k+'" value="'+esc(te[k]||"")+'"></td>'}).join("")+'</tr>'});
  h+='</table></div>';
  // Bestwerte
@@ -1258,36 +2091,48 @@ function renderBoxen(){
 var ICH={ich:true,name:"",sex:"m",alter:21,cm:180,kg0:53,zkg:62,ziel:"zu",level:"neu",ort:"hanteln",tage:6,boxen:true,laufen:true,kost:"halal",allerg:["erdnuss"],magen:true,
  start:"2026-11-30",wochen:26,fasten:["2027-02-08","2027-03-09"],fname:"Ramadan",pruef:["2027-04-26","2027-05-30"],pname:"Abiphase",bett:"23:00",ein:2};
 var ZIELE={zu:"Zunehmen",ab:"Abnehmen",auf:"Muskeln aufbauen",halt:"Fit bleiben",ausd:"Ausdauer"};
-var ORTE={nichts:"Nichts",stange:"Klimmzugstange",hanteln:"Stange, Barren, Hanteln",gym:"Fitnessstudio"};
 var KOST={alles:"Alles",halal:"Halal",veg:"Vegetarisch",vegan:"Vegan"};
 var ALLERG={erdnuss:"Erdnuss",nuss:"Nüsse",laktose:"Laktose",gluten:"Gluten",ei:"Ei",fisch:"Fisch",sesam:"Sesam",soja:"Soja"};
 var PR=ICH, EX0=JSON.parse(JSON.stringify(EX));
 function hasData(){return Object.keys(days).some(function(k){var x=days[k];return /^\d{4}-/.test(k)&&x&&(num(x.gewicht)!=null||(x.items||[]).length||(x.laeufe||[]).length||x.boxen||Object.keys(x.essen||{}).some(function(e){return x.essen[e]})||trainedDay(x))})}
 function prof(){var p=(days._cfg||{}).profil;return p&&p.kg0?p:ICH}
-/* Übungen je Ausstattung tauschen. IDs bleiben gleich, damit Verlauf und Fortschritt weiterzählen. */
-var SUB={
- stange:{dips:["Dips zwischen zwei Stühlen",[8,15],0,"Füße am Boden, später erhöht"],schulter:["Schulterdrücken mit Rucksack",[8,12],5,"kg im Rucksack"],rudern:["Einarmiges Rudern mit Rucksack",[10,12],8,"kg im Rucksack"],
-  trizeps:["Trizeps über Kopf mit Rucksack",[10,15],4,"kg im Rucksack"],seit:["Seitheben mit Wasserflaschen",[12,20],1.5,"kg pro Flasche"],bss:["Bulgarian Split Squat mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"],
-  rdl:["Rumänisches Kreuzheben mit Rucksack",[10,15],8,"kg im Rucksack"],curls:["Curls mit Rucksack",[10,15],5,"kg im Rucksack"],ausf:["Ausfallschritt rückwärts mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"],
-  ebkh:["Einbeiniges Kreuzheben mit Rucksack",[8,12],5,"kg im Rucksack"],waden:["Wadenheben einbeinig",[10,15],0,"kg im Rucksack"]},
- nichts:{klimm:["Rudern unter dem Tisch, Füße erhöht",[8,12],0,"Körpergewicht"],chin:["Rudern unter dem Tisch, Untergriff",[8,12],0,"Körpergewicht"],c2b:["Skill: Explosive Liegestütz",[3,5],0,"explosiv, sauber"],
-  beinh:["Beinheben liegend",[10,15],0,"Körpergewicht"],tisch:["Rudern mit Handtuch an der Tür",[10,15],0,"Körpergewicht, Tür abschließen"],liege:["Liegestütz",[8,15],0,"Rucksack ab 15 sauberen"]},
- gym:{dips:["Dips am Barren, +Gewicht",[6,10],0,"+kg am Gürtel"],klimm:["Klimmzug oder Latzug",[6,10],0,"+kg oder kg am Latzug"],schulter:["Schulterdrücken Kurzhantel sitzend",[8,12],10,"kg pro Hantel"],
-  rudern:["Kabelrudern sitzend",[10,12],35,"kg am Kabel"],trizeps:["Trizepsdrücken am Kabel",[10,15],15,"kg am Kabel"],seit:["Seitheben Kurzhantel",[12,20],5,"kg pro Hantel"],bss:["Kniebeuge Langhantel",[6,10],40,"kg auf der Stange"],
-  rdl:["Rumänisches Kreuzheben Langhantel",[8,12],40,"kg auf der Stange"],beinb:["Beinbeuger Maschine",[10,15],25,"kg"],waden:["Wadenheben Maschine",[10,15],40,"kg"],liege:["Bankdrücken",[6,10],30,"kg auf der Stange"],
-  chin:["Latzug Untergriff",[8,12],35,"kg"],pike:["Schrägbankdrücken Kurzhantel",[8,12],12,"kg pro Hantel"],tisch:["Brustgestütztes Rudern",[8,12],15,"kg pro Hantel"],curls:["Curls Kurzhantel",[10,15],8,"kg pro Hantel"],
-  kante:["Trizeps über Kopf am Kabel",[10,15],12,"kg am Kabel"],ausf:["Beinpresse",[10,15],60,"kg"],ebkh:["Hip Thrust",[8,12],40,"kg auf der Stange"],nordic:["Beinbeuger sitzend",[10,15],25,"kg"],
-  sissy:["Beinstrecker",[12,15],25,"kg"],roll:["Kabel-Crunch",[10,15],25,"kg"]}
+/* Ausstattung: jede Übung einzeln nach dem, was da ist. Erste passende Variante gewinnt. IDs bleiben gleich, damit Verlauf und Fortschritt weiterzählen. */
+var GER={gym:"Fitnessstudio",park:"Calisthenics-Park",stange:"Klimmzugstange",barren:"Dip-Barren / Parallettes",kh:"Kurzhanteln",lh:"Langhantel",ruck:"Rucksack mit Gewicht",band:"Widerstandsbänder"};
+var ORT2GER={nichts:[],stange:["stange","ruck"],hanteln:["stange","barren","kh","lh","ruck"],gym:["gym"]};
+function gerOf(p){return p.ger||ORT2GER[p.ort]||[]}
+function has(req){var g=gerOf(PR);return !req||req.split("|").some(function(k){return g.indexOf(k)>=0||((k=="stange"||k=="barren")&&g.indexOf("park")>=0)})}
+var CH={
+ dips:[["gym",["Dips am Barren, +Gewicht",[6,10],0,"+kg am Gürtel"]],["barren",["Dips",[6,12],0,"+kg im Rucksack ab 12 sauberen"]],["",["Dips zwischen zwei Stühlen",[8,15],0,"Füße am Boden, später erhöht"]]],
+ klimm:[["gym",["Klimmzug oder Latzug",[6,10],0,"+kg oder kg am Latzug"]],["stange",["Klimmzug",[5,8],0,"+kg im Rucksack ab 8 sauberen"]],["",["Rudern unter dem Tisch, Füße erhöht",[8,12],0,"Körpergewicht"]]],
+ schulter:[["gym",["Schulterdrücken Kurzhantel sitzend",[8,12],10,"kg pro Hantel"]],["kh",null],["ruck",["Schulterdrücken mit Rucksack",[8,12],5,"kg im Rucksack"]],["band",["Schulterdrücken mit Band",[10,15],0,"Bandstärke"]],["",["Pike-Liegestütz, Füße erhöht",[6,10],0,"Körpergewicht"]]],
+ rudern:[["gym",["Kabelrudern sitzend",[10,12],35,"kg am Kabel"]],["kh",null],["ruck",["Einarmiges Rudern mit Rucksack",[10,12],8,"kg im Rucksack"]],["band",["Rudern mit Band",[12,15],0,"Bandstärke"]],["",["Rudern mit Handtuch an der Tür",[10,15],0,"Körpergewicht, Tür abschließen"]]],
+ trizeps:[["gym",["Trizepsdrücken am Kabel",[10,15],15,"kg am Kabel"]],["kh",null],["ruck",["Trizeps über Kopf mit Rucksack",[10,15],4,"kg im Rucksack"]],["band",["Trizepsdrücken mit Band",[12,20],0,"Bandstärke"]],["",["Diamant-Liegestütz",[6,12],0,"Körpergewicht"]]],
+ seit:[["gym|kh",["Seitheben Kurzhantel",[12,20],4,"kg pro Hantel"]],["band",["Seitheben mit Band",[12,20],0,"Bandstärke"]],["",["Seitheben mit Wasserflaschen",[12,20],1.5,"kg pro Flasche"]]],
+ bss:[["gym|lh",["Kniebeuge Langhantel",[6,10],40,"kg auf der Stange"]],["kh",null],["ruck",["Bulgarian Split Squat mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"]],["",["Bulgarian Split Squat",[10,15],0,"Körpergewicht, je Bein"]]],
+ rdl:[["gym|lh",["Rumänisches Kreuzheben Langhantel",[8,12],40,"kg auf der Stange"]],["kh",["Rumänisches Kreuzheben Kurzhanteln",[8,12],12,"kg pro Hantel"]],["ruck",["Rumänisches Kreuzheben mit Rucksack",[10,15],8,"kg im Rucksack"]],["band",["Rumänisches Kreuzheben mit Band",[12,15],0,"Bandstärke"]],["",["Hip Thrust am Boden, einbeinig",[10,15],0,"Körpergewicht, je Bein"]]],
+ beinb:[["gym",["Beinbeuger Maschine",[10,15],25,"kg"]],["",null]],
+ waden:[["gym",["Wadenheben Maschine",[10,15],40,"kg"]],["kh",null],["",["Wadenheben einbeinig",[10,15],0,"Körpergewicht, an der Treppe"]]],
+ beinh:[["gym|stange",null],["",["Beinheben liegend",[10,15],0,"Körpergewicht"]]],
+ liege:[["gym",["Bankdrücken",[6,10],30,"kg auf der Stange"]],["ruck",null],["",["Liegestütz",[8,15],0,"Füße erhöht ab 15 sauberen"]]],
+ chin:[["gym",["Latzug Untergriff",[8,12],35,"kg"]],["stange",["Klimmzug Untergriff",[6,10],0,"+kg im Rucksack ab 10"]],["",["Rudern unter dem Tisch, Untergriff",[8,12],0,"Körpergewicht"]]],
+ pike:[["gym",["Schrägbankdrücken Kurzhantel",[8,12],12,"kg pro Hantel"]],["",null]],
+ tisch:[["gym",["Brustgestütztes Rudern",[8,12],15,"kg pro Hantel"]],["park",["Australian Pull-ups am niedrigen Holm",[8,15],0,"Füße weiter vorn = schwerer"]],["",null]],
+ curls:[["gym|kh",["Curls Kurzhantel",[10,15],8,"kg pro Hantel"]],["ruck",["Curls mit Rucksack",[10,15],5,"kg im Rucksack"]],["band",["Curls mit Band",[12,20],0,"Bandstärke"]],["",["Curls rücklings",[8,15],0,"Körpergewicht, unter dem Tisch"]]],
+ kante:[["gym",["Trizeps über Kopf am Kabel",[10,15],12,"kg am Kabel"]],["",null]],
+ c2b:[["stange",null],["",["Skill: Explosive Liegestütz",[3,5],0,"explosiv, sauber"]]],
+ ausf:[["gym",["Beinpresse",[10,15],60,"kg"]],["kh",null],["ruck",["Ausfallschritt rückwärts mit Rucksack",[8,12],5,"kg im Rucksack, je Bein"]],["",["Ausfallschritt rückwärts",[12,20],0,"Körpergewicht, je Bein"]]],
+ ebkh:[["gym|lh",["Hip Thrust",[8,12],40,"kg auf der Stange"]],["kh",null],["ruck",["Einbeiniges Kreuzheben mit Rucksack",[8,12],5,"kg im Rucksack"]],["",["Einbeiniges Kreuzheben",[10,15],0,"Körpergewicht"]]],
+ nordic:[["gym",["Beinbeuger sitzend",[10,15],25,"kg"]],["",null]],
+ sissy:[["gym",["Beinstrecker",[12,15],25,"kg"]],["",null]],
+ roll:[["gym",["Kabel-Crunch",[10,15],25,"kg"]],["",null]]
 };
-SUB.nichts=Object.assign({},SUB.stange,SUB.nichts,{dips:["Dips zwischen zwei Stühlen",[8,15],0,"Füße am Boden, später erhöht"]});
 /* Essen je Ziel: Bausteine, Schätzwerte, Mindesttag */
 var FOOD_ZU=FOOD.slice(), EST_ZU=JSON.parse(JSON.stringify(EST)), NEXT_ZU=NEXTFOOD.slice();
 function applyProfile(){
  PR=prof(); START=parse(PR.start);
  Object.keys(EX0).forEach(function(k){EX[k]=EX0[k].slice()});
- var sb=SUB[PR.ort]||{};Object.keys(sb).forEach(function(k){EX[k]=sb[k].slice()});
- if(!PR.ich){Object.keys(EX).forEach(function(k){if(!sb[k]&&/^\+kg|Körpergewicht/.test(EX[k][3]))EX[k][2]=0});
-  if(PR.level=="neu"&&PR.ort!="nichts")EX.c2b=["Negative Klimmzüge, 5 s runter",[3,5],0,"hochspringen, langsam ablassen"]}
+ if(!PR.ich){Object.keys(CH).forEach(function(k){var c=CH[k].filter(function(o){return has(o[0])})[0];if(c&&c[1])EX[k]=c[1].slice();else if(/^\+kg|Körpergewicht/.test(EX[k][3]))EX[k][2]=0});
+  if(PR.level=="neu"&&has("stange"))EX.c2b=["Negative Klimmzüge, 5 s runter",[3,5],0,"hochspringen, langsam ablassen"]}
  FOOD.length=0;EST.M=EST_ZU.M;EST.D=EST_ZU.D;EST.S=EST_ZU.S;NEXTFOOD.length=0;
  if(PR.ziel=="zu"){FOOD_ZU.forEach(function(f){FOOD.push(f)});NEXT_ZU.forEach(function(f){NEXTFOOD.push(f)})}
  else{var kc=zielCalc().kcal,m=Math.round(kc*0.27/10)*10;
@@ -1374,14 +2219,14 @@ function pfOpt(name,map,cur,multi){return'<div class="chips">'+Object.keys(map).
 function pfIn(id,lab,v,type,ph){return'<label class="field">'+lab+' <input id="pf-'+id+'" '+(type=="date"?'type="date"':'inputmode="'+(type||"decimal")+'"')+' value="'+esc(v==null?"":v)+'"'+(ph?' placeholder="'+ph+'"':'')+'></label>'}
 function nextMonday(){var d=today();d=addDays(d,(8-d.getDay())%7||7);return iso(d)}
 function renderProfil(){
- if(!pfDraft){var cur=(days._cfg||{}).profil;pfDraft=JSON.parse(JSON.stringify(cur&&cur.kg0?cur:(hasData()?ICH:{sex:"m",ziel:"auf",level:"neu",ort:"stange",tage:4,boxen:false,laufen:false,kost:"alles",allerg:[],magen:false,start:nextMonday(),wochen:16,fasten:["",""],pruef:["",""],bett:"23:00"})));delete pfDraft.ich}
+ if(!pfDraft){var cur=(days._cfg||{}).profil;pfDraft=JSON.parse(JSON.stringify(cur&&cur.kg0?cur:(hasData()?ICH:{sex:"m",ziel:"auf",level:"neu",ger:[],tage:4,boxen:false,laufen:false,kost:"alles",allerg:[],magen:false,start:nextMonday(),wochen:16,fasten:["",""],pruef:["",""],bett:"23:00"})));delete pfDraft.ich}
  var d=pfDraft,h='<h1>Profil</h1><div class="stack">';
  h+='<div class="card"><h2>über dich</h2><p class="hint">Alles bleibt auf deinem Handy. Aus diesen Angaben baut die App Training, Essen, Phasen und Tipps für dich.</p>'+pfIn("name","Name",d.name,"text","optional");
  h+='<p class="eyebrow">Geschlecht</p>'+pfOpt("sex",{m:"Mann",w:"Frau"},d.sex);
  h+='<div class="frow">'+pfIn("alter","Alter",d.alter,"numeric")+pfIn("cm","cm",d.cm,"numeric")+pfIn("kg0","kg jetzt",d.kg0)+'</div></div>';
  h+='<div class="card"><h2>ziel</h2>'+pfOpt("ziel",ZIELE,d.ziel)+pfIn("zkg","Zielgewicht kg",d.zkg,"decimal",zkgVorschlag(d))+'<p class="hint">'+esc(zielHint(d))+'</p></div>';
  h+='<div class="card"><h2>training</h2><p class="eyebrow">Erfahrung</p>'+pfOpt("level",{neu:"Neu (unter 6 Monate)",mittel:"6–24 Monate",fort:"Über 2 Jahre"},d.level);
- h+='<p class="eyebrow">Was hast du?</p>'+pfOpt("ort",ORTE,d.ort)+'<p class="eyebrow">Tage pro Woche, die realistisch sind</p>'+pfOpt("tage",{2:"2",3:"3",4:"4",5:"5",6:"6"},String(d.tage));
+ h+='<p class="eyebrow">Was hast du? Alles antippen, was passt</p>'+pfOpt("ger",GER,gerOf(d),true)+'<p class="hint">Nichts davon? Dann bekommst du einen Plan nur mit Körpergewicht, Tisch, Stühlen und Handtuch.</p>'+'<p class="eyebrow">Tage pro Woche, die realistisch sind</p>'+pfOpt("tage",{2:"2",3:"3",4:"4",5:"5",6:"6"},String(d.tage));
  h+='<p class="eyebrow">Dazu</p>'+pfOpt("extra",{boxen:"Boxen",laufen:"Laufen"},[d.boxen?"boxen":"",d.laufen?"laufen":""],true)+'</div>';
  h+='<div class="card"><h2>essen</h2>'+pfOpt("kost",KOST,d.kost)+'<p class="eyebrow">Allergien / verträgt nicht</p>'+pfOpt("allerg",ALLERG,d.allerg,true)+pfOpt("magen",{1:"Empfindlicher Magen"},[d.magen?"1":""],true)+'</div>';
  h+='<div class="card"><h2>zeitplan</h2><div class="frow">'+pfIn("start","Start",d.start,"date")+pfIn("wochen","Wochen",d.wochen,"numeric")+pfIn("bett","Schlafen um",d.bett,"text","23:00")+'</div>';
@@ -1410,7 +2255,8 @@ function pfSave(){
  var cf=day("_cfg");cf.profil=d;cf.ziel=null;cf.phase="";save("_cfg");pfDraft=null;show("heute")}
 document.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
  if(b.dataset.pf){pfRead();var k=b.dataset.pf,v=b.dataset.v,d=pfDraft;
-  if(k=="allerg"){d.allerg=d.allerg||[];var i=d.allerg.indexOf(v);if(i>=0)d.allerg.splice(i,1);else d.allerg.push(v)}
+  if(k=="ger"){d.ger=gerOf(d).slice();delete d.ort;var j=d.ger.indexOf(v);if(j>=0)d.ger.splice(j,1);else d.ger.push(v)}
+  else if(k=="allerg"){d.allerg=d.allerg||[];var i=d.allerg.indexOf(v);if(i>=0)d.allerg.splice(i,1);else d.allerg.push(v)}
   else if(k=="extra")d[v]=!d[v];else if(k=="magen")d.magen=!d.magen;else{d[k]=k=="tage"?+v:v;if(k=="ziel")d.zkg=""}
   renderProfil();return}
  if(b.dataset.go){show(b.dataset.go);return}
@@ -1425,7 +2271,7 @@ document.addEventListener("input",function(ev){if(ev.target.id=="wi-q"){wiQ=ev.t
 var wiQ="",wiOpen="";
 function profTags(){var t={alle:1};t[PR.ziel]=1;if(PR.boxen)t.boxen=1;if(PR.laufen||PR.ziel=="ausd")t.laufen=1;if(PR.fasten)t.fasten=1;if(PR.pruef)t.pruefung=1;
  if(PR.kost=="halal")t.halal=1;if(PR.kost=="veg")t.veg=1;if(PR.kost=="vegan"){t.vegan=1;t.veg=1}if(PR.sex=="w")t.frau=1;if(PR.magen)t.magen=1;
- if(PR.level=="neu")t.neu=1;if(PR.level=="fort")t.fort=1;if(PR.alter<18)t.jung=1;if(PR.alter>=40)t.aelter=1;t[PR.ort=="gym"?"gym":"zuhause"]=1;return t}
+ if(PR.level=="neu")t.neu=1;if(PR.level=="fort")t.fort=1;if(PR.alter<18)t.jung=1;if(PR.alter>=40)t.aelter=1;t[has("gym")?"gym":"zuhause"]=1;return t}
 function renderWissen(){
  var h='<h1>Wissen</h1><div class="stack"><div class="card"><h2>suchen</h2><input id="wi-q" class="fin" placeholder="z. B. Eiweiß, Plateau, Ramadan" value="'+esc(wiQ)+'" autocomplete="off"><p class="hint">Oben steht, was zu deinem Profil passt. Jedes Kapitel endet mit seinen Quellen.</p></div><div id="wi-list"></div></div>';
  el("v-wissen").innerHTML=h;renderWissenList();
@@ -1446,14 +2292,63 @@ function renderWissenList(){
  if(rest.length)h+='<div class="card"><h2>weitere themen</h2>'+rest.map(det).join("")+'</div>';
  if(!h)h='<div class="card"><p class="muted">Nichts gefunden. Anderes Wort probieren.</p></div>';
  var l=el("wi-list");if(l)l.innerHTML=h}
+/* ---------- Trainingsplan: ganzer Plan auf einen Blick ---------- */
+var PHC={ein:"#6d6a64",auf:"var(--red)",lei:"#c9c4b8",ram:"#1d4e89",abi:"#0c0c0c"};
+function renderPlan(){
+ var t=today(),w=weekOf(t),p=plan(t),n=wochen(),i,h='<h1>Trainingsplan</h1><div class="stack">';
+ h+='<div class="card"><h2>zeitleiste</h2><div class="tl">';
+ for(i=1;i<=n;i++){var ph=phase(i),d0=addDays(START,(i-1)*7);h+='<div class="tlw'+(i==w?' now':'')+'" style="background:'+PHC[ph.k]+'" title="Woche '+i+' · '+esc(ph.n)+'"><b>'+i+'</b><span>'+fmt(d0)+'</span></div>'}
+ h+='</div><div class="legend">'+[["ein","Einstieg"],["auf","Aufbau"],["lei","Leichte Woche"],["ram",phName("ram")],["abi",phName("abi")]].filter(function(a){return(a[0]!="ram"||PR.fasten)&&(a[0]!="abi"||PR.pruef)}).map(function(a){return'<span><i style="background:'+PHC[a[0]]+'"></i>'+esc(a[1])+'</span>'}).join("")+'</div>';
+ h+='<p class="hint">'+(w>=1&&w<=n?'Du bist in Woche '+w+': <b>'+esc(p.p.n)+'</b>. ':'')+'Nach 5 Aufbauwochen kommt automatisch eine leichte Woche mit halben Sätzen. In Fasten- und Prüfungszeiten wird der Plan kürzer.</p></div>';
+ var cy=cycleOf(p.p);
+ h+='<div class="card"><h2>reihenfolge</h2><p><b>'+esc(cy.map(sname).join(" → "))+'</b></p><p class="hint">Es zählt die Reihenfolge, nicht der Wochentag. Höchstens '+capOf(p.p)+' Einheiten in 7 Tagen, nie mehr als 3 Tage am Stück. Als Nächstes: '+esc((p.q||[]).map(sname).join(" → "))+'.</p></div>';
+ cy.filter(function(o,j){return S[o]&&cy.indexOf(o)==j}).forEach(function(o){var s=S[o];
+  h+='<div class="card"><h2>'+esc(s.name.toLowerCase())+'</h2><table class="pt"><tr><th>Übung</th><th>Sätze × Wdh.</th><th>Pause</th></tr>'+s.ex.map(function(e){var d=EX[e[0]],r=range(o,e[0]);return'<tr><td>'+esc(d[0])+' <button class="how" data-how="'+e[0]+'" aria-label="So geht '+esc(d[0])+'">?</button><br><span class="mono muted" style="font-size:.72rem">'+esc(d[3])+'</span></td><td class="n">'+setsFor(e[1],Math.max(w,1),p.p)+' × '+r[0]+'–'+r[1]+'</td><td class="n">'+(BIG[e[0]]?'2–3':'1–2')+' Min</td></tr>'}).join("")+'</table></div>'});
+ if(cy.indexOf("box")>=0){var bs=boxStage();h+='<div class="card"><h2>boxen</h2><p><b>'+esc(bs?bs.t:boxFocus(w,p.p)[0])+'</b></p><p class="muted">'+esc(bs?bs.ziel:boxFocus(w,p.p)[1])+'</p><button class="btn" data-go="boxen">Zur Box-Roadmap</button></div>'}
+ if(cy.indexOf("lauf")>=0){var lp=laufPlan(Math.max(w,1),p.p);h+='<div class="card"><h2>laufen diese woche</h2><p><b>'+esc(lp[0])+'</b></p><p class="muted">'+esc(lp[1])+'</p></div>'}
+ h+='<div class="card"><h2>so steigerst du</h2><ol class="steps"><li><b>Doppel-Progression:</b> Schaffst du in allen Sätzen das obere Ende der Wiederholungen, nimmst du beim nächsten Mal mehr Gewicht oder eine schwerere Variante. Dann wieder vom unteren Ende hocharbeiten.</li><li><b>Nähe zum Versagen:</b> Jeder Satz endet 0–3 Wiederholungen vor dem Punkt, an dem nichts mehr geht. Große Übungen eher 1–3 davor, kleine dürfen bis 0.</li><li><b>Tempo:</b> runter 2–3 s kontrolliert, unten nicht abfedern, hoch zügig.</li><li><b>Pausen:</b> große Übungen 2–3 Min, kleine 1–2 Min. Längere Pausen bringen mehr Wiederholungen und damit mehr Wachstum.</li><li><b>Stillstand 3 Einheiten lang:</b> erst Schlaf und Essen prüfen, dann einen Satz mehr oder eine leichte Woche.</li></ol></div>';
+ el("v-plan").innerHTML=h+'</div>'}
+/* ---------- Tipp des Tages ---------- */
+function tippHeute(){var T=window.TIPPS||[];if(!T.length)return"";var tg=profTags(),L=T.filter(function(x){return tg[x[0]]});if(!L.length)L=T;var d=today(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();return L[k%L.length][1]}
+/* ---------- Box-Roadmap ---------- */
+function boxStage(){var R=window.BOXROAD;if(!R||!R.length)return null;var i=(days._cfg||{}).boxst|0;return R[Math.min(i,R.length-1)]}
+var boxView=null,boxCall=null;
+function boxFocus(w,p){var st=boxStage();if(p.k=="lei")return["Leichte Woche","Nur wiederholen, halber Umfang."];if(p.k=="ram")return["Locker halten","Weniger Runden, nur saubere Technik aus deiner Stufe."];return st?[st.t,st.ziel]:["Schattenboxen","Stand, Jab, Cross. Technik vor Tempo."]}
+function boxRounds(w,p){var st=boxStage(),r=st?st.runden.slice():[3,120,60];if(p.k=="ram")r[0]=Math.min(r[0],3);if(p.k=="abi")r[0]=Math.min(r[0],4);if(p.k=="lei")r[0]=Math.max(2,Math.ceil(r[0]/2));return r}
+function bcfg(){var c=day("_cfg");c.boxchk=c.boxchk||{};return c}
+function renderBoxen(){
+ var d=today(),x=day(iso(d)),p=plan(d),R=window.BOXROAD||[],cur=Math.min((days._cfg||{}).boxst|0,Math.max(0,R.length-1)),vi=boxView==null?cur:boxView,st=R[vi],br=boxRounds(p.w,p.p);
+ var h='<h1>Boxen</h1><div class="stack"><div class="card"><h2>runden-timer</h2><div class="disp"><b>'+br[0]+' × '+mmss(br[1])+'</b><span>'+mmss(br[2])+' Pause · 10 s Vorlauf</span></div>';
+ h+='<button class="btn red" id="b-boxcall">Runden mit Kombi-Ansagen</button><button class="btn" id="b-boxtimer">Nur Timer</button><button class="btn" id="b-box">'+(x.boxen?'Heute geboxt ✓':'Als geboxt eintragen')+'</button>'+(p.t=="box"?'':'<p class="hint">Laut Plan ist heute kein Boxtag. Schattenboxen geht trotzdem.</p>')+'<p class="hint">Mit Ansagen ruft die App in jeder Runde Kombis aus deiner Stufe. Du brauchst nur Platz und einen Spiegel, keinen Sack, keinen Ball.</p></div>';
+ if(!R.length){el("v-boxen").innerHTML=h+'</div>';return}
+ h+='<div class="card"><h2>roadmap</h2><div class="road">'+R.map(function(s,i){return'<button data-bst="'+i+'" class="'+(i<cur?'done':i==cur?'cur':'')+(i==vi?' on':'')+'"><b>'+(i<cur?'✓':i+1)+'</b><span>'+esc(s.t.replace(/^Stufe \d+ · /,""))+'</span></button>'}).join("")+'</div><p class="hint">Du bist auf Stufe '+(cur+1)+' von '+R.length+'. Tipp eine Stufe an, um sie anzusehen.</p></div>';
+ var ck=((days._cfg||{}).boxchk||{})[st.id]||[];
+ h+='<div class="card"><h2>'+esc(st.t.toLowerCase())+'</h2><p><b>Ziel:</b> '+esc(st.ziel)+'</p><p class="muted">Dauer etwa '+esc(st.wochen)+' Wochen · Runden '+st.runden[0]+' × '+mmss(st.runden[1])+'</p><p class="hint">'+esc(st.einheit)+'</p></div>';
+ h+='<div class="card"><h2>technik</h2>'+st.tech.map(function(t){return'<details class="wi"><summary>'+esc(t.n)+'</summary><div class="wi-b"><ol>'+t.s.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol><p><b>Typische Fehler</b></p><ul>'+t.f.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ul></div></details>'}).join("")+'</div>';
+ h+='<div class="card"><h2>drills</h2>'+st.drills.map(function(r){return'<div class="dr"><b>'+esc(r.n)+'</b> <span class="mono muted">'+esc(r.dauer||"")+'</span><p>'+esc(r.d)+'</p></div>'}).join("")+'</div>';
+ var cb=(window.COMBOS||[]).filter(function(c){return c[2]<=vi});
+ if(cb.length)h+='<div class="card"><h2>kombis bis hier</h2><p class="hint">1 Jab · 2 Cross · 3 vorderer Haken · 4 hinterer Haken · 5 vorderer Aufwärtshaken · 6 hinterer Aufwärtshaken · b = Körper</p><div class="chips">'+cb.map(function(c){return'<button class="'+(c[2]==vi?'on':'')+'" title="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join("")+'</div></div>';
+ h+='<div class="card"><h2>check zum aufsteigen</h2>'+st.check.map(function(c,i){return'<button class="chk'+(ck[i]?' on':'')+'" data-bchk="'+i+'" aria-pressed="'+!!ck[i]+'"><i>'+(ck[i]?'✓':'')+'</i>'+esc(c)+'</button>'}).join("")+(vi==cur&&cur<R.length-1?'<button class="btn'+(st.check.every(function(c,i){return ck[i]})?' red':'')+'" id="b-bnext">Stufe geschafft → Stufe '+(cur+2)+'</button>':'')+(vi!=cur?'<button class="btn" id="b-bset">Auf diese Stufe setzen</button>':'')+'<p class="hint">Film dich mit dem Handy und vergleich mit den Punkten. Erst weiter, wenn alles sitzt.</p></div>';
+ if(window.BOXKOND)h+='<div class="card"><h2>kondition ohne geräte</h2>'+BOXKOND.map(function(k){return'<div class="dr"><b>'+esc(k.n)+'</b><p>'+esc(k.d)+'</p></div>'}).join("")+'</div>';
+ el("v-boxen").innerHTML=h+'</div>'}
+function boxSay(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function comboWords(c){return c.replace(/b/g," Körper").replace(/-/g," ")}
+document.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.bst!=null){boxView=+b.dataset.bst;render();return}
+ if(b.dataset.bchk!=null){var c=bcfg(),st=boxStage(),R=window.BOXROAD,s2=R[boxView==null?(c.boxst|0):boxView],a=c.boxchk[s2.id]=c.boxchk[s2.id]||[];a[+b.dataset.bchk]=!a[+b.dataset.bchk];save("_cfg");render();return}
+ if(b.id=="b-bnext"){var c2=bcfg();c2.boxst=(c2.boxst|0)+1;boxView=null;save("_cfg");render();window.scrollTo(0,0);return}
+ if(b.id=="b-bset"){var c3=bcfg();c3.boxst=boxView;boxView=null;save("_cfg");render();return}
+ if(b.id=="b-boxcall"){var pp=plan(today()),br=boxRounds(pp.w,pp.p),lv=(days._cfg||{}).boxst|0,L=(window.COMBOS||[]).filter(function(c){return c[2]<=lv});startRounds(br[0],br[1],br[2]);clearInterval(boxCall);
+   var next=Date.now()+3000;boxCall=setInterval(function(){if(!TM){clearInterval(boxCall);return}if(TM.kind!="box"||TM.phases[TM.i].c!="go"||Date.now()<next)return;var c=L.length?L[Math.floor(Math.random()*L.length)][0]:"1-2";boxSay(comboWords(c));next=Date.now()+2500+Math.random()*2500},250);return}
+},true);
 
 /* PROFIL-END */
 /* ---------- Ereignisse ---------- */
 function chrome(){applyProfile();el("t-boxen").hidden=!PR.boxen;document.body.dataset.v=view;var t=today(),w=weekOf(t);el("tb-w").textContent=w>=1&&w<=wochen()?"‹ woche "+String(w).padStart(2,"0")+" ›":"";el("tb-d").textContent=DN[t.getDay()].toLowerCase()+" "+fmt(t)}
-var VIEWS=["heute","woche","verlauf","boxen","wissen","profil"];
-function render(){chrome();if(view=="heute")renderHeute();else if(view=="woche")renderWoche();else if(view=="boxen")renderBoxen();else if(view=="wissen")renderWissen();else if(view=="profil")renderProfil();else renderVerlauf()}
+var VIEWS=["heute","woche","plan","verlauf","boxen","wissen","profil"];
+function render(){chrome();if(view=="heute")renderHeute();else if(view=="woche")renderWoche();else if(view=="boxen")renderBoxen();else if(view=="plan")renderPlan();else if(view=="wissen")renderWissen();else if(view=="profil")renderProfil();else renderVerlauf()}
 function show(v){view=v;VIEWS.forEach(function(k){el("v-"+k).hidden=k!=v;if(el("t-"+k))el("t-"+k).setAttribute("aria-selected",k==v)});render();window.scrollTo(0,0)}
-["heute","woche","verlauf","boxen","wissen"].forEach(function(k){el("t-"+k).addEventListener("click",function(){show(k)})});
+["heute","woche","plan","verlauf","boxen","wissen"].forEach(function(k){el("t-"+k).addEventListener("click",function(){show(k)})});
 
 document.addEventListener("click",function(ev){
  var b=ev.target.closest("button");if(!b)return;
